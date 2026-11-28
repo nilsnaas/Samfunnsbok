@@ -111,6 +111,7 @@
         <button data-filter="2" class="filter-pill px-3 py-1.5 rounded-full border surface-card">Kap. 2: Politikk</button>
         <button data-filter="3" class="filter-pill px-3 py-1.5 rounded-full border surface-card">Kap. 3: Demokrati</button>
         <button data-filter="4" class="filter-pill px-3 py-1.5 rounded-full border surface-card">Kap. 4: Kultur &amp; mangfold</button>
+        <button data-filter="5" class="filter-pill px-3 py-1.5 rounded-full border surface-card">Kap. 5: Arbeidsliv &amp; næring</button>
       </div>
     </div>
 
@@ -302,6 +303,45 @@
             terms: ['Fordommer', 'Overrepresentasjon', 'Ytringsfrihet (§ 185)', 'Diskrimineringsloven'],
             connections: ['k2-maktfordeling', 'k3-kjonn', 'k3-kriminalitet'],
             href: 'index.html#kap4-rasisme'
+          }
+        ]
+      },
+      {
+        chapter: 5,
+        title: 'Kapittel 5: Arbeidsliv og næringsliv',
+        subtitle: 'Den nordiske modellen, økonomi, Grenlandsindustri og KI',
+        nodes: [
+          {
+            id: 'k5-nordisk',
+            title: 'Den nordiske modellen & trepartssamarbeid',
+            summary: 'Arbeidsmiljøloven, Arbeidstilsynet, 37,5-timers uke, trepartssamarbeid (LO/NHO/KS/stat), lønnsoppgjør, streik og tvungen lønnsnemnd.',
+            terms: ['Arbeidsmiljøloven', 'Trepartssamarbeid', 'Tariffavtale', 'Konkurransekraft'],
+            connections: ['k1-makt', 'k2-stortinget'],
+            href: 'index.html#kap5-arbeidsliv'
+          },
+          {
+            id: 'k5-velferd',
+            title: 'Velferdsstat, Oljefond & styring',
+            summary: 'Statsbudsjettet 2025 (1 991 mrd. kr), handlingsregelen (3 %), generasjonskontrakten, finanspolitikk, pengepolitikk (Norges Bank) og likevektsledighet.',
+            terms: ['Handlingsregelen', 'Generasjonskontrakten', 'Styringsrente', 'Inflasjon'],
+            connections: ['k1-partier', 'k2-stortinget'],
+            href: 'index.html#kap5-velferd-styring'
+          },
+          {
+            id: 'k5-naering',
+            title: 'Næringssektorer & Telemark',
+            summary: 'Kapitalisme, globalisering, tollbarrierer og de tre næringssektorene – fra landbruk og skogbruk i Telemark til Herøya Industripark og Sykehuset Telemark.',
+            terms: ['Primær-/sekundær-/tertiærnæring', 'Åpen økonomi', 'Herøya Industripark', 'Subsidier'],
+            connections: ['k4-kultur', 'k2-lokalvalg'],
+            href: 'index.html#kap5-naeringsliv'
+          },
+          {
+            id: 'k5-fremtid',
+            title: 'Nav, arbeidslinja og KI',
+            summary: 'Balanse mellom jobb og fritid, Nav og arbeidslinja, økt pensjonsalder (2024-reformen), svart arbeid og hvordan kunstig intelligens endrer yrkeslivet.',
+            terms: ['Arbeidslinja', 'Dagpenger', 'Svart arbeid', 'Kunstig intelligens (KI)'],
+            connections: ['k3-sosialisering', 'k5-nordisk'],
+            href: 'index.html#kap5-fremtid'
           }
         ]
       }

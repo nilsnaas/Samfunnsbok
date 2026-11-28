@@ -255,7 +255,8 @@
       body[data-print-only="kap2"] #velkommen,
       body[data-print-only="kap2"] section[id^="kap2-"],
       body[data-print-only="kap2"] section[id^="kap3-"],
-      body[data-print-only="kap2"] section[id^="kap4-"] {
+      body[data-print-only="kap2"] section[id^="kap4-"],
+      body[data-print-only="kap2"] section[id^="kap5-"] {
         display: none !important;
       }
       body[data-print-only="kap3"] section:not([id^="kap2-"]) {
@@ -264,10 +265,14 @@
       body[data-print-only="kap4"] section:not([id^="kap4-"]) {
         display: none !important;
       }
+      body[data-print-only="kap5"] section:not([id^="kap5-"]) {
+        display: none !important;
+      }
       body[data-print-only="kap1"] #kap3-intro,
       body[data-print-only="kap2"] #intro,
       body[data-print-only="kap3"] #kap2-intro,
-      body[data-print-only="kap4"] #kap4-intro {
+      body[data-print-only="kap4"] #kap4-intro,
+      body[data-print-only="kap5"] #kap5-intro {
         border-top: none !important;
         padding-top: 0 !important;
       }
@@ -282,7 +287,7 @@
       <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-nordic-accent text-white dark:text-slate-950 font-bold text-xs tracking-tight">NN</span>
       <div>
         <p class="text-sm font-semibold leading-tight">Nils sin samfunnsbok</p>
-        <p class="text-xs text-nordic-muted">Kap. 1–4</p>
+        <p class="text-xs text-nordic-muted">Kap. 1–5</p>
       </div>
     </div>
     <div class="flex items-center gap-2">
@@ -683,6 +688,67 @@
           </ul>
         </div>
 
+        <!-- KAPITTEL 5 (Aktivt kapittel med scroll-spy) -->
+        <div class="chapter-group rounded-xl border border-nordic-border/80 bg-nordic-bg/40 p-2">
+          <button
+            type="button"
+            class="chapter-toggle w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left font-semibold text-nordic-ink hover:bg-white transition"
+            aria-expanded="true"
+            data-target="chapter-5-links"
+          >
+            <span class="flex items-center gap-2">
+              <span class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-nordic-accent text-white text-xs font-bold">5</span>
+              <span class="text-[13px] leading-snug">Arbeidsliv og næringsliv</span>
+            </span>
+            <svg class="chevron h-4 w-4 text-nordic-muted transition-transform rotate-90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <ul id="chapter-5-links" class="mt-1.5 space-y-0.5 pl-2 border-l border-nordic-border ml-4">
+            <li>
+              <a href="#kap5-intro" data-spy-link="kap5-intro" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Innledning og kompetansemål
+              </a>
+            </li>
+            <li>
+              <a href="#kap5-arbeidsliv" data-spy-link="kap5-arbeidsliv" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Den nordiske modellen &amp; arbeidslivet
+              </a>
+            </li>
+            <li>
+              <a href="#kap5-velferd-styring" data-spy-link="kap5-velferd-styring" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Velferdsstat &amp; økonomisk styring
+              </a>
+            </li>
+            <li>
+              <a href="#kap5-naeringsliv" data-spy-link="kap5-naeringsliv" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Næringslivet i Norge og Telemark
+              </a>
+            </li>
+            <li>
+              <a href="#kap5-fremtid" data-spy-link="kap5-fremtid" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Utfordringer og KI i arbeidslivet
+              </a>
+            </li>
+            <li>
+              <a href="#kap5-sammendrag" data-spy-link="kap5-sammendrag" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Sammendrag
+              </a>
+            </li>
+            <li>
+              <a href="#kap5-oppgaver" data-spy-link="kap5-oppgaver" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Oppgaver
+              </a>
+            </li>
+            <li>
+              <a href="#kap5-begrepsbank" data-spy-link="kap5-begrepsbank" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Begrepsbank
+              </a>
+            </li>
+          </ul>
+        </div>
+
         <!--
           UTVIDELSESOMRÅDE FOR KOMMENDE KAPITLER
           Når kapittel 2, 3 osv. opprettes (f.eks. kapittel-2.html eller seksjoner),
@@ -776,7 +842,7 @@
         </div>
 
         <!-- Hurtigoversikt over kapitlene -->
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
           <a href="#kap3-intro" class="group rounded-2xl bg-white border border-nordic-border hover:border-nordic-accent p-4 transition shadow-2xs">
             <div class="flex items-center justify-between mb-2">
               <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-nordic-accent text-white text-xs font-bold">1</span>
@@ -811,6 +877,15 @@
             </div>
             <h2 class="font-serif font-semibold text-nordic-ink mb-1">Kultur og mangfold</h2>
             <p class="text-xs text-nordic-muted leading-relaxed">Kulturell variasjon, Sápmi, innvandring i Telemark og ytringsfrihet.</p>
+          </a>
+
+          <a href="#kap5-intro" class="group rounded-2xl bg-white border border-nordic-border hover:border-nordic-accent p-4 transition shadow-2xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-nordic-accent text-white text-xs font-bold">5</span>
+              <span class="text-xs text-nordic-muted group-hover:text-nordic-accent transition">Åpne →</span>
+            </div>
+            <h2 class="font-serif font-semibold text-nordic-ink mb-1">Arbeidsliv og næringsliv</h2>
+            <p class="text-xs text-nordic-muted leading-relaxed">Den nordiske modellen, statsbudsjettet, industri på Herøya og KI.</p>
           </a>
         </div>
       </section>
@@ -4349,14 +4424,621 @@
         </div>
       </section>
 
+      <!-- =================================================================== -->
+      <!-- KAPITTEL 5: ARBEIDSLIV OG NÆRINGSLIV                                -->
+      <!-- =================================================================== -->
+      <section id="kap5-intro" data-spy class="mb-16 pt-10 border-t-2 border-nordic-border">
+        <div class="nordic-hero-bg rounded-3xl bg-white border border-nordic-border p-6 sm:p-9 shadow-2xs mb-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="inline-flex items-center gap-2 rounded-full bg-nordic-accentSoft px-3 py-1 text-xs font-semibold text-nordic-accentDark">
+              <span>Kapittel 5</span>
+              <span aria-hidden="true">•</span>
+              <span>Samfunnskunnskap Vg2</span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] font-medium text-nordic-muted">
+              <span class="rounded-full border border-nordic-border px-2.5 py-0.5">Nordisk modell</span>
+              <span class="rounded-full border border-nordic-border px-2.5 py-0.5">Grenland &amp; Herøya</span>
+              <span class="rounded-full border border-nordic-border px-2.5 py-0.5">KI &amp; fremtid</span>
+            </div>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-nordic-ink mb-4">
+            Arbeidsliv og næringsliv
+          </h1>
+
+          <p class="text-base sm:text-lg text-nordic-muted leading-relaxed mb-4">
+            Helt siden barndommen har du sannsynligvis fått spørsmålet: «Hva skal du bli når du blir stor?» I vår kultur betyr jobben enormt mye for både økonomi, sosialt fellesskap og identitet. Økonomen John Maynard Keynes spådde i 1930 at økt produktivitet ville gi barnebarna hans 15 timers arbeidsuke – og frem til rundt 1970 fikk vi stadig mer ferie og fritid. Deretter stoppet fritidsøkningen opp, fordi vi fortsatte å ta ut økt verdiskaping i høyere lønn og forbruk.
+          </p>
+          <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-5">
+            Samtidig stiller norsk lov strenge krav til jobbhverdagen: ifølge <strong>arbeidsmiljøloven</strong> skal arbeidet være <em>helsefremmende</em> – det skal bidra positivt til både fysisk og psykisk helse. I dette kapittelet ser vi på hvordan den nordiske samfunnsmodellen fungerer, hvordan næringslivet i Norge og Telemark er bygget opp, og hvordan eldrebølge og kunstig intelligens (KI) utfordrer fremtidens yrkesliv.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              data-pdf-btn
+              data-pdf-chapter="kap5"
+              data-pdf-title="Nils-sin-samfunnsbok-Kapittel-5"
+              class="inline-flex items-center gap-2 rounded-xl bg-nordic-accent text-white dark:text-slate-950 px-4 py-2 text-xs font-semibold shadow-xs hover:bg-nordic-accentDark transition"
+            >
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Last ned Kapittel 5 som PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Kompetansemål -->
+        <div class="rounded-2xl bg-white border border-nordic-border p-6 sm:p-7 shadow-2xs">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-nordic-accent mb-3">
+            Kompetansemål i kapittelet
+          </h2>
+          <ul class="space-y-2.5 text-sm text-nordic-ink">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-nordic-accent shrink-0"></span>
+              <span>Utforske og beskrive hvordan organiseringen av samfunnet og arbeidslivet i Norge har endret seg, og drøfte hvordan den nordiske samfunnsmodellen møter utfordringer enkeltpersoner og samfunnet står overfor.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-nordic-accent shrink-0"></span>
+              <span>Utforske og drøfte hvordan næringsgrunnlag, innovasjon og teknologi former og påvirker arbeidsliv og lokalsamfunn i Norge.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- KAP 5 DELEMNE 1: DET NORSKE ARBEIDSLIVET OG DEN NORDISKE MODELLEN -->
+      <section id="kap5-arbeidsliv" data-spy class="mb-16 pt-4 border-t border-nordic-border">
+        <h2 class="font-serif text-3xl font-semibold tracking-tight text-nordic-ink mb-4">
+          Det norske arbeidslivet og den nordiske modellen
+        </h2>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-6">
+          «8 timer arbeid, 8 timer fritid, 8 timer hvile!» var kampslaget til bygningsarbeidere allerede på 1850-tallet. I <strong>1919</strong> ble 8-timersdagen lovfestet i Norge – samme år som FNs arbeidsorganisasjon <strong>ILO</strong> ble opprettet for å sikre grunnleggende rettigheter i arbeidslivet globalt. I dag har de fleste yrkesgrupper i Norge forhandlet seg frem til <strong>37,5 timers arbeidsuke</strong> (7,5 timer per dag).
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-6">
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-nordic-accent mb-1">Lov og kontroll</span>
+            <h3 class="font-semibold text-nordic-ink mb-1">Arbeidsmiljøloven og Arbeidstilsynet</h3>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              <strong>Arbeidsmiljøloven</strong> regulerer arbeidstid, ansettelse, oppsigelse og krav til trygt fysisk og psykisk arbeidsmiljø. <strong>Arbeidstilsynet</strong> kontrollerer at reglene følges: i 2024 gjennomførte de 12 837 tilsyn på norske arbeidsplasser (flest i bygg/anlegg og servering), og i 67 % av tilfellene fikk bedrifter pålegg om å rette opp brudd.
+            </p>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-nordic-accent mb-1">Verdier og mål</span>
+            <h3 class="font-semibold text-nordic-ink mb-1">Hvorfor scorer Norden så høyt?</h3>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              På internasjonale rangeringer av trygghet og rettigheter i arbeidslivet topper Norge, Sverige, Danmark og Island. <strong>Den nordiske samfunnsmodellen</strong> kombinerer trygge rammer og små forskjeller med konkurransedyktig næringsliv – selv om økende forbruk også utfordrer klima og natur.
+            </p>
+          </div>
+        </div>
+
+        <!-- Infografikk 1 + Forklaring: Den nordiske samfunnsmodellen -->
+        <figure class="rounded-2xl bg-white border border-nordic-border p-5 sm:p-6 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">Infografikk &amp; forklaring • Den nordiske samfunnsmodellen</span>
+            <span class="text-[11px] text-nordic-muted">Verdier i bunn, tre søyler i midten og felles mål på toppen</span>
+          </div>
+          <svg viewBox="0 0 800 250" class="w-full h-auto mb-4" role="img" aria-label="Husmodell av den nordiske samfunnsmodellen: verdier som grunnmur, tre søyler som midler og tre mål i taket">
+            <!-- Roof: Mål -->
+            <polygon points="400,14 140,86 660,86" fill="var(--nordic-accent-soft)" stroke="var(--nordic-accent)" stroke-width="2"/>
+            <text x="400" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="var(--nordic-accent-dark)">MÅL</text>
+            <text x="400" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="var(--nordic-ink)">Personlig frihet</text>
+            <text x="275" y="79" text-anchor="middle" font-size="11" font-weight="600" fill="var(--nordic-ink)">Økonomisk vekst</text>
+            <text x="525" y="79" text-anchor="middle" font-size="11" font-weight="600" fill="var(--nordic-ink)">Sosial likhet</text>
+
+            <!-- Pillars: Midler -->
+            <rect x="170" y="96" width="140" height="82" rx="10" fill="var(--nordic-bg)" stroke="var(--nordic-accent)" stroke-width="1.5"/>
+            <text x="240" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="var(--nordic-ink)">Treparts-</text>
+            <text x="240" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="var(--nordic-ink)">samarbeid</text>
+            <text x="240" y="166" text-anchor="middle" font-size="10" fill="var(--nordic-muted)">Lønn &amp; arbeidsvilkår</text>
+
+            <rect x="330" y="96" width="140" height="82" rx="10" fill="var(--nordic-bg)" stroke="var(--nordic-accent)" stroke-width="1.5"/>
+            <text x="400" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="var(--nordic-ink)">Velferdsstat</text>
+            <text x="400" y="149" text-anchor="middle" font-size="10" fill="var(--nordic-muted)">Skatt, helse, skole</text>
+            <text x="400" y="164" text-anchor="middle" font-size="10" fill="var(--nordic-muted)">&amp; trygdeordninger</text>
+
+            <rect x="490" y="96" width="140" height="82" rx="10" fill="var(--nordic-bg)" stroke="var(--nordic-accent)" stroke-width="1.5"/>
+            <text x="560" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="var(--nordic-ink)">Økonomisk</text>
+            <text x="560" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="var(--nordic-ink)">styring</text>
+            <text x="560" y="166" text-anchor="middle" font-size="10" fill="var(--nordic-muted)">Finans- &amp; pengepolitikk</text>
+
+            <!-- Foundation: Verdier -->
+            <rect x="140" y="190" width="520" height="46" rx="10" fill="var(--nordic-accent)" opacity="0.9"/>
+            <text x="400" y="210" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">GRUNNLEGGENDE VERDIER</text>
+            <text x="400" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Demokrati  •  Menneskerettigheter  •  Solidaritet  •  Tillit</text>
+          </svg>
+          <figcaption class="pt-3 border-t border-nordic-border text-xs text-nordic-muted leading-relaxed">
+            <strong>Slik henger modellen sammen:</strong> Tillit, demokrati og solidaritet gjør det mulig å samarbeide om tre bærende søyler (trepartssamarbeid, velferdsstat og økonomisk styring). Målet er at innbyggerne både skal ha personlig frihet til å forme eget liv, små forskjeller (sosial likhet) og et verdiskapende næringsliv.
+          </figcaption>
+        </figure>
+
+        <!-- Trepartssamarbeid, lønnsoppgjør og konflikt -->
+        <div class="rounded-2xl bg-white border border-nordic-border p-6 mb-6">
+          <h3 class="text-lg font-semibold text-nordic-ink mb-2">Trepartssamarbeidet, lønnsoppgjøret og konflikter</h3>
+          <p class="text-sm text-nordic-ink/90 leading-relaxed mb-4">
+            <strong>Trepartssamarbeidet</strong> betyr at <em>arbeidstakere</em> (organisert i fagforeninger og hovedorganisasjoner som <strong>LO, YS, Unio og Akademikerne</strong>), <em>arbeidsgivere</em> (<strong>NHO, Virke og KS</strong> for kommuner og fylkeskommuner) og <em>myndighetene</em> (staten) sammen setter spillereglene i arbeidslivet. Hver vår møtes partene til <strong>lønnsoppgjør</strong>, og annethvert år til <strong>tariffoppgjør</strong> om en toårig <strong>tariffavtale</strong> for lønn, arbeidstid og vilkår.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="rounded-xl bg-nordic-bg p-4">
+              <h4 class="font-semibold text-nordic-ink mb-1">Konkurransekraft og ingen lovfestet minstelønn</h4>
+              <p class="text-nordic-muted leading-relaxed">
+                Til forskjell fra land som USA har ikke Norge lovfestet minstelønn fra Stortinget. I stedet forhandler partene lønnsveksten ut fra forventet prisstigning og Norges <strong>konkurransekraft</strong> – slik at norske eksportbedrifter ikke blir priset ut av verdensmarkedet.
+              </p>
+            </div>
+            <div class="rounded-xl bg-nordic-bg p-4">
+              <h4 class="font-semibold text-nordic-ink mb-1">Streik, lockout og tvungen lønnsnemnd</h4>
+              <p class="text-nordic-muted leading-relaxed">
+                Blir partene ikke enige etter statlig mekling, kan fagforeninger ta ut medlemmer i lovlig <strong>streik</strong> (fagforeningen betaler streikelønn, som under Unio-streiken i 2024), eller arbeidsgiver kan bruke <strong>lockout</strong>. Setter konflikten liv og helse i fare, kan Stortinget gripe inn med <strong>tvungen lønnsnemnd</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lokalt eksempel: Hjalmar Johansen vgs og Herøya -->
+        <div class="rounded-2xl bg-nordic-accentSoft/60 border border-nordic-accent/20 p-5 text-sm mb-6">
+          <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-nordic-accentDark mb-1">Lokalt eksempel • Hjalmar Johansen vgs &amp; Grenland</span>
+          <h3 class="font-semibold text-nordic-ink mb-1">Trepartssamarbeidet i skolen din og på Herøya</h3>
+          <p class="text-xs sm:text-sm text-nordic-ink/90 leading-relaxed">
+            Trepartssamarbeidet merkes rett rundt deg i Skien og Porsgrunn: Når lærere og ansatte på <strong>Hjalmar Johansen vgs</strong> får ny lønn eller arbeidstid, skjer det gjennom forhandlinger mellom fylkeskommunenes arbeidsgiverorganisasjon <strong>KS</strong> og fagforbund i <strong>Unio</strong> (Utdanningsforbundet) og <strong>LO</strong>. Og nede på <strong>Herøya Industripark</strong> i Porsgrunn er eksportbedriftene (NHO) og industriarbeiderne (Fellesforbundet/LO) helt avhengige av at lønnsoppgjøret balanserer god lønn med internasjonal konkurransekraft.
+          </p>
+        </div>
+
+        <!-- Supersammendrag Kap 5 Delemne 1 -->
+        <aside aria-label="Supersammendrag" class="mt-8 rounded-2xl border-l-4 border-nordic-accent bg-nordic-accentSoft/45 border-y border-r border-nordic-border p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accentDark">Supersammendrag • Kap. 5, Delemne 1</span>
+            <span class="text-[11px] font-medium text-nordic-muted">Kompetansemål: Organisering av arbeidslivet</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-nordic-ink/90 list-disc list-inside">
+            <li><strong>Trygt arbeidsliv:</strong> Arbeidsmiljøloven og Arbeidstilsynet sikrer helsefremmende arbeid og 37,5-timers uke.</li>
+            <li><strong>Den nordiske modellen:</strong> Bygger på tillit, demokrati og solidaritet, og hviler på trepartssamarbeid, velferdsstat og økonomisk styring.</li>
+            <li><strong>Lønnsoppgjør og konflikt:</strong> Partene (LO/Unio mfl. mot NHO/KS/Virke) forhandler om tariffavtaler; ved brudd kan streik, lockout eller tvungen lønnsnemnd tas i bruk.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- KAP 5 DELEMNE 2: VELFERDSSTAT, STATSBUDSJETT OG ØKONOMISK STYRING -->
+      <section id="kap5-velferd-styring" data-spy class="mb-16 pt-4 border-t border-nordic-border">
+        <h2 class="font-serif text-3xl font-semibold tracking-tight text-nordic-ink mb-4">
+          Velferdsstat, Oljefondet og økonomisk styring
+        </h2>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-6">
+          Den andre og tredje søylen i den nordiske modellen er <strong>velferdsstaten</strong> og <strong>økonomisk styring</strong>. Gjennom et stort spleiselag betaler arbeidstakere og bedrifter skatter og avgifter (som <strong>merverdiavgift / mva.</strong> hver gang du handler i butikken) til fellesskapet, slik at alle er sikret helsetjenester, skolegang, nødetater og trygd.
+        </p>
+
+        <!-- Infografikk 2 + Forklaring: Statsbudsjettet 2025 & Handlingsregelen -->
+        <figure class="rounded-2xl bg-white border border-nordic-border p-5 sm:p-6 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">Infografikk &amp; forklaring • Statsbudsjettet 2025</span>
+            <span class="text-[11px] text-nordic-muted">Statens inntektskilder (totalt 1 991 mrd. kr) • Kilde: Stortinget, 2025</span>
+          </div>
+          <svg viewBox="0 0 800 250" class="w-full h-auto mb-4" role="img" aria-label="Diagram over statens inntektskilder i statsbudsjettet 2025 på totalt 1991 milliarder kroner">
+            <!-- Horizontal proportion bars (max = 467 -> 360px) -->
+            <text x="16" y="34" font-size="12" font-weight="600" fill="var(--nordic-ink)">Arbeidsgiver- og trygdeavgift</text>
+            <rect x="240" y="20" width="360" height="20" rx="5" fill="var(--nordic-accent-dark)"/>
+            <text x="610" y="34" font-size="12" font-weight="700" fill="var(--nordic-ink)">467 mrd. kr</text>
+
+            <text x="16" y="68" font-size="12" font-weight="600" fill="var(--nordic-ink)">Skatt på inntekt og formue</text>
+            <rect x="240" y="54" width="335" height="20" rx="5" fill="var(--nordic-accent)"/>
+            <text x="585" y="68" font-size="12" font-weight="700" fill="var(--nordic-ink)">435 mrd. kr</text>
+
+            <text x="16" y="102" font-size="12" font-weight="600" fill="var(--nordic-ink)">Bruk av oljepenger (Oljefondet)</text>
+            <rect x="240" y="88" width="318" height="20" rx="5" fill="var(--nordic-accent)" opacity="0.82"/>
+            <text x="568" y="102" font-size="12" font-weight="700" fill="var(--nordic-ink)">413 mrd. kr</text>
+
+            <text x="16" y="136" font-size="12" font-weight="600" fill="var(--nordic-ink)">Merverdiavgift (mva. / moms)</text>
+            <rect x="240" y="122" width="315" height="20" rx="5" fill="var(--nordic-accent)" opacity="0.7"/>
+            <text x="565" y="136" font-size="12" font-weight="700" fill="var(--nordic-ink)">409 mrd. kr</text>
+
+            <text x="16" y="170" font-size="12" fill="var(--nordic-muted)">Renter, aksjeutbytte &amp; øvrig</text>
+            <rect x="240" y="156" width="120" height="20" rx="5" fill="var(--nordic-accent)" opacity="0.5"/>
+            <text x="370" y="170" font-size="12" fill="var(--nordic-muted)">155 mrd. kr (88 + 67)</text>
+
+            <text x="16" y="204" font-size="12" fill="var(--nordic-muted)">Bil, alkohol, tobakk &amp; andre avgifter</text>
+            <rect x="240" y="190" width="86" height="20" rx="5" fill="var(--nordic-accent)" opacity="0.35"/>
+            <text x="336" y="204" font-size="12" fill="var(--nordic-muted)">112 mrd. kr (19 + 24 + 69)</text>
+
+            <!-- Callout -->
+            <rect x="16" y="220" width="768" height="24" rx="6" fill="var(--nordic-accent-soft)"/>
+            <text x="400" y="236" text-anchor="middle" font-size="11" font-weight="700" fill="var(--nordic-accent-dark)">Største utgiftspost i 2025: Alderspensjon (300 mrd. kr) – øker når befolkningen blir eldre.</text>
+          </svg>
+          <div class="grid sm:grid-cols-2 gap-4 pt-4 border-t border-nordic-border text-xs sm:text-sm">
+            <div class="rounded-xl bg-nordic-bg p-4">
+              <h3 class="font-semibold text-nordic-ink mb-1">Oljefondet og handlingsregelen (maks 3 %)</h3>
+              <p class="text-nordic-muted leading-relaxed">
+                I 1990 opprettet Stortinget <strong>Statens pensjonsfond utland</strong> (Oljefondet), der olje- og gassinntektene investeres i utenlandske aksjer og eiendommer. Etter <strong>handlingsregelen</strong> (2001) kan politikerne bare bruke avkastningen (maks 3 % av fondets verdi per år), slik at pengene varer for kommende generasjoner og ikke skaper galopperende prisstigning i Norge.
+              </p>
+            </div>
+            <div class="rounded-xl bg-nordic-bg p-4">
+              <h3 class="font-semibold text-nordic-ink mb-1">Generasjonskontrakten</h3>
+              <p class="text-nordic-muted leading-relaxed">
+                Velferdsstaten bygger på en uskreven <strong>generasjonskontrakt</strong>: barn og pensjonister <em>får</em> mer fra fellesskapet enn de betaler inn, mens yrkesaktive voksne <em>betaler</em> mer i skatt enn de tar ut. Når befolkningen eldes og det blir færre yrkesaktive per pensjonist, settes denne kontrakten på prøve.
+              </p>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="my-5">
+          <img
+            src="images/norges-bank.jpg"
+            alt="Hovedinngangen til Norges Bank i Oslo"
+            class="w-full h-auto max-h-[360px] object-cover rounded-2xl shadow-md border border-nordic-border"
+            loading="lazy"
+          />
+          <figcaption class="mt-2 text-xs text-nordic-muted">
+            Norges Bank i Oslo styrer pengepolitikken og forvalter Oljefondet. Foto: Ssu (<a href="https://commons.wikimedia.org/wiki/File:Norges_Bank,_2024.jpg" target="_blank" rel="noopener" class="underline hover:text-nordic-ink">Wikimedia Commons</a>, CC BY-SA 4.0).
+          </figcaption>
+        </figure>
+
+        <!-- Finanspolitikk, pengepolitikk og likevektsledighet -->
+        <div class="grid sm:grid-cols-3 gap-4 mb-6 text-sm">
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <h3 class="font-semibold text-nordic-ink mb-1">Finanspolitikk</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Regjeringen foreslår og Stortinget vedtar <strong>statsbudsjettet</strong>. Ved høy ledighet kan staten øke pengebruken (f.eks. nye veier eller skolebygg i Telemark), eller kutte skatter for lavtlønte.
+            </p>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <h3 class="font-semibold text-nordic-ink mb-1">Pengepolitikk &amp; styringsrente</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              <strong>Norges Bank</strong> holder prisveksten (<strong>inflasjonen</strong>) nær 2 % i året. Når prisene stiger for raskt, settes <strong>styringsrenten</strong> opp på rentemøtene (8 ganger i året), slik at banklån blir dyrere og forbruket dempes.
+            </p>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <h3 class="font-semibold text-nordic-ink mb-1">Likevektsledighet (2–4 %)</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Økonomer (NOU 2023:30) peker på at en arbeidsledighet rundt 2–4 % gir balanse: er ledigheten nær 0 %, presses lønninger og priser så høyt opp at norske eksportbedrifter taper mot utlandet.
+            </p>
+          </div>
+        </div>
+
+        <!-- Supersammendrag Kap 5 Delemne 2 -->
+        <aside aria-label="Supersammendrag" class="mt-8 rounded-2xl border-l-4 border-nordic-accent bg-nordic-accentSoft/45 border-y border-r border-nordic-border p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accentDark">Supersammendrag • Kap. 5, Delemne 2</span>
+            <span class="text-[11px] font-medium text-nordic-muted">Kompetansemål: Velferdsstat og økonomisk styring</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-nordic-ink/90 list-disc list-inside">
+            <li><strong>Statsbudsjett og Oljefond:</strong> Skatter, mva. og maks 3 % avkastning fra Oljefondet (handlingsregelen) finansierer velferdsstaten.</li>
+            <li><strong>Generasjonskontrakten:</strong> Yrkesaktive finansierer barn og eldre; aldrende befolkning øker presset på pensjonsutgiftene.</li>
+            <li><strong>Finans- vs. pengepolitikk:</strong> Stortinget styrer statsbudsjettet (finanspolitikk), mens Norges Bank styrer styringsrenten for å holde inflasjonen rundt 2 % (pengepolitikk).</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- KAP 5 DELEMNE 3: NÆRINGSLIVET I NORGE OG TELEMARK -->
+      <section id="kap5-naeringsliv" data-spy class="mb-16 pt-4 border-t border-nordic-border">
+        <h2 class="font-serif text-3xl font-semibold tracking-tight text-nordic-ink mb-4">
+          Næringslivet i Norge, globalisering og Telemark
+        </h2>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-6">
+          For over hundre år siden var Norge først og fremst et jordbruks- og industrisamfunn. I dag jobber det store flertallet i tjenesteytende yrker. Norsk økonomi bygger på <strong>kapitalisme</strong> (der kapitaleiere eier produksjonsmidler og ansetter arbeidstakere – noe som kan skape interessekonflikter mellom overskudd, lønn og klima) og <strong>globalisering</strong>. Som en <strong>åpen økonomi</strong> er Norge avhengig av <em>import</em> og <em>eksport</em> gjennom avtaler som EØS, men møter også <strong>tollbarrierer</strong> når stormakter som USA bruker økt toll som politisk pressmiddel.
+        </p>
+
+        <!-- De tre næringssektorene -->
+        <div class="grid sm:grid-cols-3 gap-4 mb-6 text-sm">
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-nordic-accent mb-1">1. Råvarer</span>
+            <h3 class="font-semibold text-nordic-ink mb-1">Primærnæringene</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Jordbruk, skogbruk og fiske/oppdrett. På grunn av høye lønninger og <em>internasjonal arbeidsdeling</em> mottar bønder statlige <strong>subsidier</strong> (landbruksoppgjøret) for matberedskap, bosetting og sikkerhetspolitikk. Norsk oppdrettslaks er en stor eksportvare, men utfordres av lakselus og rømt fisk.
+            </p>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-nordic-accent mb-1">2. Bearbeiding</span>
+            <h3 class="font-semibold text-nordic-ink mb-1">Sekundærnæringene</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Industri, bygg/anlegg og vareproduksjon (ca. 21 % av arbeidsstyrken, ned fra 30 % rundt 1970). Automatisering og lavere kostnader i utlandet flyttet f.eks. mye klesindustri ut, men eksport av råolje, naturgass, aluminium, gjødsel og legeringer er fortsatt bærebjelker i norsk økonomi.
+            </p>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-nordic-accent mb-1">3. Tjenester</span>
+            <h3 class="font-semibold text-nordic-ink mb-1">Tertiærnæringene</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Den klart største sektoren i dag: helse og omsorg, varehandel, undervisning, transport, bank, reiseliv og IT. Veksten henger tett sammen med utbyggingen av velferdsstaten, kvinners inntog i arbeidslivet på 1960–80-tallet og innføringen av fedrekvoten i 1993.
+            </p>
+          </div>
+        </div>
+
+        <!-- Infografikk 3 + Forklaring: Ansatte i Norge fordelt på næring (SSB 2024) -->
+        <figure class="rounded-2xl bg-white border border-nordic-border p-5 sm:p-6 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">Infografikk &amp; forklaring • Hvor jobber vi?</span>
+            <span class="text-[11px] text-nordic-muted">Sysselsatte i Norge fordelt på næring • Kilde: SSB, 2024</span>
+          </div>
+          <svg viewBox="0 0 800 310" class="w-full h-auto mb-4" role="img" aria-label="Horisontalt stolpediagram over antall ansatte i ulike næringer i Norge i 2024">
+            <!-- Max = 620 800 -> 400px -->
+            <text x="12" y="26" font-size="11" font-weight="600" fill="var(--nordic-ink)">Helse- og omsorgstjenester</text>
+            <rect x="260" y="13" width="400" height="17" rx="4" fill="var(--nordic-accent-dark)"/>
+            <text x="668" y="26" font-size="11" font-weight="700" fill="var(--nordic-ink)">620 800</text>
+
+            <text x="12" y="56" font-size="11" font-weight="600" fill="var(--nordic-ink)">Varehandel og motorvognrep.</text>
+            <rect x="260" y="43" width="235" height="17" rx="4" fill="var(--nordic-accent)"/>
+            <text x="503" y="56" font-size="11" font-weight="700" fill="var(--nordic-ink)">364 300</text>
+
+            <text x="12" y="86" font-size="11" fill="var(--nordic-ink)">Bygge- og anleggsvirksomhet</text>
+            <rect x="260" y="73" width="163" height="17" rx="4" fill="var(--nordic-accent)" opacity="0.85"/>
+            <text x="431" y="86" font-size="11" fill="var(--nordic-muted)">253 100</text>
+
+            <text x="12" y="116" font-size="11" fill="var(--nordic-ink)">Undervisning</text>
+            <rect x="260" y="103" width="153" height="17" rx="4" fill="var(--nordic-accent)" opacity="0.78"/>
+            <text x="421" y="116" font-size="11" fill="var(--nordic-muted)">237 600</text>
+
+            <text x="12" y="146" font-size="11" fill="var(--nordic-ink)">Industri</text>
+            <rect x="260" y="133" width="146" height="17" rx="4" fill="var(--nordic-accent)" opacity="0.72"/>
+            <text x="414" y="146" font-size="11" fill="var(--nordic-muted)">225 900</text>
+
+            <text x="12" y="176" font-size="11" fill="var(--nordic-ink)">Offentlig admin. og forsvar</text>
+            <rect x="260" y="163" width="135" height="17" rx="4" fill="var(--nordic-accent)" opacity="0.65"/>
+            <text x="403" y="176" font-size="11" fill="var(--nordic-muted)">209 800</text>
+
+            <text x="12" y="206" font-size="11" fill="var(--nordic-ink)">Faglige og tekniske tjenester</text>
+            <rect x="260" y="193" width="107" height="17" rx="4" fill="var(--nordic-accent)" opacity="0.58"/>
+            <text x="375" y="206" font-size="11" fill="var(--nordic-muted)">166 400</text>
+
+            <text x="12" y="236" font-size="11" fill="var(--nordic-ink)">Bedriftsrettede tjenester</text>
+            <rect x="260" y="223" width="88" height="17" rx="4" fill="var(--nordic-accent)" opacity="0.5"/>
+            <text x="356" y="236" font-size="11" fill="var(--nordic-muted)">136 700</text>
+
+            <text x="12" y="266" font-size="11" fill="var(--nordic-ink)">Råolje og naturgass (inkl. tjen.)</text>
+            <rect x="260" y="253" width="42" height="17" rx="4" fill="var(--nordic-accent)" opacity="0.42"/>
+            <text x="310" y="266" font-size="11" fill="var(--nordic-muted)">65 000</text>
+
+            <text x="12" y="296" font-size="11" fill="var(--nordic-ink)">Jordbruk og skogbruk</text>
+            <rect x="260" y="283" width="31" height="17" rx="4" fill="var(--nordic-accent)" opacity="0.35"/>
+            <text x="299" y="296" font-size="11" fill="var(--nordic-muted)">48 200</text>
+          </svg>
+          <figcaption class="pt-3 border-t border-nordic-border text-xs text-nordic-muted leading-relaxed">
+            <strong>Tjenestesamfunnet i tall:</strong> Helse og omsorg (620 800) sysselsetter nesten tre ganger så mange som hele industrien (225 900), og over tolv ganger så mange som jordbruk og skogbruk (48 200). Samtidig skaper industrien og olje-/gassnæringen svært høye eksportverdier per ansatt.
+          </figcaption>
+        </figure>
+
+        <!-- Lokalt eksempel: Skien, Porsgrunn og Telemark -->
+        <div class="rounded-2xl bg-nordic-accentSoft/60 border border-nordic-accent/20 p-6 mb-6">
+          <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-nordic-accentDark mb-1">Lokalt næringsliv • Skien, Porsgrunn og Telemark</span>
+          <h3 class="text-lg font-semibold text-nordic-ink mb-3">Alle tre sektorer i ditt eget nærområde</h3>
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <figure>
+              <img
+                src="images/heroya-eramet.jpg"
+                alt="Eramets industrianlegg på Herøya Industripark i Porsgrunn"
+                class="w-full h-48 object-cover rounded-xl shadow-sm border border-nordic-border"
+                loading="lazy"
+              />
+              <figcaption class="mt-1.5 text-[11px] text-nordic-muted">
+                <strong>Sekundærnæring i Porsgrunn:</strong> Eramet og Yara på Herøya Industripark eksporterer til hele verden. Foto: Bitjungle (CC BY-SA 4.0, Wikimedia Commons).
+              </figcaption>
+            </figure>
+            <figure>
+              <img
+                src="images/sykehuset-telemark.jpg"
+                alt="Sykehuset Telemark i Skien"
+                class="w-full h-48 object-cover rounded-xl shadow-sm border border-nordic-border"
+                loading="lazy"
+              />
+              <figcaption class="mt-1.5 text-[11px] text-nordic-muted">
+                <strong>Tertiærnæring i Skien:</strong> Sykehuset Telemark er en av fylkets aller største arbeidsplasser og tar imot mange lærlinger fra helse- og oppvekstfag. Foto: Bitjungle (CC BY-SA 3.0, Wikimedia Commons).
+              </figcaption>
+            </figure>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-3 text-xs">
+            <div class="rounded-xl bg-white border border-nordic-border p-3.5">
+              <strong class="block text-nordic-ink mb-1">Primærnæring i Telemark</strong>
+              <span class="text-nordic-muted leading-relaxed">Skogbruk i innlandskommunene (tømmer nedover Telemarkskanalen) og frukt- og jordbruk i Midt-Telemark (Gvarv) og Nome gir viktig råstoffgrunnlag.</span>
+            </div>
+            <div class="rounded-xl bg-white border border-nordic-border p-3.5">
+              <strong class="block text-nordic-ink mb-1">Sekundærnæring i Grenland</strong>
+              <span class="text-nordic-muted leading-relaxed"><strong>Herøya Industripark</strong> i Porsgrunn (Yara, Eramet, grønn ammoniakk og batteri/energi) og industribedrifter i Skien gjør Grenland til et av Norges viktigste eksportsentre.</span>
+            </div>
+            <div class="rounded-xl bg-white border border-nordic-border p-3.5">
+              <strong class="block text-nordic-ink mb-1">Tertiærnæring rundt Hjalmar vgs</strong>
+              <span class="text-nordic-muted leading-relaxed"><strong>Sykehuset Telemark</strong>, skoler som <strong>Hjalmar Johansen vgs</strong>, Skien Fritidspark, handel (Herkules/Down Town) og offentlig forvaltning står for flest arbeidsplasser i Skien og Porsgrunn.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supersammendrag Kap 5 Delemne 3 -->
+        <aside aria-label="Supersammendrag" class="mt-8 rounded-2xl border-l-4 border-nordic-accent bg-nordic-accentSoft/45 border-y border-r border-nordic-border p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accentDark">Supersammendrag • Kap. 5, Delemne 3</span>
+            <span class="text-[11px] font-medium text-nordic-muted">Kompetansemål: Næringsgrunnlag og lokalsamfunn</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-nordic-ink/90 list-disc list-inside">
+            <li><strong>Åpen økonomi:</strong> Norge er avhengig av handel (EØS, eksport og import), men skjermer bl.a. jordbruket med toll og subsidier.</li>
+            <li><strong>Tre sektorer:</strong> Færre jobber i primær- og sekundærnæringene, mens tjenestesektoren (helse, handel, undervisning) er størst.</li>
+            <li><strong>Grenland og Telemark:</strong> Kombinerer skog-/landbruk i fylket, tung eksportindustri på Herøya i Porsgrunn og store tjenestearbeidsplasser som Sykehuset Telemark i Skien.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- KAP 5 DELEMNE 4: UTFORDRINGER OG FREMTIDENS ARBEIDSLIV -->
+      <section id="kap5-fremtid" data-spy class="mb-16 pt-4 border-t border-nordic-border">
+        <h2 class="font-serif text-3xl font-semibold tracking-tight text-nordic-ink mb-4">
+          Utfordringer i vår tid og kunstig intelligens (KI)
+        </h2>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-6">
+          I <em>FNs menneskerettighetserklæring</em> (artikkel 23 og 24) har alle rett til arbeid og rettferdige vilkår – men også rett til hvile og fritid. Verdens lengstlevende lykkestudie ved Harvard viser at gode relasjoner til andre mennesker betyr langt mer for helse og livskvalitet enn rikdom eller status. Derfor tester enkelte bedrifter ut kortere arbeidsdager (6-timersdag), 4-dagersuke eller «4+1-modeller» der én dag styres fritt av de ansatte.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-6">
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-1">Nav, dagpenger og «arbeidslinja»</h3>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              Å miste jobben kan være en stor økonomisk og psykisk krise. <strong>Nav</strong> gir økonomisk trygghet som <strong>dagpenger</strong> (litt over 60 % av inntekt opp til ca. 750 000 kr i 2025), arbeidsavklaringspenger, sykepenger og <strong>uføretrygd</strong>, og hjelper folk tilbake i jobb via kurs og videreutdanning. Prinsippet om <strong>arbeidslinja</strong> betyr at det alltid skal lønne seg å jobbe fremfor å motta stønad.
+            </p>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-1">Eldrebølge, pensjonsreform og svart arbeid</h3>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              Når vi lever lenger og får færre barn, øker utgiftene til pensjon og helse. Derfor ble det i 2024 vedtatt at <strong>pensjonsalderen</strong> for dem født i 1964 eller senere skal øke i takt med levealderen. Samtidig svekker <strong>svart arbeid</strong> (arbeid uten skatt og registrering) spleiselaget, og den som jobber eller kjøper svart mister rett til sykepenger, pensjon, CV-erfaring og reklamasjonsrett.
+            </p>
+          </div>
+        </div>
+
+        <!-- KI og fremtidens arbeidsliv -->
+        <div class="rounded-2xl bg-white border border-nordic-border p-6 mb-6">
+          <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-nordic-accent mb-1">Teknologi i endring</span>
+          <h3 class="text-lg font-semibold text-nordic-ink mb-2">Kunstig intelligens (KI) og automatisering på godt og vondt</h3>
+          <p class="text-sm text-nordic-ink/90 leading-relaxed mb-3">
+            Akkurat som symaskinen og slåmaskinen tidligere erstattet manuelt arbeid, endrer roboter og <strong>kunstig intelligens (KI)</strong> dagens jobber. I helsevesenet brukes KI allerede positivt: ved Vestre Viken helseforetak analyserer KI røntgenbilder raskere slik at brudd oppdages straks og helsepersonell får mer tid til pasientene. Samtidig peker forskere som Henrik Skaug Sætra på at helautomatiserte varelagre og KI-verktøy kan erstatte rutinepreget konsulent- og kontorarbeid – og tester viser at KI allerede slår mennesker i bilde-, tale- og tekstgjenkjenning.
+          </p>
+          <p class="text-sm text-nordic-ink/90 leading-relaxed">
+            For deg som går på <strong>Hjalmar Johansen vgs</strong> – enten du sikter mot læretid som helsefagarbeider eller barne- og ungdomsarbeider i Skien, vil inn i idretts- og treningsbransjen, eller skal studere videre – betyr dette to ting: menneskelig omsorg, praktisk håndlag og relasjoner blir enda viktigere, og <em>livslang læring</em> (å ta nye kurs og videreutdanning gjennom hele livet) blir den nye normalen.
+          </p>
+        </div>
+
+        <!-- Supersammendrag Kap 5 Delemne 4 -->
+        <aside aria-label="Supersammendrag" class="mt-8 rounded-2xl border-l-4 border-nordic-accent bg-nordic-accentSoft/45 border-y border-r border-nordic-border p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accentDark">Supersammendrag • Kap. 5, Delemne 4</span>
+            <span class="text-[11px] font-medium text-nordic-muted">Kompetansemål: Teknologi og fremtidens arbeidsliv</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-nordic-ink/90 list-disc list-inside">
+            <li><strong>Trygghet og arbeidslinja:</strong> Nav sikrer inntekt (dagpenger, uføretrygd) og oppfølging, men systemet skal gjøre det lønnsomt å jobbe.</li>
+            <li><strong>To store trusler mot spleiselaget:</strong> Eldrebølgen (som ga høyere pensjonsalder fra 2024) og ulovlig svart arbeid.</li>
+            <li><strong>KI i arbeidslivet:</strong> Frigjør tid i f.eks. helsevesenet, men utfordrer rutinejobber og krever livslang læring.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- KAP 5: SAMMENDRAG -->
+      <section id="kap5-sammendrag" data-spy class="mb-16 pt-4 border-t border-nordic-border">
+        <div class="rounded-2xl bg-nordic-ink text-white p-6 sm:p-8">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider text-teal-300 mb-2">Kort oppsummert</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold mb-4">Sammendrag av Kapittel 5</h2>
+          <ul class="space-y-3 text-sm text-slate-200 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-teal-400 shrink-0"></span>
+              <span><strong>Det norske arbeidslivet:</strong> Arbeidsmiljøloven, Arbeidstilsynet og den nordiske samfunnsmodellen bygger på tillit, trepartssamarbeid (arbeidstakere, arbeidsgivere og myndigheter) og kollektive lønnsoppgjør fremfor lovfestet minstelønn.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-teal-400 shrink-0"></span>
+              <span><strong>Velferdsstat og økonomisk styring:</strong> Statsbudsjettet (1 991 mrd. kr i 2025) og handlingsregelen for Oljefondet (maks 3 %) sikrer generasjonskontrakten, mens Stortinget (finanspolitikk) og Norges Bank (styringsrenten) holder økonomien stabil.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-teal-400 shrink-0"></span>
+              <span><strong>Næringslivet i Norge og Telemark:</strong> Tjenestesektoren sysselsetter flest (f.eks. Sykehuset Telemark og skolene i Skien), mens eksportindustrien på Herøya i Porsgrunn og primærnæringene i Telemark skaper viktige verdier i en åpen økonomi.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-teal-400 shrink-0"></span>
+              <span><strong>Fremtidens arbeidsliv:</strong> Nav og arbeidslinja støtter dem som faller utenfor, samtidig som eldrebølge, svart arbeid og kunstig intelligens (KI) krever omstilling og livslang læring.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- KAP 5: OPPGAVER -->
+      <section id="kap5-oppgaver" data-spy class="mb-16 pt-4 border-t border-nordic-border">
+        <h2 class="font-serif text-3xl font-semibold tracking-tight text-nordic-ink mb-6">
+          Oppgaver til Kapittel 5
+        </h2>
+        <div class="rounded-2xl bg-white border border-nordic-border p-6">
+          <ol class="list-decimal list-inside space-y-2.5 text-sm text-nordic-ink/90">
+            <li>Forklar de tre søylene i <em>den nordiske samfunnsmodellen</em>, og gi et eksempel på hvordan <em>trepartssamarbeidet</em> fungerer på Hjalmar Johansen vgs eller i industrien i Porsgrunn.</li>
+            <li>Hva er forskjellen på <em>finanspolitikk</em> og <em>pengepolitikk</em>, og hvorfor har Stortinget vedtatt <em>handlingsregelen</em> på maks 3 % av Oljefondets verdi?</li>
+            <li><strong>Intervju i nærmiljøet (Skien/Porsgrunn):</strong> Velg en ansatt på Hjalmar Johansen vgs eller en lokal bedrift i Grenland (f.eks. på Herøya, Sykehuset Telemark eller i Skien Fritidspark). Finn ut hvilken næringssektor arbeidsplassen tilhører, hvorfor den ligger akkurat her, og hvordan digitalisering eller bærekraft har endret arbeidet.</li>
+            <li>Hvorfor ønsker økonomer en <em>likevektsledighet</em> på 2–4 % fremfor 0 %, og hva betyr <em>arbeidslinja</em> i Nav-systemet?</li>
+            <li>Drøft to muligheter og to utfordringer ved bruk av <em>kunstig intelligens (KI)</em> i yrket du selv kan tenke deg etter videregående.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- KAP 5: BEGREPSBANK -->
+      <section id="kap5-begrepsbank" data-spy class="mb-16 pt-4 border-t border-nordic-border">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">Oppslagsverk • Kapittel 5</span>
+            <h2 class="font-serif text-3xl font-semibold tracking-tight text-nordic-ink">
+              Begrepsbank: Arbeidsliv og næringsliv
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3 text-sm">
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Arbeidsgiverforening &amp; fagforening</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Fagforeninger (LO, Unio, YS, Akademikerne) kjemper for arbeidstakernes interesser; arbeidsgiverforeninger (NHO, Virke, KS) representerer arbeidsgiverne.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Arbeidslinja</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Prinsippet om at velferdsordninger skal utformes slik at det alltid lønner seg å jobbe fremfor å motta trygd.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Arbeidsmiljøloven &amp; Arbeidstilsynet</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Hovedloven for norsk arbeidsliv (krav til helsefremmende arbeid og arbeidstid), og etaten som kontrollerer at loven følges.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Dagpenger &amp; uføretrygd</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Dagpenger er midlertidig inntektssikring fra Nav ved arbeidsledighet (ca. 60 % av tidligere lønn); uføretrygd gis ved varig nedsatt arbeidsevne av helsegrunner.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Den nordiske samfunnsmodellen</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Samfunnssystemet i Norden basert på tillit, trepartssamarbeid, velferdsstat og aktiv økonomisk styring.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Finans- &amp; pengepolitikk</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Finanspolitikk er styring via statsbudsjettet (Stortinget); pengepolitikk er styring av inflasjon via styringsrenten (Norges Bank).</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Generasjonskontrakten</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Den uskrevne avtalen om at yrkesaktive betaler inn mer skatt enn de tar ut, slik at barn og pensjonister får velferdstjenester og pensjon.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Globalisering &amp; åpen økonomi</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Økt handel og samhandling over landegrenser; Norge er en åpen økonomi som er avhengig av import og eksport.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Handlingsregelen &amp; Oljefondet</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Regelen (2001) om at politikerne maks kan bruke 3 % av Statens pensjonsfond utlands verdi årlig i statsbudsjettet.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Inflasjon &amp; styringsrente</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Inflasjon er generell prisstigning (mål: ca. 2 % i året); styringsrenten er renten bankene betaler i Norges Bank for å regulere økonomien.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Kapitalisme</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Økonomisk system der private kapitaleiere eier produksjonsmidler og ansetter arbeidstakere mot lønn.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Konkurransekraft</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Norske bedrifters evne til å selge varer og tjenester i konkurranse med utlandet uten at lønns- og kostnadsnivået blir for høyt.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Likevektsledighet</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Nivået på arbeidsledighet (ca. 2–4 %) der arbeidsmarkedet er i balanse uten at lønn og priser løper løpsk.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Lønnsoppgjør &amp; tariffavtale</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Årlige lønnsforhandlinger mellom partene, og toårige tariffavtaler om både lønn og arbeidsvilkår.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Primær-, sekundær- &amp; tertiærnæringer</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Råvareproduksjon (jordbruk, skogbruk, fiske), industri/vareproduksjon (Herøya) og tjenesteyting (helse, skole, handel).</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Streik, lockout &amp; tvungen lønnsnemnd</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Lovlige kampmidler ved tariffbrudd (arbeidsnedleggelse eller utestengelse), som staten kan stanse med tvungen lønnsnemnd hvis liv og helse trues.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Subsidier &amp; tollbarrierer</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Statlig pengestøtte (f.eks. til bønder) og avgifter på importvarer for å beskytte egen produksjon.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Svart arbeid</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Ulovlig arbeid uten skatt og rapportering – svekker velferdsstaten og fjerner rettigheter til sykepenger, pensjon og reklamasjon.</dd>
+          </div>
+        </div>
+      </section>
+
       <!-- Plassholder for neste kapittel -->
       <section id="future-chapters-notice" class="rounded-2xl border border-dashed border-nordic-border bg-white/60 p-6 text-center">
         <p class="text-xs font-semibold uppercase tracking-wider text-nordic-muted mb-1">Videre i Nils sin samfunnsbok</p>
-        <p class="text-sm font-medium text-nordic-ink">Kapittel 5: Skape verdier og påfølgende kapitler kobles på via venstremenyen etter hvert som de publiseres.</p>
+        <p class="text-sm font-medium text-nordic-ink">Kapittel 6: Ulikhet og utenforskap og påfølgende kapitler kobles på via venstremenyen etter hvert som de publiseres.</p>
       </section>
 
       <footer class="mt-12 pt-6 border-t border-nordic-border text-xs text-nordic-muted flex flex-col sm:flex-row items-center justify-between gap-2">
-        <span>Nils sin samfunnsbok — Kapittel 1–4</span>
+        <span>Nils sin samfunnsbok — Kapittel 1–5</span>
         <span>Bygget med Tailwind CSS</span>
       </footer>
     </main>
@@ -4369,7 +5051,6 @@
     //    Sett `url` til filbanen (f.eks. "kapittel-2.html") og `ready: true`.
     // =========================================================================
     const FUTURE_CHAPTERS = [
-      { number: 5, title: 'Skape verdier', url: '#future-chapters-notice', ready: false },
       { number: 6, title: 'Ulikhet og utenforskap', url: '#future-chapters-notice', ready: false },
       { number: 7, title: 'Globale utfordringer', url: '#future-chapters-notice', ready: false },
     ];
