@@ -764,7 +764,7 @@
             <a href="#velkommen" data-spy-link="velkommen" class="spy-link flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border border-nordic-border bg-nordic-bg/70 text-xs font-medium text-nordic-ink hover:bg-white transition">
               <span>🏠 Startside</span>
             </a>
-            <button type="button" onclick="window.print()" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-nordic-accent text-white dark:text-slate-950 text-xs font-semibold hover:bg-nordic-accentDark transition">
+            <button id="sidebar-pdf-btn" type="button" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-nordic-accent text-white dark:text-slate-950 text-xs font-semibold hover:bg-nordic-accentDark transition">
               <span>📄 PDF</span>
             </button>
             <a href="https://nilsnaas.github.io/Startside/" title="Tilbake til fagportalen for å velge fag eller bok" class="col-span-2 flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border-2 border-blue-600/80 dark:border-blue-400/80 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-900 dark:text-slate-100 hover:bg-blue-50 dark:hover:bg-slate-800 transition">
@@ -787,16 +787,16 @@
     <main id="main-content" class="flex-1 min-w-0 px-5 sm:px-8 lg:px-14 py-8 lg:py-12 max-w-4xl mx-auto">
 
       <!-- Toppnavigasjon mellom kapitler -->
-      <div class="flex items-center justify-between text-xs text-nordic-muted pb-6 mb-8 border-b border-nordic-border">
-        <span class="inline-flex items-center gap-1.5 opacity-50 cursor-not-allowed">
+      <div id="top-chapter-bar" class="hidden flex items-center justify-between text-xs text-nordic-muted pb-6 mb-8 border-b border-nordic-border">
+        <a id="top-prev-chapter" href="#velkommen" class="inline-flex items-center gap-1.5 hover:text-nordic-ink transition">
           <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
           </svg>
-          Forrige kapittel
-        </span>
-        <span class="font-medium text-nordic-ink">Kapittel 1–5</span>
-        <a href="#kap3-intro" class="inline-flex items-center gap-1.5 text-nordic-accent hover:text-nordic-accentDark font-medium transition">
-          Hopp til Kapittel 1: Bli samfunnsborger
+          <span>Forrige kapittel</span>
+        </a>
+        <span id="top-current-chapter" class="font-medium text-nordic-ink">Kapittel 1–5</span>
+        <a id="top-next-chapter" href="#kap3-intro" class="inline-flex items-center gap-1.5 text-nordic-accent hover:text-nordic-accentDark font-medium transition">
+          <span>Neste kapittel</span>
           <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
           </svg>
@@ -5219,11 +5219,116 @@
       });
     }
 
+    const CHAPTER_VIEWS = [
+      { key: 'kap1', title: 'Kapittel 1: Bli samfunnsborger', intro: 'kap3-intro', navList: 'chapter-3-links', match: (id) => id.startsWith('kap3-') },
+      { key: 'kap2', title: 'Kapittel 2: Politikk', intro: 'intro', navList: 'chapter-1-links', match: (id) => ['intro', 'makt-og-politikk', 'partienes-plassering', 'ideologi-og-fakta', 'sammendrag', 'oppgaver', 'kap1-begrepsbank'].includes(id) },
+      { key: 'kap3', title: 'Kapittel 3: Demokratiet i praksis', intro: 'kap2-intro', navList: 'chapter-2-links', match: (id) => id.startsWith('kap2-') },
+      { key: 'kap4', title: 'Kapittel 4: Kultur og mangfold', intro: 'kap4-intro', navList: 'chapter-4-links', match: (id) => id.startsWith('kap4-') },
+      { key: 'kap5', title: 'Kapittel 5: Arbeidsliv og næringsliv', intro: 'kap5-intro', navList: 'chapter-5-links', match: (id) => id.startsWith('kap5-') },
+    ];
+    let currentViewKey = 'velkommen';
+
+    function findChapterForTarget(targetId) {
+      if (!targetId || targetId === 'velkommen') return null;
+      const direct = CHAPTER_VIEWS.find((c) => c.match(targetId));
+      if (direct) return direct;
+      const el = document.getElementById(targetId);
+      const sec = el?.closest('section[id]');
+      if (sec) return CHAPTER_VIEWS.find((c) => c.match(sec.id)) || null;
+      return null;
+    }
+
+    function activateView(hashOrId, pushHash = false) {
+      const targetId = (hashOrId || '').replace(/^#/, '') || 'velkommen';
+      const chapter = findChapterForTarget(targetId);
+      currentViewKey = chapter ? chapter.key : 'velkommen';
+
+      const allSections = document.querySelectorAll('main > section[id]');
+      const topBar = document.getElementById('top-chapter-bar');
+
+      if (!chapter) {
+        allSections.forEach((sec) => sec.classList.toggle('hidden', sec.id !== 'velkommen'));
+        topBar?.classList.add('hidden');
+      } else {
+        allSections.forEach((sec) => sec.classList.toggle('hidden', !chapter.match(sec.id)));
+        const introEl = document.getElementById(chapter.intro);
+        if (introEl) {
+          introEl.classList.remove('border-t-2', 'pt-10');
+        }
+        topBar?.classList.remove('hidden');
+
+        const idx = CHAPTER_VIEWS.indexOf(chapter);
+        const prev = CHAPTER_VIEWS[idx - 1];
+        const next = CHAPTER_VIEWS[idx + 1];
+        const prevLink = document.getElementById('top-prev-chapter');
+        const nextLink = document.getElementById('top-next-chapter');
+        const curLabel = document.getElementById('top-current-chapter');
+
+        if (curLabel) curLabel.textContent = chapter.title;
+        if (prevLink) {
+          prevLink.href = prev ? `#${prev.intro}` : '#velkommen';
+          prevLink.querySelector('span').textContent = prev ? `Forrige: Kap. ${idx}` : 'Til forsiden';
+        }
+        if (nextLink) {
+          nextLink.classList.toggle('invisible', !next);
+          if (next) {
+            nextLink.href = `#${next.intro}`;
+            nextLink.querySelector('span').textContent = `Neste: Kap. ${idx + 2}`;
+          }
+        }
+      }
+
+      // Utvid aktivt kapittel i venstremenyen og skjul øvrige
+      document.querySelectorAll('.chapter-toggle').forEach((btn) => {
+        const listId = btn.getAttribute('data-target');
+        const list = document.getElementById(listId);
+        const chevron = btn.querySelector('.chevron');
+        const shouldOpen = chapter && listId === chapter.navList;
+        btn.setAttribute('aria-expanded', String(Boolean(shouldOpen)));
+        list?.classList.toggle('hidden', !shouldOpen);
+        chevron?.classList.toggle('rotate-90', Boolean(shouldOpen));
+      });
+
+      if (pushHash && window.location.hash !== `#${targetId}`) {
+        history.pushState(null, '', `#${targetId}`);
+      }
+
+      if (!chapter || targetId === chapter.intro) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      } else {
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      window.dispatchEvent(new Event('scroll'));
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       renderFutureChapters();
       initScrollSpy();
       initReadingProgress();
       initNavigationControls();
+
+      // Fange opp alle interne ankerlenker for kapittel- og seksjonsvisning
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          const href = a.getAttribute('href');
+          if (!href || href === '#') return;
+          e.preventDefault();
+          activateView(href, true);
+        });
+      });
+
+      window.addEventListener('hashchange', () => activateView(window.location.hash, false));
+
+      document.getElementById('sidebar-pdf-btn')?.addEventListener('click', () => {
+        if (currentViewKey !== 'velkommen') {
+          document.body.setAttribute('data-print-only', currentViewKey);
+        }
+        window.print();
+      });
+
+      activateView(window.location.hash || '#velkommen', false);
     });
   </script>
 <script>
