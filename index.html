@@ -256,7 +256,8 @@
       body[data-print-only="kap2"] section[id^="kap2-"],
       body[data-print-only="kap2"] section[id^="kap3-"],
       body[data-print-only="kap2"] section[id^="kap4-"],
-      body[data-print-only="kap2"] section[id^="kap5-"] {
+      body[data-print-only="kap2"] section[id^="kap5-"],
+      body[data-print-only="kap2"] section[id^="kap6-"] {
         display: none !important;
       }
       body[data-print-only="kap3"] section:not([id^="kap2-"]) {
@@ -268,11 +269,15 @@
       body[data-print-only="kap5"] section:not([id^="kap5-"]) {
         display: none !important;
       }
+      body[data-print-only="kap6"] section:not([id^="kap6-"]) {
+        display: none !important;
+      }
       body[data-print-only="kap1"] #kap3-intro,
       body[data-print-only="kap2"] #intro,
       body[data-print-only="kap3"] #kap2-intro,
       body[data-print-only="kap4"] #kap4-intro,
-      body[data-print-only="kap5"] #kap5-intro {
+      body[data-print-only="kap5"] #kap5-intro,
+      body[data-print-only="kap6"] #kap6-intro {
         border-top: none !important;
         padding-top: 0 !important;
       }
@@ -747,6 +752,62 @@
           </ul>
         </div>
 
+        <!-- Kapittel 6 (aktivt, sammentrukket som standard) -->
+        <div class="mb-4">
+          <button type="button" class="chapter-toggle w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-semibold text-nordic-ink bg-nordic-bg hover:bg-nordic-accentSoft/60 transition" data-target="chapter-6-links" aria-expanded="false">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-nordic-accent text-white text-xs font-bold">6</span>
+              <span class="truncate">Innafor eller utafor? Ulikhet i Norge</span>
+            </span>
+            <svg class="chevron h-4 w-4 text-nordic-muted transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <ul id="chapter-6-links" class="hidden mt-1.5 space-y-0.5 pl-3 border-l border-nordic-border ml-4">
+            <li>
+              <a href="#kap6-intro" data-spy-link="kap6-intro" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Intro &amp; kompetansemål
+              </a>
+            </li>
+            <li>
+              <a href="#kap6-ulikhet" data-spy-link="kap6-ulikhet" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Sosial ulikhet &amp; lavinntekt
+              </a>
+            </li>
+            <li>
+              <a href="#kap6-utenfor-arbeid" data-spy-link="kap6-utenfor-arbeid" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Utenfor arbeidslivet
+              </a>
+            </li>
+            <li>
+              <a href="#kap6-oppvekst" data-spy-link="kap6-oppvekst" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Oppvekst &amp; bydelsskiller
+              </a>
+            </li>
+            <li>
+              <a href="#kap6-velferdsdebatt" data-spy-link="kap6-velferdsdebatt" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Velferdsstat &amp; mobilitet
+              </a>
+            </li>
+            <li>
+              <a href="#kap6-sammendrag" data-spy-link="kap6-sammendrag" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Sammendrag
+              </a>
+            </li>
+            <li>
+              <a href="#kap6-oppgaver" data-spy-link="kap6-oppgaver" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Oppgaver
+              </a>
+            </li>
+            <li>
+              <a href="#kap6-begrepsbank" data-spy-link="kap6-begrepsbank" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Begrepsbank
+              </a>
+            </li>
+          </ul>
+        </div>
+
         <!--
           UTVIDELSESOMRÅDE FOR KOMMENDE KAPITLER
           Når kapittel 2, 3 osv. opprettes (f.eks. kapittel-2.html eller seksjoner),
@@ -857,7 +918,7 @@
         <!-- Hurtigoversikt over kapitlene -->
         <div class="flex items-center justify-between mb-3">
           <h2 class="font-serif text-2xl font-bold text-nordic-ink">Kapitler i boken</h2>
-          <span class="text-xs font-medium text-nordic-muted">5 kapitler tilgjengelig</span>
+          <span class="text-xs font-medium text-nordic-muted">6 kapitler tilgjengelig</span>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
           <a href="#kap3-intro" class="group rounded-2xl bg-white border border-nordic-border hover:border-nordic-accent p-4 transition shadow-2xs">
@@ -903,6 +964,15 @@
             </div>
             <h2 class="font-serif font-semibold text-nordic-ink mb-1">Arbeidsliv og næringsliv</h2>
             <p class="text-xs text-nordic-muted leading-relaxed">Den nordiske modellen, statsbudsjettet, industri på Herøya og KI.</p>
+          </a>
+
+          <a href="#kap6-intro" class="group rounded-2xl bg-white border border-nordic-border hover:border-nordic-accent p-4 transition shadow-2xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-nordic-accent text-white text-xs font-bold">6</span>
+              <span class="text-xs text-nordic-muted group-hover:text-nordic-accent transition">Åpne →</span>
+            </div>
+            <h2 class="font-serif font-semibold text-nordic-ink mb-1">Innafor eller utafor? Ulikhet i Norge</h2>
+            <p class="text-xs text-nordic-muted leading-relaxed">Lavinntekt, trygd og NAV, bydelsskiller, yrkesfag og sosial mobilitet.</p>
           </a>
         </div>
       </section>
@@ -5048,14 +5118,511 @@
         </div>
       </section>
 
+      <!-- =================================================================== -->
+      <!-- KAPITTEL 6: ULIKHET OG UTENFORSKAP                                  -->
+      <!-- =================================================================== -->
+      <section id="kap6-intro" data-spy class="mb-16 pt-10 border-t-2 border-nordic-border">
+        <div class="nordic-hero-bg rounded-3xl bg-white border border-nordic-border p-6 sm:p-9 shadow-2xs mb-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="inline-flex items-center gap-2 rounded-full bg-nordic-accentSoft px-3 py-1 text-xs font-semibold text-nordic-accentDark">
+              <span>Kapittel 6</span>
+              <span aria-hidden="true">•</span>
+              <span>Samfunnsfag (Ulikhet &amp; velferd)</span>
+            </div>
+            <span class="text-xs font-medium text-nordic-muted">Sist faglig oppdatert: 2026 (SSB / NAV)</span>
+          </div>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-nordic-ink mb-4">
+            Innafor eller utafor? Ulikhet i Norge
+          </h1>
+          <p class="text-base text-nordic-muted leading-relaxed max-w-2xl">
+            Norge er et av landene i verden med minst økonomiske forskjeller, men likevel vokser flere titalls tusen barn opp i husholdninger med vedvarende lavinntekt – og i Skien ligger andelen klart over landsgjennomsnittet. I dette kapittelet ser vi på hva sosial ulikhet og utenforskap betyr i hverdagen, hvorfor noen havner utenfor arbeidslivet, og hvordan velferdsstaten og skolen skal gi alle like muligheter.
+          </p>
+        </div>
+
+        <!-- Kontrastfortelling: Eliza og Trygve -->
+        <div class="grid sm:grid-cols-2 gap-4 mb-6 text-sm">
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-nordic-accent mb-1">Arbeidshverdag A</span>
+            <h2 class="font-serif font-semibold text-nordic-ink mb-1">Eliza – renholder</h2>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Starter tidlig på morgenen, har fast arbeidstid, tungt fysisk arbeid og en månedslønn rundt 33 000 kr før skatt. Hun kan ikke ta hjemmekontor når kroppen verker eller barna er syke, og må snu på krona i matbutikken og når det trengs nytt idrettsutstyr.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-nordic-accent mb-1">Arbeidshverdag B</span>
+            <h2 class="font-serif font-semibold text-nordic-ink mb-1">Trygve – seniorrådgiver</h2>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Har høyere utdanning, fleksitid, mulighet for hjemmekontor og en månedslønn rundt 180 000 kr. Han har råd til bolig i rolige strøk, sunn mat, ferier og kan enkelt ta en ekstra «hjemmedag» hvis han er litt sliten – uten å tape inntekt.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kompetansemål -->
+        <div class="rounded-2xl bg-white border border-nordic-border p-5 sm:p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-nordic-muted mb-3">Kompetansemål i dette kapittelet (LK20)</p>
+          <ul class="space-y-2 text-xs sm:text-sm text-nordic-ink/90 list-disc list-inside">
+            <li>Innhente informasjon om ulike former for sosial ulikhet i Norge og drøfte sammenhengen mellom ulikhet og utenforskap.</li>
+            <li>Drøfte hvordan personlig økonomi, kommersiell påvirkning og forbruk påvirker enkeltpersoner, grupper og samfunnet.</li>
+            <li>Utforske og beskrive hvordan organiseringen av samfunnet og arbeidslivet i Norge har endret seg, og drøfte hvordan den nordiske samfunnsmodellen møter utfordringer enkeltpersoner og samfunnet står overfor.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- KAP 6 DELEMNE 1: HVA ER SOSIAL ULIKHET OG UTENFORSKAP? -->
+      <section id="kap6-ulikhet" data-spy class="mb-16 pt-4 border-t border-nordic-border">
+        <h2 class="font-serif text-3xl font-semibold tracking-tight text-nordic-ink mb-4">
+          Hva er sosial ulikhet og utenforskap?
+        </h2>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-5">
+          <strong>Sosial ulikhet</strong> handler om at samfunnets <em>goder og byrder</em> – som inntekt, formue, helse, makt og valgmuligheter – er systematisk skjevt fordelt mellom grupper. Selv om alle formelt har like rettigheter i Norge, har ikke alle de samme mulighetene i praksis. Den enkeltes <strong>sosiale bakgrunn</strong> – hvilken utdanning, inntekt og hvilket nettverk foreldrene har – påvirker ofte hvilke dører som åpner seg. Når forskjellene går i arv over generasjoner, snakker samfunnsvitere om <strong>sosiale klasser</strong> eller <strong>sosiale lag</strong>.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-6 text-sm">
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-1.5">Ulike valgmuligheter &amp; arbeidsvilkår</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Inntekt styrer hva du kan kjøpe, hvor du kan bo og hvor trygg du er hvis vaskemaskinen ryker. Samtidig følger <strong>arbeidsvilkårene</strong> ofte lønnsnivået: yrker med lavere lønn har oftere tunge løft, skiftarbeid og lite innflytelse over egen arbeidsdag, mens høytlønte oftere har fleksitid, hjemmekontor og kontroll.
+            </p>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-1.5">Ulik helse &amp; levealder</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Selv om kvinner i Norge i snitt lever rundt 3,5 år lenger enn menn, er forskjellene mellom <strong>sosiale lag</strong> enda større. Personer med høy inntekt og utdanning har i snitt bedre kosthold, mer overskudd til trening og mindre helseskadelig arbeidsstress – og lever derfor flere år lenger enn dem med lavest inntekt og utdanning.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bilde 1: Skien Fritidspark (utenforskap og fritid) -->
+        <figure class="rounded-2xl bg-white border border-nordic-border overflow-hidden mb-6 shadow-2xs">
+          <img src="images/skien-fritidspark.jpg" alt="Hovedinngangen til Skien Fritidspark ved Hjalmar Johansen vgs" class="w-full h-auto block" loading="lazy" />
+          <figcaption class="px-5 py-3 text-xs text-nordic-muted bg-nordic-bg/60 border-t border-nordic-border">
+            <strong>Fritid og fellesskap i Skien:</strong> Skien Fritidspark – vegg i vegg med Hjalmar Johansen vgs – rommer alt fra badeanlegg og klatrevegg til ishall. Når familien har stram økonomi, kan kontingenter og utstyr likevel bli en barriere. Foto: Bitjungle (CC BY-SA 3.0).
+          </figcaption>
+        </figure>
+
+        <h3 class="font-serif text-xl font-semibold text-nordic-ink mb-2">Utenforskap, fritid og «Skien-tiltak»</h3>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-5">
+          <strong>Utenforskap</strong> betyr å stå på utsiden av viktige fellesskap som skole, vennegjeng, fritidsaktiviteter eller arbeidsliv. Det kan skyldes mobbing, sykdom eller dårlig råd. Forskning viser at ungdom fra lavere sosiale lag har fem ganger større sjanse for aldri å ha deltatt i organisert idrett enn ungdom fra ressurssterke hjem, og frafallet er høyere når utstyr, reiser og treningsavgifter koster mye. Derfor har Skien kommune egne ordninger som <strong>Kontingentkassa</strong>, gratis utlån via utstyrssentraler (BUA) og inntektsgradert barnehagebetaling for at barn og unge skal kunne delta på <strong>Skien Fritidspark</strong> og i lokale idrettslag uansett foreldrenes lommebok.
+        </p>
+
+        <h3 class="font-serif text-xl font-semibold text-nordic-ink mb-2">Lavinntekt, SIFO-budsjett og oppdaterte SSB-tall</h3>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-5">
+          I Norge er det svært få som lever i <em>absolutt fattigdom</em> (mangel på mat, rent vann og tak over hodet), men mange opplever <em>relativ fattigdom</em> – å ha så mye mindre enn folk flest at man ikke kan delta i et vanlig sosialt liv. I offisiell statistikk brukes grensen for <strong>vedvarende lavinntekt (EU-60)</strong>: å ha under <strong>60 % av medianinntekten</strong> i landet etter skatt over en treårsperiode. For å vurdere hva det faktisk koster å leve et nøkternt liv i Norge, beregner forbruksforskere hvert år <strong>SIFO-referansebudsjettet</strong> (mat, klær, transport og fritid, utenom bolig og strøm).
+        </p>
+
+        <!-- Infografikk 1: Barn i vedvarende lavinntekt -->
+        <figure class="rounded-2xl bg-white border border-nordic-border p-5 sm:p-6 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">Infografikk &amp; forklaring • Barnefattigdom i Norge og lokalt</span>
+            <span class="text-[11px] text-nordic-muted">Andel barn (0–17 år) i vedvarende lavinntekt • Kilde: SSB (2022–2024) &amp; kommunale levekårstall</span>
+          </div>
+          <svg viewBox="0 0 800 205" class="w-full h-auto mb-4" role="img" aria-label="Stolpediagram over andel barn i husholdninger med vedvarende lavinntekt i Norge, Telemark og Skien">
+            <text x="12" y="34" font-size="12" font-weight="600" fill="var(--nordic-ink)">Norge nasjonalt (98 700 barn)</text>
+            <rect x="260" y="18" width="255" height="22" rx="5" fill="var(--nordic-accent)"/>
+            <text x="526" y="34" font-size="12" font-weight="700" fill="var(--nordic-ink)">10,2 %</text>
+            <text x="260" y="54" font-size="10" fill="var(--nordic-muted)">SSB 2022–2024 (opp fra 9,9 % i 2021–2023)</text>
+
+            <text x="12" y="96" font-size="12" font-weight="600" fill="var(--nordic-ink)">Telemark fylke (snitt)</text>
+            <rect x="260" y="80" width="368" height="22" rx="5" fill="#0284C7"/>
+            <text x="639" y="96" font-size="12" font-weight="700" fill="var(--nordic-ink)">ca. 14,7 %</text>
+            <text x="260" y="116" font-size="10" fill="var(--nordic-muted)">Flere husholdninger med lav arbeidstilknytning enn landssnittet</text>
+
+            <text x="12" y="158" font-size="12" font-weight="600" fill="var(--nordic-ink)">Skien kommune</text>
+            <rect x="260" y="142" width="405" height="22" rx="5" fill="#E11D48"/>
+            <text x="676" y="158" font-size="12" font-weight="700" fill="var(--nordic-ink)">ca. 16,2 %</text>
+            <text x="260" y="178" font-size="10" fill="var(--nordic-muted)">En av byene på Østlandet med høyest andel barn i lavinntektsfamilier</text>
+          </svg>
+          <p class="text-xs text-nordic-muted leading-relaxed border-t border-nordic-border pt-3">
+            <strong>Slik leser du tallene (oppdatert):</strong> For treårsperioden 2022–2024 levde <strong>98 700 barn (10,2 %)</strong> i Norge i husholdninger med vedvarende lavinntekt – en økning på drøyt 2 400 barn fra 2021–2023. Ifølge SSB skyldes oppgangen først og fremst at ukrainske flyktninger som kom i 2022 nå har tre års botid og dermed telles med; for de fleste andre grupper fortsatte andelen nedover takket være økt barnetrygd og inntektsvekst. I <strong>Skien</strong> (ca. 16,2 %) og <strong>Telemark</strong> (ca. 14,7 %) ligger andelen tydelig høyere enn landssnittet, blant annet fordi flere enslige forsørgere, flyktningfamilier og personer utenfor arbeidslivet bor i regionen.
+          </p>
+        </figure>
+
+        <!-- Supersammendrag Kap 6 Delemne 1 -->
+        <aside aria-label="Supersammendrag" class="mt-8 rounded-2xl border-l-4 border-nordic-accent bg-nordic-accentSoft/45 border-y border-r border-nordic-border p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accentDark">Supersammendrag • Kap. 6, Delemne 1</span>
+            <span class="text-[11px] font-medium text-nordic-muted">Kompetansemål: Sosial ulikhet og utenforskap</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-nordic-ink/90 list-disc list-inside">
+            <li><strong>Sosial ulikhet og bakgrunn:</strong> Fordelingen av goder, byrder, arbeidsvilkår og helse henger ofte sammen med foreldrenes utdanning og inntekt.</li>
+            <li><strong>Utenforskap:</strong> Å stå utenfor fellesskap som idrett, venner og arbeid; Skien møter dette med blant annet Kontingentkassa og utstyrssentraler.</li>
+            <li><strong>Vedvarende lavinntekt:</strong> Under 60 % av medianinntekten (EU-60). Nasjonalt 98 700 barn (10,2 %, SSB 2022–2024); rundt 16,2 % i Skien.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- KAP 6 DELEMNE 2: UTENFOR ARBEIDSLIVET -->
+      <section id="kap6-utenfor-arbeid" data-spy class="mb-16 pt-4 border-t border-nordic-border">
+        <h2 class="font-serif text-3xl font-semibold tracking-tight text-nordic-ink mb-4">
+          Utenfor arbeidslivet: fire grupper og sikkerhetsnettet
+        </h2>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-6">
+          En jobb gir ikke bare lønn – den gir også faste rutiner, identitet, selvtillit og kollegaer. Å være ufrivillig utenfor arbeidslivet over lengre tid oppleves ikke som en «lang ferie», men gir økt risiko for ensomhet og psykiske plager. I Norge deler vi voksne i arbeidsfør alder som står utenfor jobb inn i fire hovedgrupper:
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-6 text-sm">
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-nordic-accent mb-1">Gruppe 1</span>
+            <h3 class="font-semibold text-nordic-ink mb-1">De hjemmeværende</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Voksne som velger å ta seg av hus og ulønnet omsorgsarbeid i stedet for lønnet jobb. De fleste er kvinner, men andelen har falt kraftig i yngre generasjoner – også blant kvinner med innvandrerbakgrunn. Det finnes ingen offentlig lønn for å velge å stå utenfor arbeidslivet.
+            </p>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-nordic-accent mb-1">Gruppe 2</span>
+            <h3 class="font-semibold text-nordic-ink mb-1">De arbeidsledige</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Personer som vil og kan jobbe, men ikke har arbeid. Har du tjent minst <strong>1,5G</strong> siste 12 mnd (<strong>204 824 kr</strong> i 2026) eller 3G siste 36 mnd, gir NAV <strong>dagpenger</strong> på 62,4 % av tidligere inntekt opp til <strong>6G (819 294 kr fra 1. mai 2026)</strong>. Uten slik opptjening må du søke kommunal, behovsprøvd <strong>sosialhjelp</strong> (der sparepenger må brukes først).
+            </p>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-nordic-accent mb-1">Gruppe 3</span>
+            <h3 class="font-semibold text-nordic-ink mb-1">De syke og uføre</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Arbeidstakere får full lønn (sykepenger) i opptil ett år ved sykdom. Deretter kan man få <strong>arbeidsavklaringspenger (AAP)</strong> mens arbeidsevnen utredes. Ved varig sykdom innvilges <strong>uføretrygd</strong>. Ved utgangen av 2025 mottok <strong>374 900 personer (10,5 % av 18–67 år)</strong> uføretrygd i Norge.
+            </p>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-nordic-accent mb-1">Gruppe 4</span>
+            <h3 class="font-semibold text-nordic-ink mb-1">Funksjonsnedsettelser &amp; arbeid</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Langt under halvparten av personer med funksjonsnedsettelser er i jobb, selv om mange ønsker å arbeide med riktig tilrettelegging. Gjennom <strong>IA-avtalen (2025–2028)</strong> samarbeider staten, arbeidsgivere og fagforeninger om å inkludere flere – samtidig som gruppen dessverre opplever mer isolasjon og netthets enn andre.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="font-serif text-xl font-semibold text-nordic-ink mb-2">Fire typer arbeidsledighet – og hvorfor utdanning beskytter</h3>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-5">
+          Ikke all arbeidsledighet skyldes det samme. <strong>Friksjonsledighet</strong> er kortvarig ledighet når folk bytter jobb eller er nyutdannet. <strong>Sesongledighet</strong> svinger med årstidene (f.eks. i reiseliv og bygg). <strong>Konjunkturledighet</strong> oppstår når hele økonomien går dårligere, mens <strong>strukturledighet</strong> skyldes varige endringer – som når teknologi og automatisering erstatter ufaglærte jobber. Når noen blir stående uten jobb lenge (<em>langtidsledige</em>), mister man gradvis både kompetanse og nettverk.
+        </p>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-6">
+          Utdanning er den sterkeste beskyttelsen mot utenforskap: SSB-tall viser at personer uten fullført utdanning har over ti ganger høyere ledighetsrisiko enn personer med høyere utdanning, og langt flere eldre uten videregående skole ender på uføretrygd. Også i <strong>Telemark</strong> ligger arbeidsledigheten noe over landssnittet, blant annet på grunn av konjunkturutsatte bransjer som industri og bygg, lavere gjennomsnittlig utdanningsnivå i deler av fylket og en høyere andel flyktninger som trenger tid til norskopplæring og kvalifisering. Samtidig har den sterke veksten i <strong>unge uføre (18–29 år)</strong> nå flatet ut og snudd til en svak nedgang: ved utgangen av 2025 var det <strong>22 200 unge uføre (2,7 % av aldersgruppen)</strong>, der rundt 63 % har psykiske lidelser eller utviklingsforstyrrelser som hoveddiagnose.
+        </p>
+
+        <!-- Infografikk 2: Sikkerhetsnettet og G-beløp 2026 -->
+        <figure class="rounded-2xl bg-white border border-nordic-border p-5 sm:p-6 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">Infografikk &amp; forklaring • Sikkerhetsnettet i Norge (2025/2026)</span>
+            <span class="text-[11px] text-nordic-muted">1G = 136 549 kr (fra 1. mai 2026) • Kilde: NAV</span>
+          </div>
+          <svg viewBox="0 0 800 220" class="w-full h-auto mb-4" role="img" aria-label="Diagram som viser veien gjennom NAVs stønadsordninger fra sykepenger og dagpenger til AAP og uføretrygd">
+            <defs>
+              <marker id="arrow6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--nordic-accent)"/>
+              </marker>
+            </defs>
+            <rect x="15" y="20" width="235" height="75" rx="10" fill="var(--nordic-accent-soft)" stroke="var(--nordic-accent)" stroke-width="1.5"/>
+            <text x="132" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="var(--nordic-ink)">1. Sykepenger</text>
+            <text x="132" y="64" text-anchor="middle" font-size="10.5" fill="var(--nordic-muted)">100 % lønn (opptil 6G = 819 294 kr)</text>
+            <text x="132" y="80" text-anchor="middle" font-size="10.5" fill="var(--nordic-muted)">Maks varighet: 1 år</text>
+
+            <path d="M 255 57 L 280 57" stroke="var(--nordic-accent)" stroke-width="2.5" marker-end="url(#arrow6)"/>
+
+            <rect x="285" y="20" width="225" height="75" rx="10" fill="var(--nordic-bg)" stroke="#0284C7" stroke-width="1.5"/>
+            <text x="397" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="var(--nordic-ink)">2. AAP (avklaring)</text>
+            <text x="397" y="64" text-anchor="middle" font-size="10.5" fill="var(--nordic-muted)">Ca. 66 % av tidligere inntekt</text>
+            <text x="397" y="80" text-anchor="middle" font-size="10.5" fill="var(--nordic-muted)">Behandling &amp; arbeidsutprøving</text>
+
+            <path d="M 515 57 L 540 57" stroke="var(--nordic-accent)" stroke-width="2.5" marker-end="url(#arrow6)"/>
+
+            <rect x="545" y="20" width="240" height="75" rx="10" fill="var(--nordic-bg)" stroke="#E11D48" stroke-width="1.5"/>
+            <text x="665" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="var(--nordic-ink)">3. Uføretrygd</text>
+            <text x="665" y="64" text-anchor="middle" font-size="10.5" fill="var(--nordic-muted)">374 900 mottakere (10,5 % i 2025)</text>
+            <text x="665" y="80" text-anchor="middle" font-size="10.5" fill="var(--nordic-muted)">Unge uføre (18–29 år): 22 200 (2,7 %)</text>
+
+            <rect x="15" y="122" width="375" height="78" rx="10" fill="var(--nordic-bg)" stroke="var(--nordic-border)" stroke-width="1.5"/>
+            <text x="202" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="var(--nordic-ink)">Dagpenger (ved arbeidsledighet)</text>
+            <text x="202" y="165" text-anchor="middle" font-size="10.5" fill="var(--nordic-muted)">62,4 % av tidligere inntekt inntil 6G (819 294 kr)</text>
+            <text x="202" y="182" text-anchor="middle" font-size="10.5" fill="var(--nordic-muted)">Krever min. 1,5G (204 824 kr) siste 12 mnd</text>
+
+            <rect x="410" y="122" width="375" height="78" rx="10" fill="var(--nordic-bg)" stroke="var(--nordic-border)" stroke-width="1.5"/>
+            <text x="597" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="var(--nordic-ink)">Kommunal sosialhjelp (siste sikkerhetsnett)</text>
+            <text x="597" y="165" text-anchor="middle" font-size="10.5" fill="var(--nordic-muted)">Behovsprøvd ytelse for dem uten rett til trygd</text>
+            <text x="597" y="182" text-anchor="middle" font-size="10.5" fill="var(--nordic-muted)">Du må først bruke egne sparepenger / formue</text>
+          </svg>
+          <p class="text-xs text-nordic-muted leading-relaxed border-t border-nordic-border pt-3">
+            <strong>Slik virker grunnbeløpet (G):</strong> NAV-ytelser justeres hvert år etter <em>folketrygdens grunnbeløp (G)</em>, som økte til <strong>136 549 kr</strong> fra 1. mai 2026 (130 160 kr i 2025). Taket på <strong>6G</strong> betyr at høytlønte som Trygve ikke får beregnet dagpenger eller sykepenger av inntekt over 819 294 kr fra NAV. Rundt 76 % av alle som blir uføretrygdet kommer fra ordningen med arbeidsavklaringspenger (AAP).
+          </p>
+        </figure>
+
+        <!-- Supersammendrag Kap 6 Delemne 2 -->
+        <aside aria-label="Supersammendrag" class="mt-8 rounded-2xl border-l-4 border-nordic-accent bg-nordic-accentSoft/45 border-y border-r border-nordic-border p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accentDark">Supersammendrag • Kap. 6, Delemne 2</span>
+            <span class="text-[11px] font-medium text-nordic-muted">Kompetansemål: Arbeidsliv, trygd og utenforskap</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-nordic-ink/90 list-disc list-inside">
+            <li><strong>Fire grupper utenfor jobb:</strong> Hjemmeværende, arbeidsledige, syke/uføre og personer med funksjonsnedsettelser som møter barrierer i arbeidslivet.</li>
+            <li><strong>Arbeidsledighet og utdanning:</strong> Vi skiller mellom friksjons-, sesong-, konjunktur- og strukturledighet; fullført vgs og høyere utdanning reduserer risikoen dramatisk.</li>
+            <li><strong>Oppdaterte NAV-tall:</strong> 1G = 136 549 kr (2026); 374 900 uføretrygdede (10,5 %) og 22 200 unge uføre (2,7 %) ved utgangen av 2025; ny IA-avtale gjelder for 2025–2028.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- KAP 6 DELEMNE 3: ULIKE OPPVEKSTVILKÅR OG BYDELSSKILLER -->
+      <section id="kap6-oppvekst" data-spy class="mb-16 pt-4 border-t border-nordic-border">
+        <h2 class="font-serif text-3xl font-semibold tracking-tight text-nordic-ink mb-4">
+          Ulike oppvekstvilkår og sosiale bydelsskiller
+        </h2>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-5">
+          Økonomiske forskjeller er ofte større i store byer enn i mindre byer og bygdesamfunn. I storbyer som Oslo kan du ta T-banen gjennom helt ulike levekår på tjue minutter. Slike <strong>sosiale bydelsskiller</strong> forsterkes sterkt av <strong>boligmarkedet</strong>: mens de som eier egen bolig bygger formue over tid og får skattefordeler, må familier som leier betale høye boutgifter uten å sitte igjen med egenkapital.
+        </p>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-6">
+          Fra <strong>1. januar 2025</strong> ble <strong>utlånsforskriften</strong> endret slik at egenkapitalkravet for boliglån ble senket fra 15 % til <strong>10 %</strong> (maks 90 % belåningsgrad). Likevel kan du fortsatt ikke låne mer enn <strong>5 ganger brutto årsinntekt</strong>, og bankene må stressteste at du tåler minst 3 prosentpoeng høyere rente (minimum 7 %). For unge uten hjelp fra «foreldrebanken» – som Trygves barn ofte har, men Elizas barn sjeldnere har – er det derfor fortsatt krevende å komme inn på boligmarkedet i pressområder.
+        </p>
+
+        <!-- Bilde 2: Groruddalen (bydelsskiller) -->
+        <figure class="rounded-2xl bg-white border border-nordic-border overflow-hidden mb-6 shadow-2xs">
+          <img src="images/groruddalen-bolig.jpg" alt="Boligblokker og bebyggelse i Groruddalen i Oslo Øst" class="w-full h-auto block" loading="lazy" />
+          <figcaption class="px-5 py-3 text-xs text-nordic-muted bg-nordic-bg/60 border-t border-nordic-border">
+            <strong>Sosiale bydelsskiller:</strong> I Oslo Øst og Groruddalen er boligprisene lavere enn i vest, noe som gir et flerkulturelt mangfold, men også konsentrasjon av kommunale boliger og levekårsutfordringer. Foto: Chell Hill (CC BY-SA 3.0).
+          </figcaption>
+        </figure>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-6 text-sm">
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-1.5">Kommunale boliger &amp; utsatte områder</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Kommunale boliger fordeles til dem som trenger det mest – familier med lav inntekt, flyktninger eller personer med rus- og psykiske problemer. Når mange slike boliger samles på samme sted, kan det oppstå kriminelt belastede nærmiljøer som skaper utrygghet for barn og unge. Samtidig har flerkulturelle bydeler som Oslo Øst også styrker, som tydelig lavere alkoholbruk blant ungdom.
+            </p>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-1.5">Skien &amp; Grenland som lokal kontrast</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Sammenlignet med Oslo er boligprisene i <strong>Skien og Porsgrunn</strong> langt lavere, slik at flere fagarbeidere og unge i Grenland klarer å kjøpe egen bolig med 10 % egenkapital. Likevel finnes det tydelige levekårsforskjeller mellom ulike bydeler og skoler også i Skien – noe kommunens satsing «Like muligheter i oppveksten» forsøker å utjevne tidlig i barnehage og grunnskole.
+            </p>
+          </div>
+        </div>
+
+        <!-- Supersammendrag Kap 6 Delemne 3 -->
+        <aside aria-label="Supersammendrag" class="mt-8 rounded-2xl border-l-4 border-nordic-accent bg-nordic-accentSoft/45 border-y border-r border-nordic-border p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accentDark">Supersammendrag • Kap. 6, Delemne 3</span>
+            <span class="text-[11px] font-medium text-nordic-muted">Kompetansemål: Oppvekstvilkår og boligmarked</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-nordic-ink/90 list-disc list-inside">
+            <li><strong>Sosiale bydelsskiller:</strong> Boligpriser og konsentrasjon av kommunale boliger kan skape ulike oppvekstvilkår innenfor samme by.</li>
+            <li><strong>Utlånsforskriften (2025):</strong> Egenkapitalkravet er senket til 10 %, men taket på 5 × inntekt og rentestresstest gjør «foreldrebanken» avgjørende i dyre byer.</li>
+            <li><strong>Skien vs. Oslo:</strong> Lavere boligpriser i Grenland gjør det lettere å eie bolig, men også lokalt trengs målrettet innsats mot levekårsforskjeller.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- KAP 6 DELEMNE 4: ULIKHET, UTENFORSKAP OG VELFERDSSTATEN -->
+      <section id="kap6-velferdsdebatt" data-spy class="mb-16 pt-4 border-t border-nordic-border">
+        <h2 class="font-serif text-3xl font-semibold tracking-tight text-nordic-ink mb-4">
+          Ulikhet, velferdsstaten og veien videre
+        </h2>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-6">
+          At Norge har relativt små forskjeller, er ikke tilfeldig – det skyldes den nordiske velferdsstaten med progressiv skatt, gratis skole og trygdeordninger. Men hvor langt skal staten gå i å utjevne forskjeller, og hvordan tåler modellen fremtidens press? Her går de viktigste politiske skillelinjene:
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-6 text-sm">
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-1.5">1. Eldrebølgen &amp; pensjonsreformen</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Siden midten av 1970-tallet har norske kvinner født færre enn 2 barn i snitt, samtidig som vi lever lenger. Det gir færre yrkesaktive per pensjonist. Med Stortingets brede <strong>pensjonsforlik i 2024</strong> må årskull født rundt 2005 trolig jobbe mot 73 år for full alderspensjon. <strong>FrP</strong> vil ha lik grunnpensjon for alle kombinert med privat sparing, mens <strong>SV og Rødt</strong> vil øke skatten for høytlønte som Trygve så slitere som Eliza kan gå av tidligere uten å tape pensjon.
+            </p>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-1.5">2. Innvandring – løsning eller utfordring?</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Partier som <strong>Venstre</strong> og sentrum-venstre peker på at unge voksne innvandrere kan avhjelpe eldrebølgen dersom de kommer raskt i jobb. <strong>FrP</strong> fremhever at lavere sysselsetting i enkelte innvandrergrupper øker trygdeutgiftene. De fleste partier er enige om at rask norskopplæring, kvalifisering og kamp mot diskriminering i arbeidslivet er avgjørende.
+            </p>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-1.5">3. Strammere sykelønn &amp; trygd?</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Norge har høyt sykefravær sammenlignet med nabolandene (<strong>6,8 %</strong> i 2024, ned til <strong>6,6 %</strong> i 2025 – 5,5 % legemeldt og 1,0 % egenmeldt). Høyre-siden har diskutert kutt i uføretrygd eller innføring av en <em>karensdag</em> (ulønnet første sykedag) for å få flere i jobb. Venstresiden og LO advarer mot at kutt rammer lavtlønte i fysiske yrker (som Eliza), mens kontoransatte (som Trygve) bare kan bruke hjemmekontor.
+            </p>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-1.5">4. Mer privat helse?</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Nye, kostbare medisiner og lengre levealder skaper behandlingskøer i det offentlige. Stadig flere arbeidstakere får <strong>privat helseforsikring</strong> gjennom jobben. Venstresiden frykter et <em>todelt helsevesen</em> der lommeboka avgjør køplassen, og vil øke skattene for å styrke Sykehuset Telemark og andre offentlige sykehus. Høyresiden mener private klinikker avlaster køene og gir pasienter valgfrihet.
+            </p>
+          </div>
+        </div>
+
+        <!-- Infografikk 3: Sykefravær 2024 vs 2025 + IA-avtalen -->
+        <figure class="rounded-2xl bg-white border border-nordic-border p-5 sm:p-6 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">Infografikk &amp; forklaring • Sykefravær i Norge (2024 vs. 2025)</span>
+            <span class="text-[11px] text-nordic-muted">Andel av avtalte dagsverk • Kilde: SSB / NAV (2025)</span>
+          </div>
+          <svg viewBox="0 0 800 165" class="w-full h-auto mb-4" role="img" aria-label="Sammenligning av legemeldt og egenmeldt sykefravær i Norge i 2024 og 2025">
+            <text x="12" y="38" font-size="12" font-weight="600" fill="var(--nordic-ink)">2024 (Totalt 6,8 %)</text>
+            <rect x="210" y="20" width="406" height="24" rx="4" fill="#E11D48"/>
+            <text x="413" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">5,8 % legemeldt</text>
+            <rect x="618" y="20" width="70" height="24" rx="4" fill="#F59E0B"/>
+            <text x="653" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">1,0 %</text>
+
+            <text x="12" y="94" font-size="12" font-weight="600" fill="var(--nordic-ink)">2025 (Totalt 6,6 %)</text>
+            <rect x="210" y="76" width="385" height="24" rx="4" fill="#0F766E"/>
+            <text x="402" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">5,5 % legemeldt</text>
+            <rect x="597" y="76" width="70" height="24" rx="4" fill="#F59E0B"/>
+            <text x="632" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">1,0 %</text>
+
+            <text x="210" y="132" font-size="10.5" fill="var(--nordic-muted)">Egenmeldt fravær (gul) ligger stabilt på 1,0 %. Over 80 % av fraværet er godkjent av lege.</text>
+            <text x="210" y="149" font-size="10.5" fill="var(--nordic-muted)">IA-avtalen 2025–2028 bruker 2025–2026 til kunnskapsinnhenting før nye tiltak i 2027–2028.</text>
+          </svg>
+          <p class="text-xs text-nordic-muted leading-relaxed border-t border-nordic-border pt-3">
+            <strong>Hvorfor er dette viktig i debatten?</strong> Etter et toppår i 2024 (6,8 %) sank sykefraværet til 6,57 % (ca. 6,6 %) i 2025. Siden rundt 85 % av fraværet er <em>legemeldt</em> (langtidsfravær og psykiske plager/muskelskjelettlidelser), mener fagbevegelsen at bedre arbeidsmiljø og forebygging – ikke straffekutt på første sykedag – er nøkkelen i den nye <strong>IA-avtalen (2025–2028)</strong>.
+          </p>
+        </figure>
+
+        <!-- Bilde 3: Restaurant- og matfag / yrkesfag vs teori -->
+        <figure class="rounded-2xl bg-white border border-nordic-border overflow-hidden mb-6 shadow-2xs">
+          <img src="images/restaurant-kjokken.jpg" alt="Profesjonelt restaurantkjøkken med arbeidsstasjoner" class="w-full h-auto block" loading="lazy" />
+          <figcaption class="px-5 py-3 text-xs text-nordic-muted bg-nordic-bg/60 border-t border-nordic-border">
+            <strong>Praksis og yrkesstolthet:</strong> På Hjalmar Johansen vgs gir yrkesfag som <em>Restaurant- og matfag</em> praktisk læring mot fagbrev, side om side med studieforberedende linjer som <em>Medier og kommunikasjon</em> og <em>Idrettsfag</em>. Foto: MarkBuckawicki (CC0).
+          </figcaption>
+        </figure>
+
+        <h3 class="font-serif text-xl font-semibold text-nordic-ink mb-2">Skole, sosial mobilitet og yrkesfag på Hjalmar Johansen vgs</h3>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-5">
+          Gratis grunnskole, videregående og høyere utdanning (sammen med Lånekassen) skapte høy <strong>sosial mobilitet</strong> på 1960- og 70-tallet: mange arbeiderbarn ble leger, lærere og ingeniører. De siste tiårene har mobiliteten avtatt noe, fordi foreldres utdanning igjen betyr mye for karakterer og studiepoeng. Venstresiden ønsker mer penger per elev til skoler i levekårsutsatte områder, mens høyresiden legger mer vekt på lik finansiering, fritt skolevalg og lokalt selvstyre.
+        </p>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed">
+          En annen viktig debatt handler om <strong>teori og praksis i videregående skole</strong>. Da <em>Reform 94</em> innførte mer teori i yrkesfag for å sikre omstillingsevne og kritisk tenkning, førte det også til høyere frafall blant skoletrøtte elever. De siste årene har Norge derfor styrket praktisk læring på ungdomsskolen og yrkesfagene. På <strong>Hjalmar Johansen vgs</strong> ser vi begge veiene til framtida under samme tak: <strong>Restaurant- og matfag</strong> (yrkesfag) utdanner fagarbeidere rett ut i lære og arbeidsliv, mens <strong>Medier og kommunikasjon</strong> og <strong>Idrettsfag</strong> (studieforberedende) åpner døren til høyskole og universitet – og alle tre bidrar til å motvirke frafall og utenforskap.
+        </p>
+
+        <!-- Supersammendrag Kap 6 Delemne 4 -->
+        <aside aria-label="Supersammendrag" class="mt-8 rounded-2xl border-l-4 border-nordic-accent bg-nordic-accentSoft/45 border-y border-r border-nordic-border p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accentDark">Supersammendrag • Kap. 6, Delemne 4</span>
+            <span class="text-[11px] font-medium text-nordic-muted">Kompetansemål: Velferdsstaten og skolen</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-nordic-ink/90 list-disc list-inside">
+            <li><strong>Eldrebølge &amp; pensjon:</strong> Færre yrkesaktive per pensjonist gjør at pensjonsalderen øker (2024-forliket), mens partiene krangler om nivå og slitertillegg.</li>
+            <li><strong>Sykelønn &amp; privat helse:</strong> Sykefraværet falt fra 6,8 % (2024) til 6,6 % (2025); strid om karensdag og om private helseforsikringer skaper et todelt helsevesen.</li>
+            <li><strong>Skole &amp; yrkesfag:</strong> Gratis skole fremmer sosial mobilitet, og praktiske yrkesfag som Restaurant- og matfag på Hjalmar Johansen vgs motvirker frafall.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- KAP 6 SAMMENDRAG -->
+      <section id="kap6-sammendrag" data-spy class="mb-16 pt-4 border-t border-nordic-border">
+        <div class="rounded-2xl bg-white border border-nordic-border p-6 sm:p-8 shadow-2xs">
+          <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">Oppsummering</span>
+          <h2 class="font-serif text-2xl font-bold text-nordic-ink mt-1 mb-4">Kort oppsummert: Kapittel 6</h2>
+          <div class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm text-nordic-ink/90 leading-relaxed">
+            <ul class="space-y-2 list-disc list-inside">
+              <li><strong>Sosial ulikhet</strong> viser seg i inntekt, arbeidsvilkår, fritid og forventet levealder.</li>
+              <li><strong>Vedvarende lavinntekt (EU-60)</strong> rammer 98 700 barn i Norge (10,2 %, SSB 2022–2024) og ca. 16,2 % i Skien.</li>
+              <li><strong>Utenfor arbeidslivet</strong> står hjemmeværende, arbeidsledige, syke/uføre (374 900 uføretrygdede i 2025) og mange med funksjonsnedsettelser.</li>
+            </ul>
+            <ul class="space-y-2 list-disc list-inside">
+              <li><strong>Bydelsskiller og boligmarked</strong> påvirker oppvekstvilkår; egenkapitalkravet er 10 % (2025), men taket på 5 × inntekt består.</li>
+              <li><strong>Velferdsstaten</strong> møter eldrebølge, sykefravær (6,6 % i 2025) og debatt om privat helseforsikring.</li>
+              <li><strong>Skole og yrkesfag</strong> (som ved Hjalmar Johansen vgs) er avgjørende for sosial mobilitet og inkludering.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- KAP 6 OPPGAVER -->
+      <section id="kap6-oppgaver" data-spy class="mb-16 pt-4 border-t border-nordic-border">
+        <h2 class="font-serif text-3xl font-semibold tracking-tight text-nordic-ink mb-5">
+          Oppgaver til Kapittel 6
+        </h2>
+        <div class="grid sm:grid-cols-2 gap-4 text-sm">
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accent">1. Begreper &amp; tall</span>
+            <h3 class="font-semibold text-nordic-ink mt-1 mb-2">Forstå lavinntekt og trygd</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Forklar forskjellen på absolutt og relativ fattigdom, og hva EU-60-grensen betyr. Hvorfor ligger Skien høyere enn landsgjennomsnittet i andel barn i lavinntektsfamilier, og hvilke lokale tiltak finnes i kommunen?
+            </p>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accent">2. Sammenligning</span>
+            <h3 class="font-semibold text-nordic-ink mt-1 mb-2">Eliza vs. Trygve</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Bruk eksempelet med renholderen Eliza og seniorrådgiveren Trygve til å drøfte hvordan forslag om karensdag på sykepenger og økt pensjonsalder slår ulikt ut for ulike yrkesgrupper.
+            </p>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accent">3. Lokalt perspektiv</span>
+            <h3 class="font-semibold text-nordic-ink mt-1 mb-2">Bolig og fritid i Grenland</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Hvorfor er det lettere for en nyutdannet fagarbeider å kjøpe bolig i Skien eller Porsgrunn enn i Oslo med 10 % egenkapital? Og hvordan kan Skien Fritidspark og Kontingentkassa motvirke utenforskap?
+            </p>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accent">4. Drøfting</span>
+            <h3 class="font-semibold text-nordic-ink mt-1 mb-2">Teori, praksis og sosial mobilitet</h3>
+            <p class="text-xs text-nordic-muted leading-relaxed">
+              Diskuter hvorfor utdanning er så viktig for å unngå arbeidsledighet og uføretrygd. Hvordan bør videregående skole balansere teori og praksis for å hindre frafall på både studieforberedende og yrkesfag?
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- KAP 6 BEGREPSBANK -->
+      <section id="kap6-begrepsbank" data-spy class="mb-16 pt-4 border-t border-nordic-border">
+        <h2 class="font-serif text-3xl font-semibold tracking-tight text-nordic-ink mb-5">
+          Begrepsbank – Kapittel 6
+        </h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Sosial ulikhet</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Systematisk skjev fordeling av goder og byrder (inntekt, formue, helse, makt og valgmuligheter) mellom grupper i samfunnet.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Sosial bakgrunn</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Familieforholdene du vokser opp med – særlig foreldrenes utdanning, inntekt og sosiale nettverk.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Utenforskap</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Å stå på utsiden av viktige fellesskap som arbeidsliv, skole, vennegjeng eller fritidsaktiviteter på grunn av økonomi, helse eller mobbing.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Vedvarende lavinntekt (EU-60)</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Å ha under 60 % av landets medianinntekt etter skatt over en treårsperiode – et mål på relativ fattigdom.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">SIFO-referansebudsjett</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Beregning av hvor mye en husholdning trenger for et nøkternt, akseptabelt forbruk til mat, klær og fritid (utenom bolig og strøm).</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Grunnbeløpet (G)</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Folketrygdens måleenhet (136 549 kr fra 1. mai 2026) som brukes til å beregne minstekrav og tak (6G) for NAV-ytelser.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Dagpenger &amp; sosialhjelp</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Dagpenger er opptjent stønad ved arbeidsledighet (62,4 % inntil 6G), mens sosialhjelp er kommunens behovsprøvde nødhjelp.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Strukturledighet</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Arbeidsledighet som oppstår når jobber forsvinner varig på grunn av automatisering, ny teknologi eller omstilling i næringslivet.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">AAP &amp; uføretrygd</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Arbeidsavklaringspenger (AAP) gis under utredning etter ett års sykmelding; uføretrygd sikrer inntekt ved varig sykdom.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">IA-avtalen (2025–2028)</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Trepartsavtale om et inkluderende arbeidsliv som skal redusere sykefravær og få flere med helseutfordringer i jobb.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Sosiale bydelsskiller &amp; utlånsforskriften</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Geografiske forskjeller i levekår innenfor samme by, ofte forsterket av boligpriser og lånekrav (10 % egenkapital og maks 5 × inntekt).</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Sosial mobilitet</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Muligheten til å oppnå høyere utdanning, inntekt eller sosial posisjon enn foreldrene sine – ofte styrket av gratis utdanning.</dd>
+          </div>
+        </div>
+      </section>
+
       <!-- Plassholder for neste kapittel -->
       <section id="future-chapters-notice" class="rounded-2xl border border-dashed border-nordic-border bg-white/60 p-6 text-center">
         <p class="text-xs font-semibold uppercase tracking-wider text-nordic-muted mb-1">Videre i Nils sin samfunnsbok</p>
-        <p class="text-sm font-medium text-nordic-ink">Kapittel 6: Ulikhet og utenforskap og påfølgende kapitler kobles på via venstremenyen etter hvert som de publiseres.</p>
+        <p class="text-sm font-medium text-nordic-ink">Kapittel 7: Globale utfordringer kobles på via venstremenyen når det publiseres.</p>
       </section>
 
       <footer class="mt-12 pt-6 border-t border-nordic-border text-xs text-nordic-muted flex flex-col sm:flex-row items-center justify-between gap-2">
-        <span>Nils sin samfunnsbok — Kapittel 1–5</span>
+        <span>Nils sin samfunnsbok — Kapittel 1–6</span>
         <span>Bygget med Tailwind CSS</span>
       </footer>
     </main>
@@ -5068,7 +5635,6 @@
     //    Sett `url` til filbanen (f.eks. "kapittel-2.html") og `ready: true`.
     // =========================================================================
     const FUTURE_CHAPTERS = [
-      { number: 6, title: 'Ulikhet og utenforskap', url: '#future-chapters-notice', ready: false },
       { number: 7, title: 'Globale utfordringer', url: '#future-chapters-notice', ready: false },
     ];
 
@@ -5225,6 +5791,7 @@
       { key: 'kap3', title: 'Kapittel 3: Demokratiet i praksis', intro: 'kap2-intro', navList: 'chapter-2-links', match: (id) => id.startsWith('kap2-') },
       { key: 'kap4', title: 'Kapittel 4: Kultur og mangfold', intro: 'kap4-intro', navList: 'chapter-4-links', match: (id) => id.startsWith('kap4-') },
       { key: 'kap5', title: 'Kapittel 5: Arbeidsliv og næringsliv', intro: 'kap5-intro', navList: 'chapter-5-links', match: (id) => id.startsWith('kap5-') },
+      { key: 'kap6', title: 'Kapittel 6: Innafor eller utafor? Ulikhet i Norge', intro: 'kap6-intro', navList: 'chapter-6-links', match: (id) => id.startsWith('kap6-') },
     ];
     let currentViewKey = 'velkommen';
 

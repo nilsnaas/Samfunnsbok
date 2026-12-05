@@ -187,7 +187,7 @@
     <!-- Row 2: Chapter Filter Pills & Classic View Links -->
     <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 pt-2 border-t border-slate-500/15">
       <div class="flex flex-wrap items-center gap-1.5 text-xs">
-        <button type="button" data-filter="all" class="chapter-pill px-3 py-1 rounded-full border border-emerald-500/60 bg-emerald-500/15 text-emerald-300 font-semibold transition-colors">Oversikt (alle 5)</button>
+        <button type="button" data-filter="all" class="chapter-pill px-3 py-1 rounded-full border border-emerald-500/60 bg-emerald-500/15 text-emerald-300 font-semibold transition-colors">Oversikt (alle 6)</button>
         <button type="button" data-filter="kap1" class="chapter-pill px-3 py-1 rounded-full border border-slate-500/25 text-sec hover:border-slate-400/50 transition-colors flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>1. Bli samfunnsborger
         </button>
@@ -202,6 +202,9 @@
         </button>
         <button type="button" data-filter="kap5" class="chapter-pill px-3 py-1 rounded-full border border-slate-500/25 text-sec hover:border-slate-400/50 transition-colors flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-rose-400"></span>5. Arbeidsliv &amp; næring
+        </button>
+        <button type="button" data-filter="kap6" class="chapter-pill px-3 py-1 rounded-full border border-slate-500/25 text-sec hover:border-slate-400/50 transition-colors flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-violet-400"></span>6. Innafor eller utafor?
         </button>
       </div>
 
@@ -239,8 +242,8 @@
 
       <!-- Interactive Pan/Zoom Stage -->
       <div id="tree-viewport" class="flex-1 relative cursor-grab active:cursor-grabbing overflow-hidden">
-        <div id="tree-world" class="absolute top-0 left-0 origin-top-left" style="width: 1480px; height: 860px;">
-          <svg id="tree-edges" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1480 860"></svg>
+        <div id="tree-world" class="absolute top-0 left-0 origin-top-left" style="width: 1760px; height: 860px;">
+          <svg id="tree-edges" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1760 860"></svg>
           <div id="tree-nodes" class="absolute inset-0"></div>
         </div>
       </div>
@@ -647,6 +650,68 @@
         quiz: { q: 'Hvorfor er svart arbeid risikabelt både for samfunnet og den enkelte?', options: ['Fordi skattepengene blir for høye', 'Samfunnet taper skatteinntekter, og du mister rett til sykepenger, pensjon, CV-erfaring og reklamasjon', 'Fordi det bare er lov på kveldstid'], correct: 1, feedback: 'Riktig! Svart arbeid svekker velferdsstaten og tar bort viktige rettigheter.' },
         reflection: 'Hvordan tror du kunstig intelligens vil endre drømmeyrket ditt de neste 10 årene?',
         goal: 'Drøfte hvordan den nordiske modellen møter eldrebølge, svart arbeid og KI.'
+      },
+
+      // KAPITTEL 6: ULIKHET OG UTENFORSKAP (x: 1490..1690)
+      {
+        id: 'n21', chapter: 'kap6', type: 'hovedstamme', icon: '⚖️',
+        x: 1550, y: 690, parents: [],
+        title: 'Sosial ulikhet & barnefattigdom',
+        subtitle: 'Eliza vs. Trygve, EU-60 (98 700 barn) og Skien Fritidspark',
+        period: 'Kapittel 6.1', part: 'Kap. 6 · Innafor eller utafor? Ulikhet i Norge',
+        image: 'images/skien-fritidspark.jpg',
+        caption: 'Skien Fritidspark ved Hjalmar Johansen vgs – Kontingentkassa og utstyrssentraler skal hindre økonomisk utenforskap. Foto: Bitjungle (CC BY-SA 3.0).',
+        enkel: `<p>Sosial ulikhet betyr at goder, arbeidsvilkår og helse er skjevt fordelt etter sosial bakgrunn. I Norge lever 98 700 barn (10,2 %, SSB 2022–2024) i vedvarende lavinntekt (&lt; 60 % av medianinntekten), og i Skien er andelen ca. 16,2 %. <a href="index.html#kap6-ulikhet" class="underline text-emerald-400 font-semibold">Åpne Kap. 6.1 i boka →</a></p>`,
+        full: `<p>Gjennom kontrasten mellom renholderen Eliza og seniorrådgiveren Trygve ser vi hvordan inntekt også styrer fleksibilitet, arbeidsvilkår og forventet levealder på tvers av sosiale lag. Dårlig råd kan føre til <strong>utenforskap</strong> i skole og fritid – for eksempel fem ganger høyere sjanse for å aldri delta i organisert idrett.</p><p>Oppdaterte SSB-tall (2022–2024) viser <strong>98 700 barn (10,2 %)</strong> i vedvarende lavinntekt nasjonalt (bl.a. fordi ukrainske flyktninger fra 2022 nå har tre års botid), mens <strong>Skien</strong> ligger rundt <strong>16,2 %</strong> og møter dette med <em>Kontingentkassa</em> og utstyrssentraler ved arenaer som <strong>Skien Fritidspark</strong>. <a href="index.html#kap6-ulikhet" class="underline text-emerald-400 font-semibold">Åpne Kap. 6.1 i boka →</a></p>`,
+        caseHtml: `<div class="elevated-surface border rounded-xl p-4 space-y-2"><p class="text-xs font-bold uppercase text-emerald-400">Relativ fattigdom lokalt</p><p class="text-sm">Hvorfor er utlån av idrettsutstyr og Kontingentkassa ekstra viktig i Skien når ca. 16 % av barna vokser opp i lavinntektsfamilier?</p></div>`,
+        quiz: { q: 'Hvordan måles vedvarende lavinntekt etter EU-60-standarden?', options: ['Under 100 000 kr i året', 'Under 60 % av landets medianinntekt etter skatt over tre år', 'Bare ut fra om familien eier bil'], correct: 1, feedback: 'Riktig! EU-60 måler relativ fattigdom som under 60 % av medianinntekten etter skatt.' },
+        reflection: 'Hvordan kan skoler og idrettslag i Skien gjøre det lettere for alle ungdommer å delta uten å føle skam over dårlig råd?',
+        goal: 'Forstå sosial ulikhet, utenforskap og vedvarende lavinntekt nasjonalt og lokalt.'
+      },
+      {
+        id: 'n22', chapter: 'kap6', type: 'fordypning', icon: '🛡️',
+        x: 1630, y: 510, parents: ['n21'],
+        title: 'Utenfor arbeidslivet & NAV-nettet',
+        subtitle: 'Fire grupper, 1G (136 549 kr), uføretrygd (10,5 %) og IA-avtalen',
+        period: 'Kapittel 6.2', part: 'Kap. 6 · Innafor eller utafor? Ulikhet i Norge',
+        image: 'images/sykehuset-telemark.jpg',
+        caption: 'Helse, AAP og uføretrygd: ved utgangen av 2025 mottok 374 900 personer (10,5 %) uføretrygd i Norge. Foto: Bitjungle (CC BY-SA 3.0).',
+        enkel: `<p>Fire grupper står utenfor jobb: hjemmeværende, arbeidsledige (dagpenger 62,4 % opp til 6G = 819 294 kr i 2026, eller behovsprøvd sosialhjelp), syke/uføre (374 900 uføretrygdede i 2025) og personer med funksjonsnedsettelser. Utdanning beskytter sterkt mot ledighet. <a href="index.html#kap6-utenfor-arbeid" class="underline text-emerald-400 font-semibold">Åpne Kap. 6.2 i boka →</a></p>`,
+        full: `<p>Vi skiller mellom friksjons-, sesong-, konjunktur- og strukturledighet. Fullført utdanning reduserer ledighetsrisikoen dramatisk (over 10× lavere risiko enn uten fullført utdanning). Ved sykdom går veien fra sykepenger (maks 1 år) via <strong>AAP</strong> til <strong>uføretrygd</strong> (374 900 personer / 10,5 % ved utgangen av 2025; 22 200 unge uføre / 2,7 %).</p><p><strong>IA-avtalen 2025–2028</strong> samler partene om å forebygge sykefravær og inkludere personer med funksjonsnedsettelser. <a href="index.html#kap6-utenfor-arbeid" class="underline text-emerald-400 font-semibold">Åpne Kap. 6.2 i boka →</a></p>`,
+        caseHtml: `<div class="elevated-surface border rounded-xl p-4 space-y-2"><p class="text-xs font-bold uppercase text-sky-400">Oppdaterte NAV-tall 2025/2026</p><p class="text-sm">1G økte til 136 549 kr (6G = 819 294 kr) fra 1. mai 2026, og veksten i unge uføre (22 200 personer) har nå flatet ut.</p></div>`,
+        quiz: { q: 'Hva er forskjellen på dagpenger og kommunal sosialhjelp?', options: ['Dagpenger krever tidligere arbeidsinntekt (min. 1,5G), mens sosialhjelp er behovsprøvd nødhjelp', 'Sosialhjelp er alltid høyere enn dagpenger', 'Ingen forskjell'], correct: 0, feedback: 'Riktig! Dagpenger er en opptjent trygdeytelse (62,4 % inntil 6G), mens sosialhjelp er siste sikkerhetsnett.' },
+        reflection: 'Hvorfor har Telemark hatt litt høyere arbeidsledighet enn landsgjennomsnittet, og hva kan motvirke dette?',
+        goal: 'Gjøre rede for grupper utenfor arbeidslivet, typer arbeidsledighet og trygdeordninger.'
+      },
+      {
+        id: 'n23', chapter: 'kap6', type: 'hovedstamme', icon: '🏘️',
+        x: 1510, y: 340, parents: ['n21', 'n22'],
+        title: 'Bydelsskiller & boligmarked',
+        subtitle: '10 % egenkapital (2025), kommunale boliger og Oslo vs. Grenland',
+        period: 'Kapittel 6.3', part: 'Kap. 6 · Innafor eller utafor? Ulikhet i Norge',
+        image: 'images/groruddalen-bolig.jpg',
+        caption: 'Groruddalen i Oslo Øst – boligpriser og konsentrasjon av kommunale boliger kan skape sosiale bydelsskiller. Foto: Chell Hill (CC BY-SA 3.0).',
+        enkel: `<p>Boligmarkedet forsterker sosiale bydelsskiller i storbyer som Oslo. Fra 2025 ble egenkapitalkravet senket til 10 %, men maks 5 × inntekt gjør «foreldrebanken» viktig. I Skien og Porsgrunn gir lavere boligpriser flere unge mulighet til å eie. <a href="index.html#kap6-oppvekst" class="underline text-emerald-400 font-semibold">Åpne Kap. 6.3 i boka →</a></p>`,
+        full: `<p>Å eie egen bolig bygger formue over tid, mens leietakere betaler høye boutgifter uten å spare egenkapital. Fra 1. januar 2025 ble egenkapitalkravet i <strong>utlånsforskriften</strong> senket fra 15 % til <strong>10 %</strong>, men grensen på maks 5 × brutto årsinntekt og streng rentestresstest gjør det fortsatt vanskelig i dyre byer.</p><p>Konsentrasjon av kommunale boliger kan skape kriminelt belastede nærmiljøer i storbyer, samtidig som flerkulturelle bydeler som Oslo Øst også har lavere alkoholbruk blant unge. I <strong>Skien</strong> gir lavere boligpriser bredere tilgang til boligmarkedet, men kommunen jobber fortsatt aktivt med levekår gjennom «Like muligheter i oppveksten». <a href="index.html#kap6-oppvekst" class="underline text-emerald-400 font-semibold">Åpne Kap. 6.3 i boka →</a></p>`,
+        caseHtml: `<div class="elevated-surface border rounded-xl p-4 space-y-2"><p class="text-xs font-bold uppercase text-emerald-400">Boligdrømmen i Grenland</p><p class="text-sm">Med 10 % egenkapital trengs 300 000 kr til en bolig til 3 mill. i Skien, mot 600 000 kr til en leilighet til 6 mill. i Oslo.</p></div>`,
+        quiz: { q: 'Hva skjedde med egenkapitalkravet i utlånsforskriften fra 1. januar 2025?', options: ['Det økte til 25 %', 'Det ble senket fra 15 % til 10 %', 'Det ble fjernet helt sammen med inntektsgrensen'], correct: 1, feedback: 'Riktig! Egenkapitalkravet ble senket til 10 %, men maks 5 × inntekt gjelder fortsatt.' },
+        reflection: 'Hvordan påvirker det oppveksten til barn og unge om mange familier leier i stedet for å eie bolig?',
+        goal: 'Drøfte hvordan boligmarked og sosiale bydelsskiller påvirker oppvekstvilkår.'
+      },
+      {
+        id: 'n24', chapter: 'kap6', type: 'motperspektiv', icon: '👨‍🍳',
+        x: 1640, y: 170, parents: ['n23'],
+        title: 'Velferdsdebatt & yrkesfag på Hjalmar vgs',
+        subtitle: 'Eldrebølge, sykelønn (6,6 %), privat helse og sosial mobilitet',
+        period: 'Kapittel 6.4', part: 'Kap. 6 · Innafor eller utafor? Ulikhet i Norge',
+        image: 'images/restaurant-kjokken.jpg',
+        caption: 'Restaurant- og matfag på Hjalmar Johansen vgs viser hvordan praktisk yrkesopplæring motvirker frafall og utenforskap. Foto: MarkBuckawicki (CC0).',
+        enkel: `<p>Velferdsstaten utfordres av eldrebølgen (pensjonsforliket 2024), sykefravær (6,6 % i 2025) og debatt om private helseforsikringer. Gratis skole og praktiske yrkesfag – som Restaurant- og matfag på Hjalmar Johansen vgs – styrker sosial mobilitet. <a href="index.html#kap6-velferdsdebatt" class="underline text-emerald-400 font-semibold">Åpne Kap. 6.4 i boka →</a></p>`,
+        full: `<p>Partiene er uenige om hvordan velferdsstaten skal møte fremtiden: pensjonsalderen øker (2024-forliket), høyresiden diskuterer karensdag på sykelønn og private helseklinikker, mens venstresiden advarer mot et todelt helsevesen og kutt som rammer slitere som Eliza.</p><p><strong>Sosial mobilitet</strong> krever en skole som fanger opp alle. På <strong>Hjalmar Johansen vgs</strong> kombineres studieforberedende (<strong>Medier og kommunikasjon</strong> og <strong>Idrettsfag</strong>) med praktisk yrkesfag (<strong>Restaurant- og matfag</strong>) for å hindre frafall etter teoriøkningen fra Reform 94. <a href="index.html#kap6-velferdsdebatt" class="underline text-emerald-400 font-semibold">Åpne Kap. 6.4 i boka →</a></p>`,
+        caseHtml: `<div class="elevated-surface border rounded-xl p-4 space-y-2"><p class="text-xs font-bold uppercase text-rose-400">Hjalmar Johansen vgs</p><p class="text-sm">Hvorfor er et sterkt yrkesfagtilbud som Restaurant- og matfag så viktig for å redusere frafall og utenforskap?</p></div>`,
+        quiz: { q: 'Hva betyr begrepet sosial mobilitet?', options: ['Å flytte ofte mellom bydeler', 'Muligheten til å oppnå høyere utdanning, inntekt eller sosial posisjon enn foreldrene sine', 'Å ha gratis busskort'], correct: 1, feedback: 'Riktig! Gratis utdanning og Lånekassen er viktige motorer for sosial mobilitet.' },
+        reflection: 'Bør Norge satse mest på å senke skattene og åpne for mer privat helse, eller øke skattene for å styrke offentlig velferd?',
+        goal: 'Drøfte politiske skillelinjer om velferdsstaten, sykelønn, pensjon og sosial mobilitet.'
       }
     ];
 
@@ -656,7 +721,7 @@
       motperspektiv: { label: 'Motperspektiv', border: 'border-rose-500/45', activeRing: 'border-rose-400 shadow-[0_0_24px_rgba(251,113,133,0.32)]', badge: 'bg-rose-500/15 text-rose-300 border border-rose-500/30' }
     };
 
-    const chapNames = { kap1: 'Kap. 1', kap2: 'Kap. 2', kap3: 'Kap. 3', kap4: 'Kap. 4', kap5: 'Kap. 5' };
+    const chapNames = { kap1: 'Kap. 1', kap2: 'Kap. 2', kap3: 'Kap. 3', kap4: 'Kap. 4', kap5: 'Kap. 5', kap6: 'Kap. 6' };
 
     let activeNodeId = 'n1';
     let activeTab = 'fagstoff';
@@ -680,9 +745,9 @@
     function fitOverview() {
       const vw = treeViewport.clientWidth || 600;
       const vh = treeViewport.clientHeight || 500;
-      scale = Math.min(vw / 1480, vh / 860) * 0.94;
+      scale = Math.min(vw / 1760, vh / 860) * 0.94;
       scale = Math.max(0.35, Math.min(scale, 1.1));
-      panX = (vw - 1480 * scale) / 2;
+      panX = (vw - 1760 * scale) / 2;
       panY = (vh - 860 * scale) / 2;
       applyTransform();
     }
@@ -740,8 +805,9 @@
         <ellipse cx="770" cy="360" rx="190" ry="260" fill="url(#canopy-1)"/>
         <ellipse cx="1050" cy="360" rx="190" ry="260" fill="url(#canopy-2)"/>
         <ellipse cx="1320" cy="360" rx="180" ry="260" fill="url(#canopy-3)"/>
-        <path d="M 60 790 Q 740 755 1420 790" fill="none" stroke="rgba(16, 185, 129, 0.24)" stroke-width="2" stroke-dasharray="4 6"/>
-        ${[200, 470, 750, 1020, 1280].map(rx => `
+        <ellipse cx="1580" cy="360" rx="180" ry="260" fill="url(#canopy-2)"/>
+        <path d="M 60 790 Q 880 755 1700 790" fill="none" stroke="rgba(16, 185, 129, 0.24)" stroke-width="2" stroke-dasharray="4 6"/>
+        ${[200, 470, 750, 1020, 1280, 1560].map(rx => `
           <path d="M ${rx} 700 C ${rx - 15} 740, ${rx - 55} 770, ${rx - 90} 795" fill="none" stroke="url(#trunk-grad)" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
           <path d="M ${rx} 700 C ${rx + 15} 740, ${rx + 55} 770, ${rx + 90} 795" fill="none" stroke="url(#trunk-grad)" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
           <path d="M ${rx} 690 L ${rx} 805" fill="none" stroke="url(#trunk-grad)" stroke-width="11" stroke-linecap="round" opacity="0.8"/>
@@ -932,7 +998,7 @@
     btnFull.addEventListener('click', () => setReadingMode('full'));
 
     // Chapter filter pills
-    const firstNodeByChap = { kap1: 'n1', kap2: 'n5', kap3: 'n9', kap4: 'n13', kap5: 'n17' };
+    const firstNodeByChap = { kap1: 'n1', kap2: 'n5', kap3: 'n9', kap4: 'n13', kap5: 'n17', kap6: 'n21' };
     document.querySelectorAll('.chapter-pill').forEach(pill => {
       pill.addEventListener('click', () => {
         activeFilter = pill.dataset.filter;
