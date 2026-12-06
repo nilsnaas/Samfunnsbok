@@ -813,6 +813,66 @@
           </ul>
         </div>
 
+        <!-- Kapittel 7 (aktivt, sammentrukket som standard) -->
+        <div class="chapter-group rounded-xl border border-nordic-border/80 bg-nordic-bg/40 p-2">
+          <button
+            type="button"
+            class="chapter-toggle w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left font-semibold text-nordic-ink hover:bg-white transition"
+            aria-expanded="false"
+            data-target="chapter-7-links"
+          >
+            <span class="flex items-center gap-2">
+              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-nordic-accent text-white text-xs font-bold">7</span>
+              <span class="text-[13px] leading-snug">Globale utfordringer</span>
+            </span>
+            <svg class="chevron h-4 w-4 shrink-0 text-nordic-muted transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+          <ul id="chapter-7-links" class="hidden mt-1.5 space-y-0.5 pl-2 border-l border-nordic-border ml-4">
+            <li>
+              <a href="#kap7-intro" data-spy-link="kap7-intro" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Innledning &amp; mål
+              </a>
+            </li>
+            <li>
+              <a href="#kap7-konflikt" data-spy-link="kap7-konflikt" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                7.1 Krig, FN og NATO
+              </a>
+            </li>
+            <li>
+              <a href="#kap7-fattigdom" data-spy-link="kap7-fattigdom" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                7.2 Fattigdom og handel
+              </a>
+            </li>
+            <li>
+              <a href="#kap7-klima" data-spy-link="kap7-klima" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                7.3 Klima og Parisavtalen
+              </a>
+            </li>
+            <li>
+              <a href="#kap7-kriminalitet-flukt" data-spy-link="kap7-kriminalitet-flukt" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                7.4 Kriminalitet og flukt
+              </a>
+            </li>
+            <li>
+              <a href="#kap7-sammendrag" data-spy-link="kap7-sammendrag" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Sammendrag
+              </a>
+            </li>
+            <li>
+              <a href="#kap7-oppgaver" data-spy-link="kap7-oppgaver" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Oppgaver
+              </a>
+            </li>
+            <li>
+              <a href="#kap7-begrepsbank" data-spy-link="kap7-begrepsbank" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Begrepsbank
+              </a>
+            </li>
+          </ul>
+        </div>
+
         <!--
           UTVIDELSESOMRÅDE FOR KOMMENDE KAPITLER
           Når kapittel 2, 3 osv. opprettes (f.eks. kapittel-2.html eller seksjoner),
@@ -923,7 +983,7 @@
         <!-- Hurtigoversikt over kapitlene -->
         <div class="flex items-center justify-between mb-3">
           <h2 class="font-serif text-2xl font-bold text-nordic-ink">Kapitler i boken</h2>
-          <span class="text-xs font-medium text-nordic-muted">6 kapitler tilgjengelig</span>
+          <span class="text-xs font-medium text-nordic-muted">7 kapitler tilgjengelig</span>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
           <a href="#kap3-intro" class="group rounded-2xl bg-white border border-nordic-border hover:border-nordic-accent p-4 transition shadow-2xs">
@@ -978,6 +1038,15 @@
             </div>
             <h2 class="font-serif font-semibold text-nordic-ink mb-1">Innafor eller utafor? Ulikhet i Norge</h2>
             <p class="text-xs text-nordic-muted leading-relaxed">Lavinntekt, trygd og NAV, bydelsskiller, yrkesfag og sosial mobilitet.</p>
+          </a>
+
+          <a href="#kap7-intro" class="group rounded-2xl bg-white border border-nordic-border hover:border-nordic-accent p-4 transition shadow-2xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-nordic-accent text-white text-xs font-bold">7</span>
+              <span class="text-xs text-nordic-muted group-hover:text-nordic-accent transition">Åpne →</span>
+            </div>
+            <h2 class="font-serif font-semibold text-nordic-ink mb-1">Globale utfordringer</h2>
+            <p class="text-xs text-nordic-muted leading-relaxed">FN, NATO, global fattigdom, klimakrise, menneskehandel og flyktninger.</p>
           </a>
         </div>
       </section>
@@ -5620,14 +5689,523 @@
         </div>
       </section>
 
-      <!-- Plassholder for neste kapittel -->
-      <section id="future-chapters-notice" class="rounded-2xl border border-dashed border-nordic-border bg-white/60 p-6 text-center">
-        <p class="text-xs font-semibold uppercase tracking-wider text-nordic-muted mb-1">Videre i Nils sin samfunnsbok</p>
-        <p class="text-sm font-medium text-nordic-ink">Kapittel 7: Globale utfordringer kobles på via venstremenyen når det publiseres.</p>
+      <!-- =================================================================== -->
+      <!-- KAPITTEL 7: GLOBALE UTFORDRINGER                                     -->
+      <!-- =================================================================== -->
+      <section id="kap7-intro" data-spy class="mb-14 pt-10 border-t-2 border-nordic-border">
+        <div class="nordic-hero-bg rounded-3xl bg-white border border-nordic-border p-6 sm:p-9 shadow-2xs mb-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="inline-flex items-center gap-2 rounded-full bg-nordic-accentSoft px-3 py-1 text-xs font-semibold text-nordic-accentDark">
+              <span>Kapittel 7</span>
+              <span aria-hidden="true">•</span>
+              <span>Verden rundt oss</span>
+            </div>
+            <button type="button" data-pdf-btn onclick="downloadCurrentChapterPdf()" class="no-print inline-flex items-center gap-1.5 rounded-xl border border-nordic-border bg-white px-3 py-1.5 text-xs font-semibold text-nordic-ink hover:border-nordic-accent hover:text-nordic-accent transition shadow-2xs" title="Lagre eller skriv ut dette kapittelet som PDF">
+              <svg class="h-4 w-4 text-nordic-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+              <span>Lagre kapittel som PDF</span>
+            </button>
+          </div>
+          <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-nordic-ink tracking-tight leading-tight mb-4">
+            Globale utfordringer
+          </h1>
+          <p class="text-base sm:text-lg text-nordic-muted leading-relaxed">
+            Hvert år risikerer tusenvis av mennesker livet i overfylte båter over Middelhavet eller langs andre farlige fluktruter i håp om trygghet og en bedre fremtid. Bak hver eneste flukt ligger ofte de samme globale utfordringene: krig og forfølgelse, ekstrem fattigdom og klimaendringer som ødelegger livsgrunnlaget. Ifølge FNs høykommissær for flyktninger (UNHCR) var <strong>123,2 millioner mennesker</strong> på flukt ved utgangen av 2024 – og <strong>117,8 millioner</strong> ved utgangen av 2025. I dette kapittelet undersøker vi hvordan stater samarbeider og konkurrerer om makt, handel, klima og menneskerettigheter.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-nordic-border p-6">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-nordic-accent mb-3">
+            Kompetansemål i kapittelet (LK20)
+          </h2>
+          <ul class="grid sm:grid-cols-2 gap-3 text-sm text-nordic-ink">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 rounded-full bg-nordic-accent shrink-0"></span>
+              <span>Drøfte sammenhengen mellom økonomisk vekst, levestandard og livskvalitet i et globalt og bærekraftig perspektiv.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 rounded-full bg-nordic-accent shrink-0"></span>
+              <span>Vurdere hvordan utøving av makt påvirker enkeltpersoner og samfunn.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 rounded-full bg-nordic-accent shrink-0"></span>
+              <span>Gjøre greie for grunnlaget for menneskerettighetene og utforske og gi eksempler på brudd på menneskerettighetene nasjonalt eller globalt.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 rounded-full bg-nordic-accent shrink-0"></span>
+              <span>Utforske en utfordring eller konflikt på lokalt, nasjonalt eller globalt nivå og drøfte hvordan den påvirker ulike grupper.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- KAP 7: 7.1 KONFLIKT, SUVERENITET, FN OG NATO -->
+      <section id="kap7-konflikt" data-spy class="mb-14 scroll-mt-20">
+        <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">7.1 Internasjonal politikk</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-nordic-ink mt-1 mb-4">
+          Suverenitet, krig, FN og NATO
+        </h2>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-4">
+          I det internasjonale systemet finnes det ingen verdensregjering og ingen overordnet verdenspoliti. Grunnsteinen i internasjonal politikk er <strong>suverenitetsprinsippet</strong>: at hver stat har full rett til å styre seg selv innenfor egne grenser, uten innblanding fra andre stater. Ordet <em>internasjonal</em> betyr bokstavelig talt «mellom nasjoner», der begrepet «nasjon» kan vise både til en selvstendig stat og til en kulturell eller etnisk folkegruppe – som den samiske nasjonen i Sápmi på tvers av fire land.
+        </p>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-6">
+          Når konflikter mellom eller innad i stater ikke løses med diplomati, kan de utvikle seg til <strong>væpnet konflikt</strong>. Forskere definerer en konflikt som <strong>krig</strong> når den koster minst 1 000 menneskeliv i løpet av ett år. De fleste krigene i vår tid er <strong>borgerkriger</strong> mellom grupper innad i samme land – men ofte støttes partene økonomisk og militært av fremmede stormakter, slik vi har sett i blant annet Syria, Sudan og Jemen.
+        </p>
+
+        <figure class="my-6 rounded-2xl overflow-hidden border border-nordic-border bg-white shadow-2xs">
+          <img
+            src="images/kap7-fn-sikkerhetsradet.jpg"
+            alt="Salen til FNs sikkerhetsråd i New York med hesteskoformet bord og Per Krohgs store veggmaleri i bakgrunnen"
+            class="w-full h-auto block"
+            loading="lazy"
+          />
+          <figcaption class="px-4 py-3 text-xs text-nordic-muted border-t border-nordic-border">
+            <strong>FNs sikkerhetsråd i New York:</strong> Rådet har 15 medlemmer, der fem faste stormakter sitter med vetorett. Veggmaleriet i salen er laget av den norske kunstneren Per Krohg (1952). Foto: Jdforrester / Wikimedia Commons (CC BY 4.0).
+          </figcaption>
+        </figure>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-6">
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-2">FN, folkeretten og R2P</h3>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              Etter andre verdenskrig (ca. 70 millioner døde) ble <strong>FN</strong> opprettet i 1945 for å hindre nye storkriger. FN-pakten forbyr angrepskrig, og <strong>folkeretten</strong> består av bindende avtaler mellom stater – inkludert <strong>Genèvekonvensjonene</strong>, som beskytter sivile og krigsfanger og forbyr barnesoldater og masseødeleggelsesvåpen. I 2005 vedtok FNs generalforsamling prinsippet om <strong>R2P (Responsibility to Protect)</strong>: verdenssamfunnet har et ansvar for å gripe inn dersom en stat selv begår folkemord eller krigsforbrytelser mot sin egen befolkning.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-2">Sikkerhetsrådet og vetoretten</h3>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              <strong>FNs generalforsamling</strong> samler alle medlemslandene til årlige møter og vedtar rådgivende resolusjoner. Bare <strong>FNs sikkerhetsråd</strong> kan fatte folkerettslig bindende vedtak om sanksjoner eller militær maktbruk. Rådet har 15 medlemmer: 10 som velges for to år av gangen, og 5 faste medlemmer – <strong>USA, Russland, Kina, Storbritannia og Frankrike</strong>. Et vedtak krever minst 9 ja-stemmer og at ingen av de fem faste legger ned <strong>veto</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- SVG 1: FNs sikkerhetsråd og vetoretten -->
+        <figure class="my-6 rounded-2xl border border-nordic-border bg-white p-5 shadow-2xs">
+          <svg viewBox="0 0 760 290" class="w-full h-auto" role="img" aria-labelledby="svg-unsc-title">
+            <title id="svg-unsc-title">Slik fungerer avstemninger i FNs sikkerhetsråd</title>
+            <rect x="0" y="0" width="760" height="290" rx="16" fill="var(--nordic-bg)" />
+            <text x="380" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="var(--nordic-ink)">FNs sikkerhetsråd (15 medlemmer): Hvorfor stoppes ofte vedtak?</text>
+
+            <!-- Left box: 5 permanent -->
+            <rect x="28" y="56" width="330" height="165" rx="14" fill="var(--nordic-surface)" stroke="#E11D48" stroke-width="2" />
+            <text x="193" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#E11D48">5 faste medlemmer (P5) med VETORETT</text>
+            <text x="193" y="102" text-anchor="middle" font-size="11.5" fill="var(--nordic-muted)">USA • Russland • Kina • Storbritannia • Frankrike</text>
+            <rect x="48" y="118" width="290" height="84" rx="10" fill="var(--nordic-bg)" stroke="var(--nordic-border)" />
+            <text x="193" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="var(--nordic-ink)">Én eneste nei-stemme fra ett P5-land</text>
+            <text x="193" y="160" text-anchor="middle" font-size="12" font-weight="600" fill="#E11D48">= hele resolusjonen faller bort</text>
+            <text x="193" y="182" text-anchor="middle" font-size="11" fill="var(--nordic-muted)">Brukes ofte når stormakters egne interesser berøres</text>
+
+            <!-- Right box: 10 elected -->
+            <rect x="402" y="56" width="330" height="165" rx="14" fill="var(--nordic-surface)" stroke="#0284C7" stroke-width="2" />
+            <text x="567" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#0284C7">10 valgte medlemmer (2-årsperioder)</text>
+            <text x="567" y="102" text-anchor="middle" font-size="11.5" fill="var(--nordic-muted)">Velges av Generalforsamlingen (bl.a. Norge 2021–2022)</text>
+            <rect x="422" y="118" width="290" height="84" rx="10" fill="var(--nordic-bg)" stroke="var(--nordic-border)" />
+            <text x="567" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="var(--nordic-ink)">Krav for bindende resolusjon:</text>
+            <text x="567" y="160" text-anchor="middle" font-size="12" font-weight="600" fill="#0F766E">Minst 9 av 15 ja-stemmer + 0 veto</text>
+            <text x="567" y="182" text-anchor="middle" font-size="11" fill="var(--nordic-muted)">Kan vedta sanksjoner, fredsbevarende styrker eller maktbruk</text>
+
+            <!-- Bottom summary bar -->
+            <rect x="28" y="236" width="704" height="36" rx="10" fill="var(--nordic-accent-soft)" />
+            <text x="380" y="259" text-anchor="middle" font-size="12" font-weight="600" fill="var(--nordic-accent-dark)">Resultat: Når USA, Russland og Kina er uenige, blir Sikkerhetsrådet handlingslammet – som i Ukraina og Gaza.</text>
+          </svg>
+          <figcaption class="mt-3 text-xs text-nordic-muted leading-relaxed">
+            <strong>Hvorfor er det vanskelig å stanse krig?</strong> Vetoretten ble laget i 1945 for å holde stormaktene inne i FN, men fører i dag til at Sikkerhetsrådet ofte ikke klarer å vedta sanksjoner eller fredsoperasjoner når en stormakt er involvert.
+          </figcaption>
+        </figure>
+
+        <!-- NATO, Ukraina, Finland/Sverige, Mark Rutte -->
+        <div class="rounded-2xl bg-white border border-nordic-border p-6 mb-6">
+          <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-nordic-accent mb-1">Sikkerhetspolitikk 2022–2026</span>
+          <h3 class="text-lg font-semibold text-nordic-ink mb-2">NATO, krigen i Ukraina og nye nordiske medlemmer</h3>
+          <p class="text-sm text-nordic-ink/90 leading-relaxed mb-3">
+            Forsvarsalliansen <strong>NATO</strong> ble opprettet i 1949 under den kalde krigen og bygger på prinsippet om <strong>kollektivt forsvar</strong> (artikkel 5): et væpnet angrep på ett medlemsland regnes som et angrep på alle. Etter Sovjetunionens fall i 1991 trodde mange på varig fred i Europa, men de siste årene har stormaktsrivaliseringen blusset opp igjen.
+          </p>
+          <p class="text-sm text-nordic-ink/90 leading-relaxed mb-3">
+            Russlands fullskalainvasjon av <strong>Ukraina</strong> i februar 2022 førte til den største krigen i Europa siden 1945 og endret sikkerhetspolitikken i Norden fullstendig. <strong>Finland</strong> ble NATO-medlem i 2023 og <strong>Sverige</strong> i 2024, slik at alle de nordiske landene nå står sammen i samme forsvarsallianse. I oktober 2024 tok tidligere nederlandske statsminister <strong>Mark Rutte</strong> over som NATOs generalsekretær etter norske Jens Stoltenberg, som ledet alliansen i ti år. Samtidig har Donald Trumps retur som USAs president lagt økt press på europeiske NATO-land om å betale mer for eget forsvar.
+          </p>
+          <p class="text-sm text-nordic-ink/90 leading-relaxed">
+            I Norge er Ap, Høyre, FrP, Venstre, KrF og Sp tilhengere av NATO-medlemskapet som garantist for norsk sikkerhet. <strong>SV og Rødt</strong> er derimot kritiske til NATO og peker på at alliansen har deltatt i omstridte operasjoner utenfor eget område (som Libya i 2011) og tidligere støttet diktaturer under den kalde krigen. Partiene er også uenige om <strong>FNs atomvåpenforbud</strong>: atommaktene i NATO avviser forbudet med henvisning til kjernefysisk avskrekking, og Norge valgte å stå utenfor, mens SV, Rødt og MDG mener Norge bør signere. Forskere anslår at selv en begrenset atomkrig mellom for eksempel India og Pakistan kan utløse global hungersnød for opptil to milliarder mennesker.
+          </p>
+        </div>
+
+        <figure class="my-6 rounded-2xl overflow-hidden border border-nordic-border bg-white shadow-2xs">
+          <img
+            src="images/kap7-nato-hk.jpg"
+            alt="NATOs moderne hovedkvarter i Brussel i Belgia"
+            class="w-full h-auto block"
+            loading="lazy"
+          />
+          <figcaption class="px-4 py-3 text-xs text-nordic-muted border-t border-nordic-border">
+            <strong>NATOs hovedkvarter i Brussel:</strong> Med Finland (2023) og Sverige (2024) inn i alliansen har hele Norden nå felles forsvarsgaranti gjennom artikkel 5. Foto: Swadim / Wikimedia Commons (CC BY-SA 4.0).
+          </figcaption>
+        </figure>
+
+        <div class="rounded-2xl bg-white border border-nordic-border p-5 mb-6">
+          <h3 class="font-semibold text-nordic-ink mb-2">Propaganda, desinformasjon og cyberkrig</h3>
+          <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+            Moderne konflikter utkjempes ikke bare med stridsvogner og droner, men også digitalt. Stater og aktører bruker <strong>propaganda</strong>, falske nyheter og «nettroll» i sosiale medier for å skape splittelse og påvirke valg i andre land. Samtidig har <strong>cyberangrep</strong> mot strømnett, sykehus, banker og offentlige registre blitt vanligere. Et målrettet angrep som ødelegger kritisk infrastruktur kan få like alvorlige følger som konvensjonelle våpen – derfor har Norge bygget opp et eget <strong>Cyberforsvar</strong>. Folkeretten er likevel uklar på når et cyberangrep regnes som en krigshandling.
+          </p>
+        </div>
+
+        <!-- Supersammendrag Kap 7 Delemne 1 -->
+        <aside aria-label="Supersammendrag" class="mt-8 rounded-2xl border-l-4 border-nordic-accent bg-nordic-accentSoft/45 border-y border-r border-nordic-border p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accentDark">Supersammendrag • Kap. 7, Delemne 1</span>
+            <span class="text-[11px] font-medium text-nordic-muted">Kompetansemål: Maktutøvelse og internasjonale konflikter</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-nordic-ink/90 list-disc list-inside">
+            <li><strong>Suverenitet og FN:</strong> Stater styrer seg selv, men er bundet av folkeretten og Genèvekonvensjonene. FNs sikkerhetsråd kan vedta bindende tiltak, men lammes ofte av de 5 faste medlemmenes vetorett.</li>
+            <li><strong>NATO i endring:</strong> Bygger på artikkel 5 (kollektivt forsvar). Etter Russlands invasjon av Ukraina gikk Finland (2023) og Sverige (2024) inn i NATO, og Mark Rutte tok over som generalsekretær i 2024.</li>
+            <li><strong>Moderne trusler:</strong> Desinformasjon, cyberangrep mot samfunnskritisk infrastruktur og strid om atomvåpen utfordrer internasjonal sikkerhet.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- KAP 7: 7.2 FATTIGDOM, GLOBAL ULIKHET OG HANDEL -->
+      <section id="kap7-fattigdom" data-spy class="mb-14 scroll-mt-20">
+        <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">7.2 Globale forskjeller</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-nordic-ink mt-1 mb-4">
+          Global fattigdom, ulikhet og handel
+        </h2>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-4">
+          De siste tiårene har andelen mennesker i ekstrem fattigdom falt kraftig på verdensbasis – særlig på grunn av sterk økonomisk vekst i land som Kina og India. Likevel er forskjellene mellom verdens rikeste og fattigste enorme. Verdensbanken måler <strong>ekstrem fattigdom</strong> med en internasjonal fattigdomsgrense som nylig ble oppjustert til <strong>3,00 dollar per person per dag</strong> (målt i kjøpekraft, opp fra tidligere 1,90 og 2,15 dollar etter nye prisdata). Med dette målet lever rundt <strong>824–839 millioner mennesker</strong> – omtrent <strong>10,1–10,3 %</strong> av verdens befolkning – i ekstrem fattigdom i 2024–2025.
+        </p>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-6">
+          I 2015 vedtok alle FNs medlemsland <strong>FNs bærekraftsmål</strong> – 17 mål som skal nås innen 2030. De slår fast at økonomisk utvikling, sosiale forhold (som utdanning, helse og likestilling) og klima og miljø henger uløselig sammen, og at globalt samarbeid (mål 17) er avgjørende for å utrydde fattigdom.
+        </p>
+
+        <!-- SVG 2: Fire årsaker til at fattigdom vedvarer -->
+        <figure class="my-6 rounded-2xl border border-nordic-border bg-white p-5 shadow-2xs">
+          <svg viewBox="0 0 760 280" class="w-full h-auto" role="img" aria-labelledby="svg-poverty-title">
+            <title id="svg-poverty-title">Fire hovedårsaker til at noen land fortsatt er fattige</title>
+            <rect x="0" y="0" width="760" height="280" rx="16" fill="var(--nordic-bg)" />
+            <text x="380" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="var(--nordic-ink)">Hvorfor er noen land fortsatt fattige? Fire sammenkoblede årsaker</text>
+
+            <rect x="24" y="54" width="168" height="200" rx="12" fill="var(--nordic-surface)" stroke="#0F766E" stroke-width="2" />
+            <text x="108" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#0F766E">1. Historie</text>
+            <text x="108" y="102" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--nordic-ink)">Sen industrialisering</text>
+            <text x="108" y="126" text-anchor="middle" font-size="11" fill="var(--nordic-muted)">Kolonialisme &amp; slavehandel</text>
+            <text x="108" y="144" text-anchor="middle" font-size="11" fill="var(--nordic-muted)">tappet ressurser og hindret</text>
+            <text x="108" y="162" text-anchor="middle" font-size="11" fill="var(--nordic-muted)">egen industriutvikling.</text>
+            <text x="108" y="194" text-anchor="middle" font-size="10.5" fill="var(--nordic-ink)">Råvareeksport uten</text>
+            <text x="108" y="210" text-anchor="middle" font-size="10.5" fill="var(--nordic-ink)">lokal foredling gir lav</text>
+            <text x="108" y="226" text-anchor="middle" font-size="10.5" fill="var(--nordic-ink)">verdiskaping.</text>
+
+            <rect x="205" y="54" width="168" height="200" rx="12" fill="var(--nordic-surface)" stroke="#F59E0B" stroke-width="2" />
+            <text x="289" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#F59E0B">2. Styreform</text>
+            <text x="289" y="102" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--nordic-ink)">Korrupsjon</text>
+            <text x="289" y="126" text-anchor="middle" font-size="11" fill="var(--nordic-muted)">Maktpersoner stjeler felles</text>
+            <text x="289" y="144" text-anchor="middle" font-size="11" fill="var(--nordic-muted)">midler eller tar imot</text>
+            <text x="289" y="162" text-anchor="middle" font-size="11" fill="var(--nordic-muted)">bestikkelser.</text>
+            <text x="289" y="194" text-anchor="middle" font-size="10.5" fill="var(--nordic-ink)">«Ressursforbannelsen»:</text>
+            <text x="289" y="210" text-anchor="middle" font-size="10.5" fill="var(--nordic-ink)">olje/mineraler beriker</text>
+            <text x="289" y="226" text-anchor="middle" font-size="10.5" fill="var(--nordic-ink)">eliten, ikke folket.</text>
+
+            <rect x="386" y="54" width="168" height="200" rx="12" fill="var(--nordic-surface)" stroke="#E11D48" stroke-width="2" />
+            <text x="470" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#E11D48">3. Konflikt</text>
+            <text x="470" y="102" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--nordic-ink)">Krig og uro</text>
+            <text x="470" y="126" text-anchor="middle" font-size="11" fill="var(--nordic-muted)">Ødelegger veier, strøm,</text>
+            <text x="470" y="144" text-anchor="middle" font-size="11" fill="var(--nordic-muted)">skoler, sykehus og</text>
+            <text x="470" y="162" text-anchor="middle" font-size="11" fill="var(--nordic-muted)">matproduksjon.</text>
+            <text x="470" y="194" text-anchor="middle" font-size="10.5" fill="var(--nordic-ink)">Fattigdom øker faren</text>
+            <text x="470" y="210" text-anchor="middle" font-size="10.5" fill="var(--nordic-ink)">for ny krig – en ond</text>
+            <text x="470" y="226" text-anchor="middle" font-size="10.5" fill="var(--nordic-ink)">sirkel.</text>
+
+            <rect x="567" y="54" width="168" height="200" rx="12" fill="var(--nordic-surface)" stroke="#0284C7" stroke-width="2" />
+            <text x="651" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#0284C7">4. Økonomi</text>
+            <text x="651" y="102" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--nordic-ink)">Skjeve handelsregler</text>
+            <text x="651" y="126" text-anchor="middle" font-size="11" fill="var(--nordic-muted)">Rike land bruker tollmurer</text>
+            <text x="651" y="144" text-anchor="middle" font-size="11" fill="var(--nordic-muted)">og landbrukssubsidier,</text>
+            <text x="651" y="162" text-anchor="middle" font-size="11" fill="var(--nordic-muted)">samt strenge patenter.</text>
+            <text x="651" y="194" text-anchor="middle" font-size="10.5" fill="var(--nordic-ink)">WTO-forhandlinger låses</text>
+            <text x="651" y="210" text-anchor="middle" font-size="10.5" fill="var(--nordic-ink)">mellom rike og fattige</text>
+            <text x="651" y="226" text-anchor="middle" font-size="10.5" fill="var(--nordic-ink)">medlemsland.</text>
+          </svg>
+          <figcaption class="mt-3 text-xs text-nordic-muted leading-relaxed">
+            <strong>Ikke én enkel forklaring:</strong> Global fattigdom skyldes et samspill mellom historisk utbytting, korrupsjon (målt bl.a. av Transparency Internationals CPI-indeks), væpnede konflikter og internasjonale handelsregler.
+          </figcaption>
+        </figure>
+
+        <div class="rounded-2xl bg-white border border-nordic-border p-6 mb-6">
+          <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-nordic-accent mb-1">Politisk uenighet</span>
+          <h3 class="text-lg font-semibold text-nordic-ink mb-2">Er frihandel bra for de fattige landene?</h3>
+          <p class="text-sm text-nordic-ink/90 leading-relaxed mb-3">
+            I <strong>Verdens handelsorganisasjon (WTO)</strong> møtes stater for å bli enige om felles regler for handel. Men interessene spriker: rike land som USA, EU og Norge ønsker ofte tollfrihet for industrivarer, tjenester og streng beskyttelse av patenter, samtidig som de beskytter sitt eget landbruk med <strong>subsidier og tollbarrierer</strong>. Utviklingsland opplever at dette gjør det vanskelig å selge sine landbruksvarer til Europa og USA.
+          </p>
+          <p class="text-sm text-nordic-ink/90 leading-relaxed">
+            I Norge er det politisk strid om hvor mye frihandel som er best. <strong>Høyre, FrP, Venstre og Ap</strong> mener frihandel skaper vekst, rimeligere varer, spesialisering og raskere teknologioverføring til fattige land. <strong>SV, Rødt og Senterpartiet</strong> er mer skeptiske til ubegrenset frihandel: de peker på at Norge på 1960- og 70-tallet stilte strenge statlige krav til utenlandske oljeselskaper og bygde opp Equinor (tidl. Statoil) for å sikre egen kompetanse – en mulighet fattige land ofte mister dersom de låses til å produsere råvarer som kakao eller billige tekstiler uten beskyttelse for ny industri.
+          </p>
+        </div>
+
+        <!-- Supersammendrag Kap 7 Delemne 2 -->
+        <aside aria-label="Supersammendrag" class="mt-8 rounded-2xl border-l-4 border-nordic-accent bg-nordic-accentSoft/45 border-y border-r border-nordic-border p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accentDark">Supersammendrag • Kap. 7, Delemne 2</span>
+            <span class="text-[11px] font-medium text-nordic-muted">Kompetansemål: Økonomisk vekst, levestandard og bærekraft</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-nordic-ink/90 list-disc list-inside">
+            <li><strong>Ekstrem fattigdom:</strong> Andelen har sunket over tid, men med Verdensbankens oppdaterte grense ($3,00/dag) lever fortsatt rundt 824–839 millioner mennesker (ca. 10 %) i ekstrem fattigdom.</li>
+            <li><strong>Årsaker:</strong> Kolonialisme/sen industrialisering, korrupsjon og svake institusjoner, krig og skjeve handelsregler i WTO.</li>
+            <li><strong>Frihandelsdebatten:</strong> Høyresiden og Ap vektlegger vekst og spesialisering gjennom frihandel; Sp, SV og Rødt mener fattige land trenger rett til å beskytte egen industriutvikling.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- KAP 7: 7.3 KLIMAENDRINGER, PARISAVTALEN OG DET GRØNNE SKIFTET -->
+      <section id="kap7-klima" data-spy class="mb-14 scroll-mt-20">
+        <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">7.3 Klima og energi</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-nordic-ink mt-1 mb-4">
+          Klimaendringer, Parisavtalen og Norges oljedilemma
+        </h2>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-4">
+          Klimaendringene viser tydelig hvor urettferdig globale kriser rammer. De rike landene har sluppet ut mest klimagasser gjennom industrialiseringen av kull, olje og gass, men det er fattige land nær ekvator som merker konsekvensene hardest først. Endrede nedbørsmønstre, uforutsigbar monsun, langvarig tørke og ekstremflom ødelegger avlinger og skaper matmangel for millioner av småbønder.
+        </p>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-6">
+          I <strong>Parisavtalen (2015)</strong> ble verdens land enige om å begrense den globale oppvarmingen til godt under 2 °C, og helst <strong>1,5 °C</strong> sammenlignet med førindustriell tid. FNs klimapanel (IPCC) advarer om at høyere temperatur øker faren for farlige <strong>tilbakekoblingseffekter</strong> (som tinende permafrost som slipper ut mer metan) og dramatisk fall i matproduksjonen. I <strong>2024</strong> nådde verden et alvorlig varselskudd: det ble det varmeste året som noen gang er målt, og den globale middeltemperaturen passerte midlertidig 1,5 °C-terskelen på årsbasis.
+        </p>
+
+        <figure class="my-6 rounded-2xl overflow-hidden border border-nordic-border bg-white shadow-2xs">
+          <img
+            src="images/kap7-vindkraft.jpg"
+            alt="Vindturbin bak gårdsbruk og åker i klart vær"
+            class="w-full h-auto block"
+            loading="lazy"
+          />
+          <figcaption class="px-4 py-3 text-xs text-nordic-muted border-t border-nordic-border">
+            <strong>Energiomstilling og matjord:</strong> Overgangen til fornybar energi er nødvendig for å nå klimamålene, men krever store investeringer og skaper ofte lokale konflikter om arealbruk. Foto: inkknife_2000 / Wikimedia Commons (CC BY-SA 2.0).
+          </figcaption>
+        </figure>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-6">
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-2">Parisavtalen under press</h3>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              Parisavtalen bygger på at hvert land melder inn sine egne klimamål (NDC-er) og skjerper dem over tid. Men internasjonalt samarbeid er sårbart for politiske skifter: etter at Donald Trump igjen ble president, meldte <strong>USA seg på nytt ut av Parisavtalen i 2025</strong>. Samtidig har <strong>Norge</strong> holdt fast ved forpliktelsene sine gjennom klimaloven: et mål om minst <strong>55 % utslippskutt innen 2030</strong> (i tett samarbeid med EU), og et nytt innmeldt mål om <strong>70–75 % kutt innen 2035</strong> sammenlignet med 1990.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-2">Norges oljedilemma og grønn industri i Telemark</h3>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              Norge står i et klassisk dilemma: hjemme er vi verdensledende på elbiler og fornybar vannkraft, men samtidig er vi en stor eksportør av olje og gass. I norsk politikk står <strong>grønne partier</strong> (som MDG, SV og Venstre) – som vil fase ut oljeleting og redusere forbruket – mot mer <strong>vekstorienterte partier</strong> (som Ap, Høyre og FrP), som mener norsk gass trengs i Europa og at ny teknologi skal løse klimakrisen. Lokalt ser vi denne omstillingen på <strong>Herøya Industripark i Porsgrunn</strong>, der tungindustri som Yara og nye aktører satser på utslippskutt, hydrogen og karbonfangst for å kombinere arbeidsplasser med grønn omstilling.
+            </p>
+          </div>
+        </div>
+
+        <!-- Supersammendrag Kap 7 Delemne 3 -->
+        <aside aria-label="Supersammendrag" class="mt-8 rounded-2xl border-l-4 border-nordic-accent bg-nordic-accentSoft/45 border-y border-r border-nordic-border p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accentDark">Supersammendrag • Kap. 7, Delemne 3</span>
+            <span class="text-[11px] font-medium text-nordic-muted">Kompetansemål: Bærekraftig utvikling og interessekonflikter</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-nordic-ink/90 list-disc list-inside">
+            <li><strong>Alvorlig klimastatus:</strong> 2024 ble det varmeste året som er målt (rundt 1,5 °C oppvarming), og tørke og flom rammer fattige tropiske land hardest.</li>
+            <li><strong>Parisavtalen i 2025:</strong> USA meldte seg igjen ut i 2025, mens Norge har lovfestet 55 % utslippskutt innen 2030 og 70–75 % innen 2035.</li>
+            <li><strong>Norges dilemma:</strong> Strid mellom grønne partier og vekstpartier om olje og forbruk – samtidig som industrien på Herøya i Telemark jobber med utslippskutt og ny grønn teknologi.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- KAP 7: 7.4 GRENSEOVERSKRIDENDE KRIMINALITET OG FLYKTNINGKRISEN -->
+      <section id="kap7-kriminalitet-flukt" data-spy class="mb-14 scroll-mt-20">
+        <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">7.4 Menneskerettigheter i en globalisert verden</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-nordic-ink mt-1 mb-4">
+          Menneskehandel, det mørke nettet og mennesker på flukt
+        </h2>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-4">
+          Globalisering gjør det lettere å reise, handle og kommunisere over landegrenser – men gjør det også lettere for kriminelle nettverk å operere internasjonalt. <strong>Menneskehandel</strong> (trafficking) er grov utnyttelse av mennesker gjennom tvang, trusler eller utnyttelse av sårbarhet, for eksempel i tvangsarbeid eller prostitusjon. Det skjer også i Norge, blant annet når utenlandske arbeidere lokkes hit og tvinges til å jobbe for svært lav lønn under uverdige forhold.
+        </p>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-6">
+          Ifølge FNs arbeidslivsorganisasjon <strong>ILO</strong> lever <strong>27,6 millioner mennesker</strong> i tvangsarbeid globalt (som del av anslagsvis <strong>50 millioner</strong> mennesker i moderne slaveri inkludert tvangsekteskap). Tvangsarbeid skaper rundt <strong>236 milliarder dollar</strong> i ulovlig profitt hvert år, og migrantarbeidere har tre ganger høyere risiko for å bli utnyttet enn andre arbeidstakere. Gjennom <strong>Palermokonvensjonen</strong> (2000) og europeisk politisamarbeid som <strong>Europol</strong> forsøker stater å bekjempe nettverkene.
+        </p>
+
+        <div class="rounded-2xl bg-white border border-nordic-border p-5 mb-6">
+          <h3 class="font-semibold text-nordic-ink mb-2">Internett og «det mørke nettet» (dark web)</h3>
+          <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+            Internett har to sider i internasjonal politikk. På den ene siden gir det vanlige borgere og demokratiaktivister i diktaturer mulighet til å organisere seg og ytre seg fritt. På den andre siden bruker kriminelle krypterte deler av nettet – ofte kalt <strong>det dype og mørke nettet</strong> – som ikke dukker opp i vanlige søkemotorer. Her omsettes våpen, narkotika og falske dokumenter, og kriminelle bestiller til og med direktesendte overgrep mot barn på tvers av kontinenter.
+          </p>
+        </div>
+
+        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-nordic-ink mt-8 mb-3">
+          Flyktninger, asylsøkere og migranter
+        </h3>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-4">
+          Det er viktig å skille mellom ulike grupper som krysser landegrenser. En <strong>flyktning</strong> har flyktet på grunn av krig, forfølgelse eller menneskerettighetsbrudd, og har etter FNs flyktningkonvensjon rett til beskyttelse dersom hen får innvilget <strong>politisk asyl</strong> eller <strong>opphold på humanitært grunnlag</strong>. En <strong>asylsøker</strong> er en person som har søkt om slik beskyttelse og venter på svar. De fleste fordrevne i verden er imidlertid <strong>internt fordrevne</strong> – mennesker som har måttet flykte fra hjemmet sitt, men fortsatt befinner seg i sitt eget hjemland.
+        </p>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-6">
+          En <strong>migrant</strong> flytter derimot først og fremst for å få jobb, utdanning eller bedre levekår (innen EØS har borgere fri rett til å søke arbeid i Norge, mens arbeidsinnvandrere fra land utenfor EU/EØS må ha særskilt kompetanse og arbeidstillatelse). I tillegg lever millioner av <strong>personer uten lovlig opphold</strong> i land som USA (anslagsvis 11–12 millioner), og i Norge finnes det såkalt «ureturnerbare» asylsøkere som har fått avslag, men som av ulike grunner ikke kan sendes tilbake. Strenge visumregler i Europa gjør samtidig at mange flyktninger ikke kan ta vanlig fly, og derfor betaler menneskesmuglere for livsfarlige reiser – mens FNs <strong>overføringsflyktninger (kvoteflyktninger)</strong> hentes trygt fra flyktningleirer etter avtale med land som Norge.
+        </p>
+
+        <!-- SVG 3: UNHCR 2025 flyktningstatistikk -->
+        <figure class="my-6 rounded-2xl border border-nordic-border bg-white p-5 shadow-2xs">
+          <svg viewBox="0 0 760 275" class="w-full h-auto" role="img" aria-labelledby="svg-unhcr-title">
+            <title id="svg-unhcr-title">Mennesker på flukt globalt ved utgangen av 2025 (UNHCR)</title>
+            <rect x="0" y="0" width="760" height="275" rx="16" fill="var(--nordic-bg)" />
+            <text x="380" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="var(--nordic-ink)">117,8 millioner mennesker på flukt globalt (UNHCR, utgangen av 2025)</text>
+            <text x="380" y="54" text-anchor="middle" font-size="11.5" fill="var(--nordic-muted)">Første lille nedgang på ti år (ned fra 123,2 mill. i 2024 pga. retur til bl.a. Syria, Afghanistan og Sudan)</text>
+
+            <!-- Bar 1: IDPs -->
+            <text x="36" y="95" font-size="12.5" font-weight="600" fill="var(--nordic-ink)">Internt fordrevne i eget land</text>
+            <rect x="260" y="78" width="380" height="26" rx="6" fill="#0F766E" />
+            <text x="652" y="96" font-size="12.5" font-weight="700" fill="var(--nordic-ink)">68,7 mill.</text>
+
+            <!-- Bar 2: Refugees -->
+            <text x="36" y="141" font-size="12.5" font-weight="600" fill="var(--nordic-ink)">Flyktninger (krysset grense)</text>
+            <rect x="260" y="124" width="230" height="26" rx="6" fill="#0284C7" />
+            <text x="502" y="142" font-size="12.5" font-weight="700" fill="var(--nordic-ink)">41,6 mill.</text>
+
+            <!-- Bar 3: Asylum seekers -->
+            <text x="36" y="187" font-size="12.5" font-weight="600" fill="var(--nordic-ink)">Asylsøkere (venter på svar)</text>
+            <rect x="260" y="170" width="52" height="26" rx="6" fill="#F59E0B" />
+            <text x="324" y="188" font-size="12.5" font-weight="700" fill="var(--nordic-ink)">9,0 mill.</text>
+
+            <rect x="28" y="216" width="704" height="40" rx="10" fill="var(--nordic-surface)" stroke="var(--nordic-border)" />
+            <text x="380" y="241" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--nordic-ink)">Viktig fakta: De fleste flyktninger tas imot av naboland i det globale sør (bl.a. Sudan, Uganda, Bangladesh, Pakistan og Tyrkia).</text>
+          </svg>
+          <figcaption class="mt-3 text-xs text-nordic-muted leading-relaxed">
+            <strong>Kilde: UNHCR Global Trends (tall for utgangen av 2025).</strong> De aller fleste som flykter, blir værende i sitt eget land eller i et naboland – bare en mindre andel tar seg helt til Europa og Norge. (Delgruppene overstiger samlet netto totaltall litt på grunn av overlappende kategorier i statistikken.)
+          </figcaption>
+        </figure>
+
+        <figure class="my-6 rounded-2xl overflow-hidden border border-nordic-border bg-white shadow-2xs">
+          <img
+            src="images/kap7-flyktningleir.jpg"
+            alt="UNHCR-telt i en flyktningleir med barn og voksne på grønn slette"
+            class="w-full h-auto block"
+            loading="lazy"
+          />
+          <figcaption class="px-4 py-3 text-xs text-nordic-muted border-t border-nordic-border">
+            <strong>Livet i flyktningleir:</strong> Millioner av mennesker bor midlertidig i teltleirer drevet av FNs høykommissær for flyktninger (UNHCR) og frivillige organisasjoner, ofte i naboland med begrensede ressurser. Foto: Philip Kromer / Wikimedia Commons (CC BY-SA 2.0).
+          </figcaption>
+        </figure>
+
+        <div class="rounded-2xl bg-white border border-nordic-border p-6 mb-6">
+          <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-nordic-accent mb-1">Norsk politikk og Telemark</span>
+          <h3 class="text-lg font-semibold text-nordic-ink mb-2">Strid om flyktningpolitikken – og møtet lokalt i Skien</h3>
+          <p class="text-sm text-nordic-ink/90 leading-relaxed mb-3">
+            Hvor mange flyktninger skal Norge ta imot? <strong>Fremskrittspartiet (FrP)</strong> mener Norge bør føre en streng asyl- og innvandringspolitikk og heller bruke ressursene på å hjelpe flyktninger i nærområdene, der pengene rekker lenger. På motsatt side mener <strong>SV, Rødt, MDG, Venstre og KrF</strong> at Norge har både plikt og råd til å ta imot flere kvoteflyktninger, sikre humanitær beskyttelse og gi asylsøkere rett til å arbeide mens de venter på svar.
+          </p>
+          <p class="text-sm text-nordic-ink/90 leading-relaxed">
+            Hvordan globale kriser treffer lokalsamfunnet, ser vi tydelig i <strong>Skien og Telemark</strong>. Siden Russlands invasjon av Ukraina i 2022 har kommunene i Grenland tatt imot og bosatt hundrevis av ukrainske flyktninger med kollektiv beskyttelse. Lokale skoler, voksenopplæring, frivillige lag og arbeidsgivere har jobbet tett sammen for å gi nyankomne norskopplæring, nettverk og innpass i arbeidslivet.
+          </p>
+        </div>
+
+        <!-- Supersammendrag Kap 7 Delemne 4 -->
+        <aside aria-label="Supersammendrag" class="mt-8 rounded-2xl border-l-4 border-nordic-accent bg-nordic-accentSoft/45 border-y border-r border-nordic-border p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accentDark">Supersammendrag • Kap. 7, Delemne 4</span>
+            <span class="text-[11px] font-medium text-nordic-muted">Kompetansemål: Menneskerettigheter og globale utfordringer lokalt</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-nordic-ink/90 list-disc list-inside">
+            <li><strong>Menneskehandel og mørkt nett:</strong> 27,6 millioner mennesker lever i tvangsarbeid (ILO), og krypterte deler av nettet brukes til grenseoverskridende kriminalitet.</li>
+            <li><strong>117,8 millioner på flukt (UNHCR 2025):</strong> De fleste er internt fordrevne (68,7 mill.) eller bor i naboland. Skill mellom flyktninger/asylsøkere (rett på beskyttelse) og arbeidsmigranter.</li>
+            <li><strong>Politisk strid og lokalt ansvar:</strong> Uenighet mellom streng linje/hjelp i nærområdene og større mottak i Norge – mens kommuner som Skien bosetter og integrerer flyktninger i praksis.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- KAP 7: SAMMENDRAG -->
+      <section id="kap7-sammendrag" data-spy class="mb-14 pt-4 border-t border-nordic-border">
+        <div class="rounded-2xl bg-nordic-ink text-white p-6 sm:p-8">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider text-teal-300 mb-2">Kort oppsummert</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold mb-4">Sammendrag av Kapittel 7</h2>
+          <ul class="space-y-3 text-sm text-slate-200 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-teal-400 shrink-0"></span>
+              <span><strong>Suverenitet, FN og NATO:</strong> Internasjonal politikk mangler en verdensregjering. FN og folkeretten skal sikre fred, men Sikkerhetsrådet lammes ofte av de 5 faste medlemmenes vetorett. Krigen i Ukraina førte til at Finland (2023) og Sverige (2024) ble med i NATO under artikkel 5.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-teal-400 shrink-0"></span>
+              <span><strong>Global fattigdom og handel:</strong> Omtrent 824–839 millioner mennesker lever i ekstrem fattigdom ($3,00/dag) på grunn av sen industrialisering, korrupsjon, krig og skjeve WTO-handelsregler.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-teal-400 shrink-0"></span>
+              <span><strong>Klimaendringer:</strong> 2024 passerte midlertidig 1,5 °C oppvarming. Mens USA igjen trakk seg fra Parisavtalen i 2025, har Norge forpliktet seg til 55 % kutt innen 2030 og 70–75 % innen 2035 – samtidig som oljeeksporten og omstillingen på Herøya viser det norske klimadilemmaet.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-teal-400 shrink-0"></span>
+              <span><strong>Menneskehandel og flukt:</strong> 27,6 mill. utnyttes i tvangsarbeid (ILO) og 117,8 mill. var på flukt ved utgangen av 2025 (UNHCR) – en global krise som også merkes lokalt gjennom bosetting av flyktninger i Skien og Telemark.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- KAP 7: OPPGAVER -->
+      <section id="kap7-oppgaver" data-spy class="mb-14 pt-4 border-t border-nordic-border">
+        <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">Arbeidsoppgaver</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-nordic-ink mt-1 mb-6">
+          Oppgaver til Kapittel 7
+        </h2>
+        <div class="grid gap-4">
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-xs font-bold text-nordic-accent mb-1">Oppgave 1 • Makt og FN</span>
+            <p class="text-sm text-nordic-ink/90 leading-relaxed">
+              Forklar hva vetoretten i FNs sikkerhetsråd betyr. Drøft fordeler og ulemper ved at fem stormakter har vetorett: Hva skjer hvis vi fjerner den, og hva skjer hvis vi beholder den?
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-xs font-bold text-nordic-accent mb-1">Oppgave 2 • Fattigdom og handel</span>
+            <p class="text-sm text-nordic-ink/90 leading-relaxed">
+              Sammenlign argumentene for og imot ubegrenset frihandel for fattige land. Hvorfor trekker noen frem Norges egen oljehistorie fra 1960–70-tallet i denne debatten?
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-xs font-bold text-nordic-accent mb-1">Oppgave 3 • Klima og lokalsamfunn</span>
+            <p class="text-sm text-nordic-ink/90 leading-relaxed">
+              Gjør rede for Norges oljedilemma under Parisavtalen. Hvordan prøver industribedrifter i Grenland (som på Herøya) å kombinere arbeidsplasser med utslippskutt?
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-xs font-bold text-nordic-accent mb-1">Oppgave 4 • Flukt og menneskerettigheter</span>
+            <p class="text-sm text-nordic-ink/90 leading-relaxed">
+              Bruk UNHCR-grafen over: Hva er forskjellen på en internt fordrevet, en flyktning, en asylsøker og en arbeidsmigrant? Drøft hvorfor de fleste flyktninger blir i nabolandene, og hvordan norske kommuner som Skien bidrar til integrering.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- KAP 7: BEGREPSBANK -->
+      <section id="kap7-begrepsbank" data-spy class="mb-16 pt-4 border-t border-nordic-border">
+        <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">Repetisjon</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-nordic-ink mt-1 mb-6">
+          Begrepsbank – Kapittel 7
+        </h2>
+        <div class="grid sm:grid-cols-2 gap-3 text-sm">
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Suverenitetsprinsippet</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Prinsippet om at hver stat bestemmer over sitt eget territorium uten innblanding fra andre stater.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Folkeretten &amp; Genèvekonvensjonene</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Bindende internasjonale regler mellom stater, inkludert krigens regler som beskytter sivile og krigsfanger.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Vetorett (FNs sikkerhetsråd)</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Retten de fem faste medlemmene (USA, Russland, Kina, Storbritannia, Frankrike) har til å stanse ethvert bindende vedtak i rådet.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Kollektivt forsvar (NATO artikkel 5)</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Prinsippet om at et væpnet angrep på ett NATO-land regnes som et angrep på alle medlemslandene.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Ekstrem fattigdom</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Å leve for mindre enn Verdensbankens oppdaterte grense på 3,00 dollar per dag (justert for kjøpekraft).</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Parisavtalen</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Global klimaavtale fra 2015 med mål om å holde oppvarmingen godt under 2 °C og helst under 1,5 °C.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Menneskehandel &amp; tvangsarbeid</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Rekruttering eller utnyttelse av mennesker ved hjelp av tvang, trusler eller sårbarhet, for eksempel til tvangsarbeid.</dd>
+          </div>
+          <div class="rounded-xl bg-white border border-nordic-border p-4">
+            <dt class="font-semibold text-nordic-ink">Internt fordrevne &amp; overføringsflyktninger</dt>
+            <dd class="text-xs text-nordic-muted mt-1 leading-relaxed">Internt fordrevne har flyktet innen eget land; overføringsflyktninger hentes organisert fra leirer gjennom FN-kvoter.</dd>
+          </div>
+        </div>
       </section>
 
       <footer class="mt-12 pt-6 border-t border-nordic-border text-xs text-nordic-muted flex flex-col sm:flex-row items-center justify-between gap-2">
-        <span>Nils sin samfunnsbok — Kapittel 1–6</span>
+        <span>Nils sin samfunnsbok — Kapittel 1–7</span>
         <span>Bygget med Tailwind CSS</span>
       </footer>
     </main>
@@ -5636,12 +6214,10 @@
   <script>
     // =========================================================================
     // 1. KONFIGURASJON FOR FREMTIDIGE KAPITLER
-    //    Utvid denne listen når Kapittel 2, 3 osv. er klare.
-    //    Sett `url` til filbanen (f.eks. "kapittel-2.html") og `ready: true`.
+    //    Utvid denne listen når nye kapitler er klare.
+    //    Sett `url` til filbanen og `ready: true`.
     // =========================================================================
-    const FUTURE_CHAPTERS = [
-      { number: 7, title: 'Globale utfordringer', url: '#future-chapters-notice', ready: false },
-    ];
+    const FUTURE_CHAPTERS = [];
 
     function renderFutureChapters() {
       const container = document.getElementById('future-chapters-nav');
@@ -5797,6 +6373,7 @@
       { key: 'kap4', title: 'Kapittel 4: Kultur og mangfold', intro: 'kap4-intro', navList: 'chapter-4-links', match: (id) => id.startsWith('kap4-') },
       { key: 'kap5', title: 'Kapittel 5: Arbeidsliv og næringsliv', intro: 'kap5-intro', navList: 'chapter-5-links', match: (id) => id.startsWith('kap5-') },
       { key: 'kap6', title: 'Kapittel 6: Innafor eller utafor? Ulikhet i Norge', intro: 'kap6-intro', navList: 'chapter-6-links', match: (id) => id.startsWith('kap6-') },
+      { key: 'kap7', title: 'Kapittel 7: Globale utfordringer', intro: 'kap7-intro', navList: 'chapter-7-links', match: (id) => id.startsWith('kap7-') },
     ];
     let currentViewKey = 'velkommen';
 

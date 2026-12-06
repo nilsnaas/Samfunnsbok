@@ -187,7 +187,7 @@
     <!-- Row 2: Chapter Filter Pills & Classic View Links -->
     <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 pt-2 border-t border-slate-500/15">
       <div class="flex flex-wrap items-center gap-1.5 text-xs">
-        <button type="button" data-filter="all" class="chapter-pill px-3 py-1 rounded-full border border-emerald-500/60 bg-emerald-500/15 text-emerald-300 font-semibold transition-colors">Oversikt (alle 6)</button>
+        <button type="button" data-filter="all" class="chapter-pill px-3 py-1 rounded-full border border-emerald-500/60 bg-emerald-500/15 text-emerald-300 font-semibold transition-colors">Oversikt (alle 7)</button>
         <button type="button" data-filter="kap1" class="chapter-pill px-3 py-1 rounded-full border border-slate-500/25 text-sec hover:border-slate-400/50 transition-colors flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>1. Bli samfunnsborger
         </button>
@@ -205,6 +205,9 @@
         </button>
         <button type="button" data-filter="kap6" class="chapter-pill px-3 py-1 rounded-full border border-slate-500/25 text-sec hover:border-slate-400/50 transition-colors flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-violet-400"></span>6. Innafor eller utafor?
+        </button>
+        <button type="button" data-filter="kap7" class="chapter-pill px-3 py-1 rounded-full border border-slate-500/25 text-sec hover:border-slate-400/50 transition-colors flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>7. Globale utfordringer
         </button>
       </div>
 
@@ -242,8 +245,8 @@
 
       <!-- Interactive Pan/Zoom Stage -->
       <div id="tree-viewport" class="flex-1 relative cursor-grab active:cursor-grabbing overflow-hidden">
-        <div id="tree-world" class="absolute top-0 left-0 origin-top-left" style="width: 1760px; height: 860px;">
-          <svg id="tree-edges" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1760 860"></svg>
+        <div id="tree-world" class="absolute top-0 left-0 origin-top-left" style="width: 2040px; height: 860px;">
+          <svg id="tree-edges" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 2040 860"></svg>
           <div id="tree-nodes" class="absolute inset-0"></div>
         </div>
       </div>
@@ -712,6 +715,66 @@
         quiz: { q: 'Hva betyr begrepet sosial mobilitet?', options: ['Å flytte ofte mellom bydeler', 'Muligheten til å oppnå høyere utdanning, inntekt eller sosial posisjon enn foreldrene sine', 'Å ha gratis busskort'], correct: 1, feedback: 'Riktig! Gratis utdanning og Lånekassen er viktige motorer for sosial mobilitet.' },
         reflection: 'Bør Norge satse mest på å senke skattene og åpne for mer privat helse, eller øke skattene for å styrke offentlig velferd?',
         goal: 'Drøfte politiske skillelinjer om velferdsstaten, sykelønn, pensjon og sosial mobilitet.'
+      },
+      {
+        id: 'n25', chapter: 'kap7', type: 'hovedstamme', icon: '🕊️',
+        x: 1840, y: 690, parents: ['n12', 'n21'],
+        title: 'Suverenitet, FN & NATO',
+        subtitle: 'Folkeretten, vetorett i Sikkerhetsrådet og nytt NATO etter 2022',
+        period: 'Kapittel 7.1', part: 'Kap. 7 · Globale utfordringer',
+        image: 'images/kap7-fn-sikkerhetsradet.jpg',
+        caption: 'FNs sikkerhetsråd i New York med Per Krohgs veggmaleri. Fem faste medlemmer sitter med vetorett. Foto: Jdforrester (CC BY 4.0).',
+        enkel: `<p>Det finnes ingen verdensregjering – suverenitetsprinsippet betyr at hver stat styrer seg selv. FN skal hindre krig, men Sikkerhetsrådet lammes ofte av de fem faste medlemmenes vetorett. Etter Russlands invasjon av Ukraina gikk Finland (2023) og Sverige (2024) inn i NATO, og Mark Rutte ble ny generalsekretær i 2024. <a href="index.html#kap7-konflikt" class="underline text-emerald-400 font-semibold">Åpne Kap. 7.1 i boka →</a></p>`,
+        full: `<p>Grunnsteinen i internasjonal politikk er <strong>suverenitetsprinsippet</strong>. Etter 1945 skal <strong>folkeretten</strong>, Genèvekonvensjonene og R2P beskytte sivile, men i FNs sikkerhetsråd kreves minst 9 av 15 stemmer og ingen <strong>veto</strong> fra USA, Russland, Kina, Storbritannia eller Frankrike.</p><p><strong>NATO</strong> bygger på kollektivt forsvar (artikkel 5). Krigen i Ukraina førte til at Finland (2023) og Sverige (2024) ble medlemmer, og Mark Rutte overtok etter Jens Stoltenberg i oktober 2024. Samtidig øker truslene fra desinformasjon og cyberangrep. <a href="index.html#kap7-konflikt" class="underline text-emerald-400 font-semibold">Åpne Kap. 7.1 i boka →</a></p>`,
+        caseHtml: `<div class="elevated-surface border rounded-xl p-4 space-y-2"><p class="text-xs font-bold uppercase text-emerald-400">Vetoretten i praksis</p><p class="text-sm">Når en av de fem faste stormaktene legger ned veto, faller hele resolusjonen – selv om 14 av 15 land stemmer for.</p></div>`,
+        quiz: { q: 'Hvem tok over som NATOs generalsekretær etter Jens Stoltenberg i oktober 2024?', options: ['Ursula von der Leyen', 'Mark Rutte', 'António Guterres'], correct: 1, feedback: 'Riktig! Tidligere nederlandske statsminister Mark Rutte tok over i oktober 2024.' },
+        reflection: 'Bør vetoretten i FNs sikkerhetsråd avskaffes, eller ville stormaktene da meldt seg ut av FN?',
+        goal: 'Vurdere hvordan maktutøvelse, folkerett og allianser påvirker internasjonal fred og sikkerhet.'
+      },
+      {
+        id: 'n26', chapter: 'kap7', type: 'fordypning', icon: '🌍',
+        x: 1790, y: 510, parents: ['n25'],
+        title: 'Global fattigdom & handel',
+        subtitle: '824–839 mill. under $3,00/dag, korrupsjon og strid om frihandel i WTO',
+        period: 'Kapittel 7.2', part: 'Kap. 7 · Globale utfordringer',
+        image: 'images/kap7-nato-hk.jpg',
+        caption: 'Internasjonalt samarbeid og sikkerhet henger tett sammen med økonomisk utvikling og rettferdige handelsregler. Foto: Swadim (CC BY-SA 4.0).',
+        enkel: `<p>Verdensbanken har oppjustert grensen for ekstrem fattigdom til $3,00 per dag – rundt 824–839 millioner mennesker (ca. 10 %) lever under grensen. Årsakene er sen industrialisering, korrupsjon, krig og skjeve handelsregler i WTO. <a href="index.html#kap7-fattigdom" class="underline text-emerald-400 font-semibold">Åpne Kap. 7.2 i boka →</a></p>`,
+        full: `<p>Med Verdensbankens oppdaterte kjøpekraftsgrense på <strong>$3,00 per dag</strong> lever <strong>824–839 millioner mennesker</strong> i ekstrem fattigdom (2024–2025). FNs bærekraftsmål (2015–2030) kobler økonomi, sosiale forhold og klima.</p><p>Hvorfor henger land etter? Kolonialisme, korrupsjon («ressursforbannelsen»), krig og urettferdige regler i <strong>WTO</strong> der rike land beskytter eget landbruk med subsidier og toll. Høyresiden og Ap støtter frihandel, mens Sp, SV og Rødt mener fattige land må få beskytte ny industri – slik Norge gjorde med oljen på 1960–70-tallet. <a href="index.html#kap7-fattigdom" class="underline text-emerald-400 font-semibold">Åpne Kap. 7.2 i boka →</a></p>`,
+        caseHtml: `<div class="elevated-surface border rounded-xl p-4 space-y-2"><p class="text-xs font-bold uppercase text-sky-400">WTO-dilemmaet</p><p class="text-sm">Rike land krever ofte tollfrihet på industrivarer og strenge patenter, men beholder tollmurer rundt eget landbruk.</p></div>`,
+        quiz: { q: 'Hva er Verdensbankens oppdaterte grense for ekstrem fattigdom (2021-PPP)?', options: ['$1,90 per dag', '$3,00 per dag', '$10,00 per dag'], correct: 1, feedback: 'Riktig! Den oppdaterte grensen er $3,00 per person per dag, justert for kjøpekraft.' },
+        reflection: 'Er frihandel eller statlig beskyttelse av ny industri den beste veien ut av fattigdom?',
+        goal: 'Drøfte sammenhengen mellom økonomisk vekst, handelspolitikk og global ulikhet.'
+      },
+      {
+        id: 'n27', chapter: 'kap7', type: 'hovedstamme', icon: '🌱',
+        x: 1930, y: 340, parents: ['n25', 'n26'],
+        title: 'Klima, Parisavtalen & Herøya',
+        subtitle: '1,5 °C i 2024, USA ut i 2025, Norges 2035-mål og grønn industri',
+        period: 'Kapittel 7.3', part: 'Kap. 7 · Globale utfordringer',
+        image: 'images/kap7-vindkraft.jpg',
+        caption: 'Vindkraft og landbruk: Overgangen til fornybar energi krever både kapital og politiske avveininger. Foto: inkknife_2000 (CC BY-SA 2.0).',
+        enkel: `<p>2024 ble det varmeste året som er målt og passerte midlertidig 1,5 °C oppvarming. USA meldte seg ut av Parisavtalen igjen i 2025, mens Norge har mål om 55 % kutt innen 2030 og 70–75 % innen 2035. I Telemark jobber industrien på Herøya med grønn omstilling. <a href="index.html#kap7-klima" class="underline text-emerald-400 font-semibold">Åpne Kap. 7.3 i boka →</a></p>`,
+        full: `<p>Klimaendringene rammer fattige land nær ekvator først gjennom tørke og ekstremvær. I <strong>2024</strong> passerte den globale middeltemperaturen midlertidig <strong>1,5 °C</strong> på årsbasis.</p><p>Under Donald Trump meldte <strong>USA seg igjen ut av Parisavtalen i 2025</strong>, mens <strong>Norge</strong> har lovfestet <strong>55 % kutt innen 2030</strong> og meldt inn <strong>70–75 % kutt innen 2035</strong>. Grønne partier og vekstpartier strides om norsk oljeeksport, mens <strong>Herøya Industripark i Porsgrunn</strong> viser hvordan tungindustri satser på utslippskutt, hydrogen og karbonfangst. <a href="index.html#kap7-klima" class="underline text-emerald-400 font-semibold">Åpne Kap. 7.3 i boka →</a></p>`,
+        caseHtml: `<div class="elevated-surface border rounded-xl p-4 space-y-2"><p class="text-xs font-bold uppercase text-emerald-400">Telemark i det grønne skiftet</p><p class="text-sm">På Herøya i Porsgrunn møtes tradisjonell eksportindustri og ny klimateknologi for å kutte utslipp uten å miste arbeidsplasser.</p></div>`,
+        quiz: { q: 'Hva er Norges innmeldte klimamål for 2035 sammenlignet med 1990?', options: ['25–30 % kutt', '50 % kutt', '70–75 % kutt'], correct: 2, feedback: 'Riktig! Norge har satt mål om 55 % kutt innen 2030 og 70–75 % innen 2035.' },
+        reflection: 'Hvordan bør Norge veie hensynet til olje- og gassinntekter opp mot behovet for å kutte globale utslipp?',
+        goal: 'Drøfte klimakrise, internasjonale avtaler og omstilling lokalt og nasjonalt.'
+      },
+      {
+        id: 'n28', chapter: 'kap7', type: 'motperspektiv', icon: '🧭',
+        x: 1850, y: 170, parents: ['n26', 'n27'],
+        title: 'Menneskehandel, mørkt nett & flukt',
+        subtitle: '27,6 mill. i tvangsarbeid (ILO) og 117,8 mill. på flukt (UNHCR 2025)',
+        period: 'Kapittel 7.4', part: 'Kap. 7 · Globale utfordringer',
+        image: 'images/kap7-flyktningleir.jpg',
+        caption: 'UNHCR-flyktningleir: De aller fleste flyktninger blir i eget land eller i naboland i det globale sør. Foto: Philip Kromer (CC BY-SA 2.0).',
+        enkel: `<p>27,6 millioner lever i tvangsarbeid (ILO), og krypterte deler av nettet brukes til grenseoverskridende kriminalitet. Ved utgangen av 2025 var 117,8 millioner mennesker på flukt (UNHCR), flest internt fordrevne eller i naboland. Også Skien og Telemark har bosatt mange ukrainske flyktninger. <a href="index.html#kap7-kriminalitet-flukt" class="underline text-emerald-400 font-semibold">Åpne Kap. 7.4 i boka →</a></p>`,
+        full: `<p>Globalisering gjør både lovlig reise og internasjonal kriminalitet enklere. <strong>ILO</strong> anslår <strong>27,6 millioner i tvangsarbeid</strong> (og 50 mill. i moderne slaveri), mens det mørke nettet brukes til handel med våpen, narkotika og overgrep.</p><p>Ifølge <strong>UNHCR</strong> var <strong>117,8 millioner mennesker</strong> på flukt ved utgangen av 2025 (68,7 mill. internt fordrevne, 41,6 mill. flyktninger og 9 mill. asylsøkere). Partiene strides om mottak vs. hjelp i nærområdene, mens kommuner som <strong>Skien</strong> har bosatt og integrert hundrevis av ukrainske flyktninger siden 2022. <a href="index.html#kap7-kriminalitet-flukt" class="underline text-emerald-400 font-semibold">Åpne Kap. 7.4 i boka →</a></p>`,
+        caseHtml: `<div class="elevated-surface border rounded-xl p-4 space-y-2"><p class="text-xs font-bold uppercase text-rose-400">Globalt møter lokalt i Skien</p><p class="text-sm">Krigen i Ukraina fra 2022 merkes direkte i Grenland gjennom bosetting, norskopplæring og inkludering i skole og arbeidsliv.</p></div>`,
+        quiz: { q: 'Hvilken gruppe utgjør den største andelen av verdens 117,8 millioner fordrevne (UNHCR 2025)?', options: ['Asylsøkere i Europa', 'Internt fordrevne i eget land', 'Overføringsflyktninger til USA'], correct: 1, feedback: 'Riktig! Over halvparten (68,7 millioner) er internt fordrevne i sitt eget hjemland.' },
+        reflection: 'Bør Norge prioritere å ta imot flere kvoteflyktninger, eller bruke mer penger på hjelp i flyktningenes nærområder?',
+        goal: 'Forklare brudd på menneskerettigheter globalt og drøfte flyktningpolitikk lokalt og nasjonalt.'
       }
     ];
 
@@ -721,7 +784,7 @@
       motperspektiv: { label: 'Motperspektiv', border: 'border-rose-500/45', activeRing: 'border-rose-400 shadow-[0_0_24px_rgba(251,113,133,0.32)]', badge: 'bg-rose-500/15 text-rose-300 border border-rose-500/30' }
     };
 
-    const chapNames = { kap1: 'Kap. 1', kap2: 'Kap. 2', kap3: 'Kap. 3', kap4: 'Kap. 4', kap5: 'Kap. 5', kap6: 'Kap. 6' };
+    const chapNames = { kap1: 'Kap. 1', kap2: 'Kap. 2', kap3: 'Kap. 3', kap4: 'Kap. 4', kap5: 'Kap. 5', kap6: 'Kap. 6', kap7: 'Kap. 7' };
 
     let activeNodeId = 'n1';
     let activeTab = 'fagstoff';
@@ -745,9 +808,9 @@
     function fitOverview() {
       const vw = treeViewport.clientWidth || 600;
       const vh = treeViewport.clientHeight || 500;
-      scale = Math.min(vw / 1760, vh / 860) * 0.94;
+      scale = Math.min(vw / 2040, vh / 860) * 0.94;
       scale = Math.max(0.35, Math.min(scale, 1.1));
-      panX = (vw - 1760 * scale) / 2;
+      panX = (vw - 2040 * scale) / 2;
       panY = (vh - 860 * scale) / 2;
       applyTransform();
     }
@@ -806,8 +869,9 @@
         <ellipse cx="1050" cy="360" rx="190" ry="260" fill="url(#canopy-2)"/>
         <ellipse cx="1320" cy="360" rx="180" ry="260" fill="url(#canopy-3)"/>
         <ellipse cx="1580" cy="360" rx="180" ry="260" fill="url(#canopy-2)"/>
-        <path d="M 60 790 Q 880 755 1700 790" fill="none" stroke="rgba(16, 185, 129, 0.24)" stroke-width="2" stroke-dasharray="4 6"/>
-        ${[200, 470, 750, 1020, 1280, 1560].map(rx => `
+        <ellipse cx="1860" cy="360" rx="180" ry="260" fill="url(#canopy-1)"/>
+        <path d="M 60 790 Q 1020 755 1980 790" fill="none" stroke="rgba(16, 185, 129, 0.24)" stroke-width="2" stroke-dasharray="4 6"/>
+        ${[200, 470, 750, 1020, 1280, 1560, 1840].map(rx => `
           <path d="M ${rx} 700 C ${rx - 15} 740, ${rx - 55} 770, ${rx - 90} 795" fill="none" stroke="url(#trunk-grad)" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
           <path d="M ${rx} 700 C ${rx + 15} 740, ${rx + 55} 770, ${rx + 90} 795" fill="none" stroke="url(#trunk-grad)" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
           <path d="M ${rx} 690 L ${rx} 805" fill="none" stroke="url(#trunk-grad)" stroke-width="11" stroke-linecap="round" opacity="0.8"/>
@@ -998,7 +1062,7 @@
     btnFull.addEventListener('click', () => setReadingMode('full'));
 
     // Chapter filter pills
-    const firstNodeByChap = { kap1: 'n1', kap2: 'n5', kap3: 'n9', kap4: 'n13', kap5: 'n17', kap6: 'n21' };
+    const firstNodeByChap = { kap1: 'n1', kap2: 'n5', kap3: 'n9', kap4: 'n13', kap5: 'n17', kap6: 'n21', kap7: 'n25' };
     document.querySelectorAll('.chapter-pill').forEach(pill => {
       pill.addEventListener('click', () => {
         activeFilter = pill.dataset.filter;
