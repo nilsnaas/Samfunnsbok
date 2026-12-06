@@ -393,6 +393,57 @@
       <!-- Navigasjonsliste (Kapittel 1 aktiv + klargjort for kapittel 2, 3, ...) -->
       <nav id="chapter-nav" class="flex-1 overflow-y-auto px-3 py-4 space-y-1.5 text-sm">
 
+        <!-- KAPITTEL 0: LÆREPLAN & INNLEDNING -->
+        <div class="chapter-group rounded-xl border border-nordic-border/80 bg-nordic-bg/40 p-2">
+          <button
+            type="button"
+            class="chapter-toggle w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left font-semibold text-nordic-ink hover:bg-white transition"
+            aria-expanded="false"
+            data-target="chapter-0-links"
+          >
+            <span class="flex items-center gap-2">
+              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-nordic-accent text-white text-xs font-bold">0</span>
+              <span class="text-[13px] leading-snug">Læreplan (SAK01-01)</span>
+            </span>
+            <svg class="chevron h-4 w-4 shrink-0 text-nordic-muted transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <ul id="chapter-0-links" class="hidden mt-1.5 space-y-0.5 pl-2 border-l border-nordic-border ml-4">
+            <li>
+              <a href="#kap0-intro" data-spy-link="kap0-intro" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Velkommen &amp; fagrelevans
+              </a>
+            </li>
+            <li>
+              <a href="#kap0-kjerneelementer" data-spy-link="kap0-kjerneelementer" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Kjerneelementer (4)
+              </a>
+            </li>
+            <li>
+              <a href="#kap0-tverrfaglig" data-spy-link="kap0-tverrfaglig" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Tverrfaglig &amp; ferdigheter
+              </a>
+            </li>
+            <li>
+              <a href="#kap0-kompetansemal" data-spy-link="kap0-kompetansemal" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Kompetansemål (16)
+              </a>
+            </li>
+            <li>
+              <a href="#kap0-vurdering" data-spy-link="kap0-vurdering" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Vurdering &amp; eksamen
+              </a>
+            </li>
+            <li>
+              <a href="#kap0-oppsummering" data-spy-link="kap0-oppsummering" class="spy-link block px-2.5 py-1.5 rounded-md text-[13px] font-medium text-nordic-muted hover:text-nordic-ink hover:bg-white transition">
+                Quiz &amp; sammendrag
+              </a>
+            </li>
+          </ul>
+        </div>
+
         <!-- KAPITTEL 1 (Aktivt kapittel med scroll-spy) -->
         <div class="chapter-group rounded-xl border border-nordic-border/80 bg-nordic-bg/40 p-2">
           <button
@@ -968,6 +1019,9 @@
               </div>
 
               <div class="flex flex-wrap gap-3 pt-1">
+                <a href="#kap0-intro" class="inline-flex items-center gap-2 rounded-xl border border-nordic-border bg-white text-nordic-ink px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-2xs hover:border-nordic-accent transition">
+                  <span>📋 Læreplan (Kapittel 0)</span>
+                </a>
                 <a href="#kap3-intro" class="inline-flex items-center gap-2 rounded-xl bg-nordic-accent text-white dark:text-slate-950 px-5 py-2.5 text-xs sm:text-sm font-semibold shadow-xs hover:bg-nordic-accentDark transition">
                   <span>Start med Kapittel 1: Bli samfunnsborger</span>
                   <span>→</span>
@@ -983,9 +1037,17 @@
         <!-- Hurtigoversikt over kapitlene -->
         <div class="flex items-center justify-between mb-3">
           <h2 class="font-serif text-2xl font-bold text-nordic-ink">Kapitler i boken</h2>
-          <span class="text-xs font-medium text-nordic-muted">7 kapitler tilgjengelig</span>
+          <span class="text-xs font-medium text-nordic-muted">Kapittel 0–7 tilgjengelig</span>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+          <a href="#kap0-intro" class="group rounded-2xl bg-white border border-nordic-border hover:border-nordic-accent p-4 transition shadow-2xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-nordic-accent text-white text-xs font-bold">0</span>
+              <span class="text-xs text-nordic-muted group-hover:text-nordic-accent transition">Åpne →</span>
+            </div>
+            <h2 class="font-serif font-semibold text-nordic-ink mb-1">Læreplan (SAK01-01)</h2>
+            <p class="text-xs text-nordic-muted leading-relaxed">Kjerneelementer, tverrfaglige temaer, 16 kompetansemål og eksamen.</p>
+          </a>
           <a href="#kap3-intro" class="group rounded-2xl bg-white border border-nordic-border hover:border-nordic-accent p-4 transition shadow-2xs">
             <div class="flex items-center justify-between mb-2">
               <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-nordic-accent text-white text-xs font-bold">1</span>
@@ -1047,6 +1109,296 @@
             </div>
             <h2 class="font-serif font-semibold text-nordic-ink mb-1">Globale utfordringer</h2>
             <p class="text-xs text-nordic-muted leading-relaxed">FN, NATO, global fattigdom, klimakrise, menneskehandel og flyktninger.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- KAPITTEL 0: LÆREPLAN & INNLEDNING (SAK01-01)                         -->
+      <!-- =================================================================== -->
+      <section id="kap0-intro" data-spy class="mb-14 pt-10 border-t-2 border-nordic-border">
+        <div class="nordic-hero-bg rounded-3xl bg-white border border-nordic-border p-6 sm:p-9 shadow-2xs mb-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="inline-flex items-center gap-2 rounded-full bg-nordic-accentSoft px-3 py-1 text-xs font-semibold text-nordic-accentDark">
+              <span>Kapittel 0 · Læreplan (SAK01-01)</span>
+              <span aria-hidden="true">•</span>
+              <span>Gjelder fra 01.08.2020 · Utdanningsdirektoratet</span>
+            </div>
+            <button type="button" data-pdf-btn onclick="downloadCurrentChapterPdf()" class="no-print inline-flex items-center gap-1.5 rounded-xl border border-nordic-border bg-white px-3 py-1.5 text-xs font-semibold text-nordic-ink hover:border-nordic-accent hover:text-nordic-accent transition shadow-2xs" title="Lagre eller skriv ut dette kapittelet som PDF">
+              <svg class="h-4 w-4 text-nordic-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+              <span>Lagre kapittel som PDF</span>
+            </button>
+          </div>
+          <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-nordic-ink tracking-tight leading-tight mb-4">
+            Velkommen til samfunnskunnskap: Læreplanen
+          </h1>
+          <p class="text-base sm:text-lg text-nordic-muted leading-relaxed mb-4">
+            Samfunnskunnskap er et sentralt fellesfag for at du skal utvikle deg som en engasjert og kritisk tenkende deltaker i samfunnet. I faget skal du drøfte og reflektere i fellesskap, vise respekt for meningsmangfold og utforske både lokalsamfunnet du lever i, Norge og globale problemstillinger.
+          </p>
+          <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed">
+            Faget skal styrke kompetansen din i grunnleggende demokratiske verdier som <strong>medråderett, likestilling, ytringsfrihet og respekt for menneskerettighetene</strong>, samtidig som du trener på samfunnskritisk tenking, digital dømmekraft, utforsking og etisk bevissthet – og får innsikt i norske og samiske verdier og kulturuttrykk.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-3 text-sm">
+          <div class="rounded-2xl bg-white border border-nordic-border p-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accent">Læreplankode</span>
+            <p class="font-serif font-semibold text-lg text-nordic-ink mt-1">SAK01-01 (LK20)</p>
+            <p class="text-xs text-nordic-muted mt-1">Fellesfag for Vg1 studiespesialisering og Vg2 yrkesfag / idrett / MDD / KDA / MK.</p>
+          </div>
+          <div class="rounded-2xl bg-white border border-nordic-border p-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accent">Oppbygging</span>
+            <p class="font-serif font-semibold text-lg text-nordic-ink mt-1">4 kjerneelementer &amp; 16 mål</p>
+            <p class="text-xs text-nordic-muted mt-1">Dekkes systematisk gjennom Kapittel 1–7 i denne digitale boka.</p>
+          </div>
+          <div class="rounded-2xl bg-white border border-nordic-border p-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-nordic-accent">Sluttvurdering</span>
+            <p class="font-serif font-semibold text-lg text-nordic-ink mt-1">Standpunkt + muntlig eksamen</p>
+            <p class="text-xs text-nordic-muted mt-1">Én standpunktkarakter, og mulighet for trekk til muntlig eksamen med forberedelsesdel.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEL 1: KJERNELEMENTER -->
+      <section id="kap0-kjerneelementer" data-spy class="mb-14 scroll-mt-20">
+        <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">Del 1 · Fagets grunnpilarer</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-nordic-ink mt-1 mb-4">
+          De fire kjerneelementene
+        </h2>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-6">
+          Alt du jobber med i samfunnskunnskap bygger på fire kjerneelementer som beskriver det viktigste innholdet og tenkemåtene i faget:
+        </p>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-xs font-bold text-nordic-accent mb-1">1. Undring og utforsking</span>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              Du skal kunne undre deg, reflektere over og vurdere hvordan kunnskap om samfunnet blir til. Ved å være nysgjerrig og kunnskapssøkende sammen med andre skal du hente informasjon fra ulike kilder og vurdere dem kritisk med tanke på formål, tendens, pålitelighet og relevans.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-xs font-bold text-nordic-accent mb-1">2. Perspektivmangfold og samfunnskritisk tenking</span>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              Du skal kunne vurdere sammenhenger i samfunnet fra ulike perspektiver, stille spørsmål ved hvordan makt er organisert og virker, og utvikle kulturforståelse slik at du forstår hvorfor mennesker tar andre valg enn deg selv.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-xs font-bold text-nordic-accent mb-1">3. Medborgerskap og bærekraftig utvikling</span>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              Du skal vurdere bakgrunnen for, konsekvensene av og handlingsalternativer for bærekraftig utvikling på individuelt, nasjonalt og globalt nivå, og få handlingskompetanse til å medvirke i demokratiske prosesser – sett i lys av både det lokale, globale og urfolk og minoriteters perspektiv.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <span class="inline-block text-xs font-bold text-nordic-accent mb-1">4. Identitet og livsmestring</span>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              Du skal forstå hvordan mennesker utvikler identitet og samhandler med andre. Med utgangspunkt i din egen livsverden skal du få større forståelse av hvem du er, og hvordan du kan mestre ditt eget liv.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEL 2: TVERRFAGLIGE TEMAER OG GRUNNLEGGENDE FERDIGHETER -->
+      <section id="kap0-tverrfaglig" data-spy class="mb-14 scroll-mt-20">
+        <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">Del 2 · Verdigrunnlag &amp; verktøy</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-nordic-ink mt-1 mb-4">
+          Tverrfaglige temaer og grunnleggende ferdigheter
+        </h2>
+
+        <div class="grid sm:grid-cols-3 gap-4 mb-6">
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-1.5">🧠 Folkehelse og livsmestring</h3>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              Handler om kunnskap om hva og hvem som påvirker identitet, selvfølelse, trygghet og tilhørighet – blant annet kjønn, seksualitet, grensesetting, rus, digitale spor og personlig økonomi.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-1.5">🗳️ Demokrati og medborgerskap</h3>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              Handler om å øke den kritiske bevisstheten om samfunnet, lytte til andre synspunkter, identifisere brudd på menneskeverdet (som menneskehandel og undertrykking) og forstå rettigheter, plikter og urfolks konvensjoner.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-1.5">🌍 Bærekraftig utvikling</h3>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              Handler om hvordan du kan bidra gjennom å være en aktiv medborger – og forstå hvordan individuelle valg, samfunnsstrukturer, politikk, konflikter, økonomi, teknologi og tålegrenser i naturen henger sammen.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-nordic-border p-6">
+          <h3 class="font-semibold text-nordic-ink mb-3">De fem grunnleggende ferdighetene i samfunnskunnskap</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm text-nordic-muted">
+            <div class="rounded-xl bg-nordic-bg/70 border border-nordic-border p-3.5">
+              <strong class="text-nordic-ink block mb-1">💬 Muntlige ferdigheter</strong>
+              Formulere egne meninger, lytte, drøfte og presentere i fellesskap med respekt for meningsmangfold.
+            </div>
+            <div class="rounded-xl bg-nordic-bg/70 border border-nordic-border p-3.5">
+              <strong class="text-nordic-ink block mb-1">✍️ Å kunne skrive</strong>
+              Strukturere tanker, drøfte og skrive fagtekster med fagbegreper, ulike perspektiver og pålitelige kilder.
+            </div>
+            <div class="rounded-xl bg-nordic-bg/70 border border-nordic-border p-3.5">
+              <strong class="text-nordic-ink block mb-1">📖 Å kunne lese</strong>
+              Utforske, tolke og sammenligne varierte kilder og reflektere over hvordan tekster uttrykker ulike synspunkter.
+            </div>
+            <div class="rounded-xl bg-nordic-bg/70 border border-nordic-border p-3.5">
+              <strong class="text-nordic-ink block mb-1">📊 Å kunne regne</strong>
+              Innhente, tolke og analysere data i tabeller og grafer, samt regne på pengebruk og personlig økonomi.
+            </div>
+            <div class="rounded-xl bg-nordic-bg/70 border border-nordic-border p-3.5 sm:col-span-2 lg:col-span-2">
+              <strong class="text-nordic-ink block mb-1">💻 Digitale ferdigheter</strong>
+              Navigere i digitale kilder, utøve digital kildekritikk, forstå hvordan <strong>algoritmer</strong> påvirker informasjonssøk, utvikle digital dømmekraft og følge regler for personvern og opphavsrett.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEL 3: KOMPETANSEMÅLENE & VEIKARTET -->
+      <section id="kap0-kompetansemal" data-spy class="mb-14 scroll-mt-20">
+        <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">Del 3 · Veikartet gjennom boka</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-nordic-ink mt-1 mb-4">
+          Kompetansemålene: Dette skal du lære (16 mål)
+        </h2>
+        <p class="text-sm sm:text-base text-nordic-ink/90 leading-relaxed mb-6">
+          Læreplanen (SAK01-01) har <strong>16 kompetansemål</strong> som gjelder for hele faget. Under ser du alle målene og hvilket kapittel i boka som tar deg rett inn i temaet:
+        </p>
+
+        <div class="grid gap-2.5 text-xs sm:text-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white border border-nordic-border p-3.5">
+            <span><strong>1.</strong> Utforske og presentere dagsaktuelle tema eller debatter ved å bruke samfunnsfaglige metoder, kjelder og digitale ressurser, og argumentere for egne og andres meninger og verdier.</span>
+            <a href="#forskning-og-kildekritikk" class="shrink-0 inline-flex items-center rounded-lg bg-nordic-accentSoft px-2.5 py-1 text-xs font-semibold text-nordic-accentDark hover:underline">Kap. 2 →</a>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white border border-nordic-border p-3.5">
+            <span><strong>2.</strong> Utforske hvordan interesser og ideologisk ståsted påvirker våre argumenter og valg av kilder, og reflektere over hvordan det gir seg utslag i ulike meninger.</span>
+            <a href="#ideologi-og-fakta" class="shrink-0 inline-flex items-center rounded-lg bg-nordic-accentSoft px-2.5 py-1 text-xs font-semibold text-nordic-accentDark hover:underline">Kap. 2 →</a>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white border border-nordic-border p-3.5">
+            <span><strong>3.</strong> Gjøre greie for sosialisering og drøfte hvordan identiteten og selvfølelsen til ungdom blir påvirket gjennom sosialisering.</span>
+            <a href="#kap3-normer-roller" class="shrink-0 inline-flex items-center rounded-lg bg-nordic-accentSoft px-2.5 py-1 text-xs font-semibold text-nordic-accentDark hover:underline">Kap. 1 →</a>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white border border-nordic-border p-3.5">
+            <span><strong>4.</strong> Drøfte hvordan personlig økonomi, kommersiell påvirkning og forbruk påvirker enkeltpersoner, grupper og samfunnet.</span>
+            <a href="#kap3-identitet-okonomi" class="shrink-0 inline-flex items-center rounded-lg bg-nordic-accentSoft px-2.5 py-1 text-xs font-semibold text-nordic-accentDark hover:underline">Kap. 1 →</a>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white border border-nordic-border p-3.5">
+            <span><strong>5.</strong> Reflektere over utfordringer i samband med grensesetting og drøfte ulike verdier, normer og lover som gjelder kjønn, seksualitet og kropp.</span>
+            <a href="#kap3-grenser-mangfold" class="shrink-0 inline-flex items-center rounded-lg bg-nordic-accentSoft px-2.5 py-1 text-xs font-semibold text-nordic-accentDark hover:underline">Kap. 1 →</a>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white border border-nordic-border p-3.5">
+            <span><strong>6.</strong> Reflektere over egne digitale spor, utforske hvem som har tilgang til sporene, og drøfte hvordan data og personopplysninger kan brukes eller misbrukes.</span>
+            <a href="#kap3-normer-roller" class="shrink-0 inline-flex items-center rounded-lg bg-nordic-accentSoft px-2.5 py-1 text-xs font-semibold text-nordic-accentDark hover:underline">Kap. 1 →</a>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white border border-nordic-border p-3.5">
+            <span><strong>7.</strong> Innhente informasjon om ulike former for sosial ulikhet i Norge og drøfte sammenhengen mellom ulikhet og utenforskap.</span>
+            <a href="#kap6-ulikhet" class="shrink-0 inline-flex items-center rounded-lg bg-nordic-accentSoft px-2.5 py-1 text-xs font-semibold text-nordic-accentDark hover:underline">Kap. 6 →</a>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white border border-nordic-border p-3.5">
+            <span><strong>8.</strong> Reflektere over likheter og ulikheter i kulturuttrykk, identitet og levesett innenfor og mellom majoritet og minoritet i Norge og Sápmi/Sábme/Sáepmie.</span>
+            <a href="#kap4-sapmi" class="shrink-0 inline-flex items-center rounded-lg bg-nordic-accentSoft px-2.5 py-1 text-xs font-semibold text-nordic-accentDark hover:underline">Kap. 4 →</a>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white border border-nordic-border p-3.5">
+            <span><strong>9.</strong> Utforske og beskrive hvordan organiseringen av samfunnet og arbeidslivet i Norge har endret seg, og drøfte hvordan den nordiske samfunnsmodellen møter utfordringer.</span>
+            <a href="#kap5-arbeidsliv" class="shrink-0 inline-flex items-center rounded-lg bg-nordic-accentSoft px-2.5 py-1 text-xs font-semibold text-nordic-accentDark hover:underline">Kap. 5 →</a>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white border border-nordic-border p-3.5">
+            <span><strong>10.</strong> Utforske og drøfte hvordan næringsgrunnlag, innovasjon og teknologi former og påvirker arbeidsliv og lokalsamfunn i Norge.</span>
+            <a href="#kap5-naeringsliv" class="shrink-0 inline-flex items-center rounded-lg bg-nordic-accentSoft px-2.5 py-1 text-xs font-semibold text-nordic-accentDark hover:underline">Kap. 5 →</a>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white border border-nordic-border p-3.5">
+            <span><strong>11.</strong> Reflektere over hva det innebærer å være medborger, og sammenligne hvordan politiske systemer er organiserte i ulike land og områder.</span>
+            <a href="#kap2-intro" class="shrink-0 inline-flex items-center rounded-lg bg-nordic-accentSoft px-2.5 py-1 text-xs font-semibold text-nordic-accentDark hover:underline">Kap. 3 →</a>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white border border-nordic-border p-3.5">
+            <span><strong>12.</strong> Vurdere hvordan utøving av makt påvirker enkeltpersoner og samfunn.</span>
+            <a href="#makt-og-politikk" class="shrink-0 inline-flex items-center rounded-lg bg-nordic-accentSoft px-2.5 py-1 text-xs font-semibold text-nordic-accentDark hover:underline">Kap. 2 &amp; 7 →</a>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white border border-nordic-border p-3.5">
+            <span><strong>13.</strong> Gjøre greie for grunnlaget for menneskerettighetene og utforske og gi eksempler på brudd på menneskerettighetene nasjonalt eller globalt.</span>
+            <a href="#kap7-kriminalitet-flukt" class="shrink-0 inline-flex items-center rounded-lg bg-nordic-accentSoft px-2.5 py-1 text-xs font-semibold text-nordic-accentDark hover:underline">Kap. 7 →</a>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white border border-nordic-border p-3.5">
+            <span><strong>14.</strong> Vurdere årsaker til og tiltak som kan forebygge rasisme, diskriminering og hatefulle ytringer, og drøfte grensene for ytringsfriheten.</span>
+            <a href="#kap4-ytringsfrihet" class="shrink-0 inline-flex items-center rounded-lg bg-nordic-accentSoft px-2.5 py-1 text-xs font-semibold text-nordic-accentDark hover:underline">Kap. 4 →</a>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white border border-nordic-border p-3.5">
+            <span><strong>15.</strong> Utforske en utfordring eller konflikt på lokalt, nasjonalt eller globalt nivå og drøfte hvordan utfordringen eller konflikten påvirker ulike grupper.</span>
+            <a href="#kap7-konflikt" class="shrink-0 inline-flex items-center rounded-lg bg-nordic-accentSoft px-2.5 py-1 text-xs font-semibold text-nordic-accentDark hover:underline">Kap. 7 →</a>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-white border border-nordic-border p-3.5">
+            <span><strong>16.</strong> Drøfte sammenhengen mellom økonomisk vekst, levestandard og livskvalitet i et globalt og bærekraftig perspektiv.</span>
+            <a href="#kap7-fattigdom" class="shrink-0 inline-flex items-center rounded-lg bg-nordic-accentSoft px-2.5 py-1 text-xs font-semibold text-nordic-accentDark hover:underline">Kap. 7 →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEL 4: VURDERINGSORDNING -->
+      <section id="kap0-vurdering" data-spy class="mb-14 scroll-mt-20">
+        <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">Del 4 · Vurderingsordning</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-nordic-ink mt-1 mb-4">
+          Slik blir du vurdert – og slik blir eksamen
+        </h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-2">Underveisvurdering &amp; elevmedvirkning</h3>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              Underveisvurderingen skal fremme læring og utvikle kompetansen din gjennom refleksjon, diskusjon, samfunnsfaglige metoder og digitale ressurser. Læreren skal legge til rette for elevmedvirkning gjennom muntlige, skriftlige og praktiske arbeidsmåter og gi veiledning underveis.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-2">Standpunktvurdering</h3>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              Standpunktkarakteren skal uttrykke den samlede kompetansen din ved avslutningen av faget – når du bruker kunnskaper og ferdigheter i kombinasjon. Du får <strong>én standpunktkarakter</strong> i samfunnskunnskap (både på Vg1 studiespesialisering og Vg2 idrett, MDD, KDA, MK og yrkesfag).
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-2">Eksamen for elever</h3>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              Du kan trekkes ut til <strong>muntlig eksamen med forberedelsesdel</strong>. Muntlig eksamen blir utarbeidet og sensurert lokalt (gjelder både Vg1 studiespesialisering og alle Vg2-programmene).
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white border border-nordic-border p-5">
+            <h3 class="font-semibold text-nordic-ink mb-2">Eksamen for privatister</h3>
+            <p class="text-xs sm:text-sm text-nordic-muted leading-relaxed">
+              Privatister skal opp til lokal <strong>muntlig eksamen</strong>. Fylkeskommunen avgjør om privatister skal få forberedelsesdel ved lokalt gitt eksamen.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEL 5 & 6: AKTIV LÆRING, QUIZ & OPPSUMMERING -->
+      <section id="kap0-oppsummering" data-spy class="mb-16 pt-4 border-t border-nordic-border">
+        <span class="text-xs font-semibold uppercase tracking-wider text-nordic-accent">Del 5 &amp; 6 · Aktiv læring</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-nordic-ink mt-1 mb-4">
+          Test deg selv: Kjenner du læreplanen?
+        </h2>
+        <div class="rounded-2xl bg-white border border-nordic-border p-6 mb-6 space-y-4">
+          <div>
+            <p class="text-sm font-semibold text-nordic-ink mb-2">1. Hvilken eksamensform gjelder i samfunnskunnskap (SAK01-01) for elever?</p>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Ikke helt – samfunnskunnskap har ikke sentralt gitt skriftlig eksamen.'" class="rounded-lg border border-nordic-border px-3 py-1.5 hover:border-nordic-accent transition">Sentralt gitt skriftlig eksamen</button>
+              <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Riktig! Elever kan trekkes ut til lokalt utarbeidet muntlig eksamen med forberedelsesdel.'" class="rounded-lg border border-nordic-border px-3 py-1.5 hover:border-nordic-accent transition">Muntlig eksamen med forberedelsesdel (lokal)</button>
+              <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Ikke helt – faget har både standpunktkarakter og trekk til muntlig eksamen.'" class="rounded-lg border border-nordic-border px-3 py-1.5 hover:border-nordic-accent transition">Ingen eksamensordning</button>
+            </div>
+            <p class="text-xs text-nordic-accentDark font-medium mt-2"></p>
+          </div>
+          <div class="pt-3 border-t border-nordic-border">
+            <p class="text-sm font-semibold text-nordic-ink mb-2">2. Hvilke tre tverrfaglige temaer gjelder i samfunnskunnskap?</p>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Riktig! Alle tre overordnede tverrfaglige temaene i LK20 inngår tydelig i samfunnskunnskap.'" class="rounded-lg border border-nordic-border px-3 py-1.5 hover:border-nordic-accent transition">Folkehelse og livsmestring, demokrati og medborgerskap, bærekraftig utvikling</button>
+              <button type="button" onclick="this.parentElement.nextElementSibling.textContent='Ikke helt – dette er ikke de tverrfaglige temaene i SAK01-01.'" class="rounded-lg border border-nordic-border px-3 py-1.5 hover:border-nordic-accent transition">Matematikk, naturfag og historie</button>
+            </div>
+            <p class="text-xs text-nordic-accentDark font-medium mt-2"></p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-nordic-ink text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-teal-300 mb-1">Klar til å starte?</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold">Kort oppsummert om Kapittel 0</h3>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed">
+              Læreplanen <strong>SAK01-01</strong> forener 4 kjerneelementer, 3 tverrfaglige temaer, 5 grunnleggende ferdigheter og 16 kompetansemål – og du finner hele løpet fra lokalt til globalt i Kapittel 1–7.
+            </p>
+          </div>
+          <a href="#kap3-intro" class="shrink-0 inline-flex items-center gap-2 rounded-xl bg-nordic-accent text-white px-5 py-3 text-xs sm:text-sm font-semibold hover:bg-nordic-accentDark transition">
+            <span>Kapittel 1: Bli samfunnsborger →</span>
           </a>
         </div>
       </section>
@@ -6205,7 +6557,7 @@
       </section>
 
       <footer class="mt-12 pt-6 border-t border-nordic-border text-xs text-nordic-muted flex flex-col sm:flex-row items-center justify-between gap-2">
-        <span>Nils sin samfunnsbok — Kapittel 1–7</span>
+        <span>Nils sin samfunnsbok — Kapittel 0–7 (SAK01-01)</span>
         <span>Bygget med Tailwind CSS</span>
       </footer>
     </main>
@@ -6367,6 +6719,7 @@
     }
 
     const CHAPTER_VIEWS = [
+      { key: 'kap0', title: 'Kapittel 0: Læreplan (SAK01-01)', intro: 'kap0-intro', navList: 'chapter-0-links', match: (id) => id.startsWith('kap0-') },
       { key: 'kap1', title: 'Kapittel 1: Bli samfunnsborger', intro: 'kap3-intro', navList: 'chapter-3-links', match: (id) => id.startsWith('kap3-') },
       { key: 'kap2', title: 'Kapittel 2: Politikk', intro: 'intro', navList: 'chapter-1-links', match: (id) => ['intro', 'makt-og-politikk', 'partienes-plassering', 'ideologi-og-fakta', 'sammendrag', 'oppgaver', 'kap1-begrepsbank'].includes(id) },
       { key: 'kap3', title: 'Kapittel 3: Demokratiet i praksis', intro: 'kap2-intro', navList: 'chapter-2-links', match: (id) => id.startsWith('kap2-') },
