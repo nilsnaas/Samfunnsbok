@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="nb" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sjef i eget liv – Budsjett- og boligsimulator | Samfunnskunnskap Vg2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('delta-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Source Serif 4', 'Georgia', 'serif'],
+          },
+          colors: {
+            nordic: {
+              bg: 'var(--nordic-bg)',
+              surface: 'var(--nordic-surface)',
+              ink: 'var(--nordic-ink)',
+              muted: 'var(--nordic-muted)',
+              border: 'var(--nordic-border)',
+              accent: 'var(--nordic-accent)',
+              accentSoft: 'var(--nordic-accent-soft)',
+              accentDark: 'var(--nordic-accent-dark)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --nordic-bg: #F8F9F8;
+      --nordic-surface: #FFFFFF;
+      --nordic-ink: #182226;
+      --nordic-muted: #526066;
+      --nordic-border: #E2E7E5;
+      --nordic-accent: #0F766E;
+      --nordic-accent-soft: #E6F4F1;
+      --nordic-accent-dark: #115E59;
+    }
+    html.dark {
+      --nordic-bg: #0D1418;
+      --nordic-surface: #141E24;
+      --nordic-ink: #E6ECEF;
+      --nordic-muted: #9AA8AF;
+      --nordic-border: #24333B;
+      --nordic-accent: #2DD4BF;
+      --nordic-accent-soft: #123234;
+      --nordic-accent-dark: #5EEAD4;
+      color-scheme: dark;
+    }
+    html.dark .bg-white { background-color: var(--nordic-surface) !important; }
+    input[type="range"] {
+      accent-color: var(--nordic-accent);
+    }
+  </style>
+</head>
+<body class="bg-nordic-bg text-nordic-ink font-sans antialiased min-h-screen transition-colors duration-200">
+
+  <!-- Toppbar -->
+  <header class="sticky top-0 z-30 border-b border-nordic-border bg-white/90 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html#kap5-personlig-okonomi" class="inline-flex items-center gap-1.5 rounded-xl border border-nordic-border bg-nordic-bg px-3 py-1.5 text-xs font-semibold text-nordic-ink hover:border-nordic-accent transition">
+          <span>← Tilbake til Kapittel 5.4</span>
+        </a>
+        <div>
+          <h1 class="font-serif text-lg sm:text-xl font-bold text-nordic-ink leading-tight">Sjef i eget liv</h1>
+          <p class="text-[11px] text-nordic-muted">Budsjett- og boligsimulator • Samfunnskunnskap Vg2 (2026-regler)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-guide" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-nordic-border bg-nordic-bg px-3 py-1.5 text-xs font-semibold text-nordic-ink hover:border-nordic-accent transition">
+          <span>💡 Slik virker det</span>
+        </button>
+        <button id="btn-reset" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-nordic-border bg-nordic-bg px-3 py-1.5 text-xs font-semibold text-nordic-ink hover:border-nordic-accent transition">
+          <span>↺ Nullstill</span>
+        </button>
+        <button id="theme-toggle" type="button" aria-label="Bytt lys/mørk modus" class="inline-flex items-center justify-center rounded-xl border border-nordic-border bg-nordic-bg p-2 text-nordic-muted hover:text-nordic-ink transition">
+          <svg class="theme-icon-sun hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" /></svg>
+          <svg class="theme-icon-moon h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Veiledningsbanner (kan åpnes/lukkes) -->
+  <section id="guide-banner" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-4">
+    <div class="rounded-2xl border border-nordic-accent/30 bg-nordic-accentSoft/60 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1 text-xs sm:text-sm text-nordic-ink">
+        <p class="font-bold text-nordic-accentDark">Velkommen til Sjef i eget liv!</p>
+        <p>1) Velg en livssituasjon eller juster <strong>inntekt og utgifter</strong> til venstre. 2) Se i sanntid hvordan pengene fordeler seg i stolpen til høyre. 3) Test hvordan <strong>BSU, forbrukslån og boligpris</strong> avgjør når du oppfyller bankens krav (<strong>10 % egenkapital</strong> og maks <strong>5 × inntekt</strong>).</p>
+      </div>
+      <button id="btn-close-guide" type="button" class="shrink-0 rounded-xl bg-nordic-accent text-white dark:text-slate-950 px-4 py-2 text-xs font-semibold hover:bg-nordic-accentDark transition">Forstått!</button>
+    </div>
+  </section>
+
+  <!-- Hovedinnhold: 3-kolonners simulator -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Hurtigvalg for livssituasjon -->
+    <div class="rounded-2xl bg-white border border-nordic-border p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-nordic-muted mr-1">Hurtigvalg:</span>
+        <button type="button" data-preset="laerling" class="preset-btn rounded-xl border border-nordic-border bg-nordic-bg px-3 py-1.5 text-xs font-semibold hover:border-nordic-accent transition">🔧 Lærling (1. år)</button>
+        <button type="button" data-preset="student" class="preset-btn rounded-xl border border-nordic-border bg-nordic-bg px-3 py-1.5 text-xs font-semibold hover:border-nordic-accent transition">🎓 Student m/deltidsjobb</button>
+        <button type="button" data-preset="fagarbeider" class="preset-btn rounded-xl border border-nordic-border bg-nordic-bg px-3 py-1.5 text-xs font-semibold hover:border-nordic-accent transition">👷 Nyutdannet fagarbeider</button>
+        <button type="button" data-preset="hoyutdanning" class="preset-btn rounded-xl border border-nordic-border bg-nordic-bg px-3 py-1.5 text-xs font-semibold hover:border-nordic-accent transition">💼 Master + studielån</button>
+      </div>
+      <span class="text-[11px] text-nordic-muted">Alle tall er per måned med mindre annet står oppgitt.</span>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-5 items-start">
+      <!-- KOLONNE 1: MÅNEDSBUDJETT + FRAMTIDIG BOLIG -->
+      <div class="lg:col-span-4 space-y-4">
+        <div class="rounded-2xl bg-white border border-nordic-border p-4 shadow-2xs">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-nordic-muted mb-3">Månedsbudsjett</h2>
+          <div id="category-list" class="space-y-1.5"></div>
+          <div class="mt-3 pt-3 border-t border-nordic-border flex items-center justify-between px-2">
+            <span class="text-sm font-bold text-nordic-ink">Penger til overs</span>
+            <span id="leftover-badge" class="text-sm font-bold">0 kr</span>
+          </div>
+        </div>
+
+        <!-- Framtidig bolig -->
+        <div class="rounded-2xl bg-white border border-nordic-border p-4 shadow-2xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-nordic-accent">Framtidig bolig</h2>
+            <span class="text-[11px] text-nordic-muted">2026-krav: 10 % EK</span>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-home="2600000" data-drifts="2800" class="home-preset rounded-lg border border-nordic-border bg-nordic-bg px-2.5 py-1 text-[11px] font-medium hover:border-nordic-accent transition">Skien leilighet (2,6M)</button>
+            <button type="button" data-home="3800000" data-drifts="3500" class="home-preset rounded-lg border border-nordic-border bg-nordic-bg px-2.5 py-1 text-[11px] font-medium hover:border-nordic-accent transition">Grenland rekkehus (3,8M)</button>
+            <button type="button" data-home="5500000" data-drifts="4200" class="home-preset rounded-lg border border-nordic-border bg-nordic-bg px-2.5 py-1 text-[11px] font-medium hover:border-nordic-accent transition">Oslo leilighet (5,5M)</button>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="home-price" class="font-medium text-nordic-ink">Kjøpesum</label>
+              <span id="home-price-label" class="font-bold text-nordic-ink">2 600 000 kr</span>
+            </div>
+            <input id="home-price" type="range" min="1000000" max="7000000" step="100000" value="2600000" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="home-costs" class="font-medium text-nordic-ink">Drifts- og fellesutgifter</label>
+              <span id="home-costs-label" class="font-bold text-nordic-ink">2 800 kr/mnd</span>
+            </div>
+            <input id="home-costs" type="range" min="1000" max="8000" step="200" value="2800" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <label for="home-rate" class="font-medium text-nordic-ink">Boliglånsrente (anslag)</label>
+              <span id="home-rate-label" class="font-bold text-nordic-ink">5,0 %</span>
+            </div>
+            <input id="home-rate" type="range" min="2.5" max="8.0" step="0.25" value="5.0" class="w-full" />
+          </div>
+        </div>
+      </div>
+
+      <!-- KOLONNE 2: AKTIV KATEGORI-PANEL -->
+      <div class="lg:col-span-5">
+        <div id="editor-panel" class="rounded-2xl bg-white border border-nordic-border p-5 sm:p-6 shadow-2xs min-h-[420px] flex flex-col justify-between">
+          <!-- Fylles dynamisk av JS -->
+        </div>
+      </div>
+
+      <!-- KOLONNE 3: PROSENTFORDELING & STATUS -->
+      <div class="lg:col-span-3 space-y-4">
+        <div class="rounded-2xl bg-white border border-nordic-border p-4 shadow-2xs">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-nordic-muted mb-1">Månedsbudsjett</h2>
+          <p class="text-xs text-nordic-muted mb-4">Fordeling i prosent av brutto inntekt</p>
+
+          <div id="stacked-bar" class="h-6 w-full rounded-full bg-nordic-bg border border-nordic-border overflow-hidden flex mb-4"></div>
+
+          <div id="percent-list" class="space-y-2 text-xs"></div>
+
+          <div id="budget-status-box" class="mt-4 rounded-xl p-3 text-center text-xs font-bold"></div>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-nordic-border p-4 shadow-2xs space-y-2 text-xs">
+          <h3 class="font-bold text-nordic-ink">Bankens sjekkliste (Utlånsforskriften)</h3>
+          <div id="loan-checks" class="space-y-1.5 text-nordic-muted"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUNNPANEL: VISUELL BOLIGDRØM-TIDSLINJE -->
+    <section class="rounded-2xl bg-white border border-nordic-border p-5 sm:p-6 shadow-2xs">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-nordic-accent">Boligdrømmen</span>
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold text-nordic-ink">Når kan du kjøpe din framtidige bolig?</h2>
+        </div>
+        <div id="timeline-pill" class="rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold"></div>
+      </div>
+
+      <svg id="housing-svg" viewBox="0 0 860 150" class="w-full h-auto rounded-xl border border-nordic-border mb-3" role="img" aria-label="Tidslinje som viser hvor lang tid det tar å spare til egenkapital for bolig">
+        <defs>
+          <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--nordic-accent-soft)" />
+            <stop offset="100%" stop-color="var(--nordic-bg)" />
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="860" height="150" fill="url(#sky-grad)" />
+        <path d="M 0 112 Q 220 88 460 106 T 860 94 L 860 150 L 0 150 Z" fill="var(--nordic-accent)" opacity="0.18" />
+        <line x1="60" y1="112" x2="770" y2="112" stroke="var(--nordic-border)" stroke-width="6" stroke-linecap="round" />
+        <line id="svg-progress-line" x1="60" y1="112" x2="60" y2="112" stroke="var(--nordic-accent)" stroke-width="6" stroke-linecap="round" />
+        <!-- Startpunkt -->
+        <circle cx="60" cy="112" r="8" fill="var(--nordic-surface)" stroke="var(--nordic-accent)" stroke-width="3" />
+        <text x="60" y="136" text-anchor="middle" font-size="11" font-weight="600" fill="var(--nordic-ink)">I dag</text>
+        <!-- Bevegelig markør -->
+        <g id="svg-walker" transform="translate(60, 76)">
+          <rect x="-26" y="-4" width="52" height="22" rx="11" fill="var(--nordic-accent)" />
+          <text id="svg-walker-text" x="0" y="11" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">0 %</text>
+        </g>
+        <!-- Hus ved målet -->
+        <g transform="translate(770, 62)">
+          <polygon points="0,22 26,0 52,22" fill="#E11D48" />
+          <rect x="6" y="22" width="40" height="30" rx="2" fill="var(--nordic-surface)" stroke="var(--nordic-border)" stroke-width="2" />
+          <rect x="20" y="34" width="12" height="18" fill="var(--nordic-accent)" />
+          <text x="26" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="var(--nordic-ink)">Boligmål</text>
+        </g>
+      </svg>
+
+      <p id="housing-explanation" class="text-xs sm:text-sm text-nordic-muted leading-relaxed"></p>
+    </section>
+  </main>
+
+  <script>
+    const fmt = (n) => Math.round(n).toLocaleString('nb-NO') + ' kr';
+
+    const CATEGORIES = [
+      { id: 'inntekt', label: 'Inntekt', color: '#475569' },
+      { id: 'skatt', label: 'Skatt', color: '#16A34A' },
+      { id: 'forbruk', label: 'Forbruk', color: '#0284C7' },
+      { id: 'boutgifter', label: 'Boutgifter nå', color: '#0F766E' },
+      { id: 'bil', label: 'Bil & transport', color: '#4F46E5' },
+      { id: 'studielan', label: 'Studielån', color: '#9333EA' },
+      { id: 'forbrukslan', label: 'Forbrukslån', color: '#E11D48' },
+      { id: 'sparing', label: 'Sparing & BSU', color: '#F59E0B' },
+    ];
+
+    const DEFAULT_STATE = {
+      activeTab: 'inntekt',
+      inntektBrutto: 36000,
+      skattProsent: 24,
+      forbrukMat: 3800,
+      forbrukKlaer: 900,
+      forbrukFritid: 1800,
+      forbrukAnnet: 950,
+      boutgifterLeie: 7500,
+      boutgifterStrom: 800,
+      bilKollektiv: 750,
+      bilUtgifter: 0,
+      studielanGjeld: 0,
+      studielanMnd: 0,
+      forbrukslanGjeld: 0,
+      forbrukslanMnd: 0,
+      sparingBsu: 2000,
+      sparingAnnen: 1500,
+      spartFraFor: 40000,
+      homePrice: 2600000,
+      homeCosts: 2800,
+      homeRate: 5.0,
+    };
+
+    const PRESETS = {
+      laerling: {
+        inntektBrutto: 24000, skattProsent: 18,
+        forbrukMat: 3200, forbrukKlaer: 700, forbrukFritid: 1200, forbrukAnnet: 700,
+        boutgifterLeie: 5000, boutgifterStrom: 600,
+        bilKollektiv: 600, bilUtgifter: 0,
+        studielanGjeld: 0, studielanMnd: 0,
+        forbrukslanGjeld: 0, forbrukslanMnd: 0,
+        sparingBsu: 2000, sparingAnnen: 1000, spartFraFor: 25000,
+      },
+      student: {
+        inntektBrutto: 16000, skattProsent: 10,
+        forbrukMat: 3000, forbrukKlaer: 600, forbrukFritid: 1200, forbrukAnnet: 600,
+        boutgifterLeie: 6200, boutgifterStrom: 500,
+        bilKollektiv: 550, bilUtgifter: 0,
+        studielanGjeld: 250000, studielanMnd: 0,
+        forbrukslanGjeld: 0, forbrukslanMnd: 0,
+        sparingBsu: 1000, sparingAnnen: 500, spartFraFor: 30000,
+      },
+      fagarbeider: {
+        inntektBrutto: 42000, skattProsent: 26,
+        forbrukMat: 4000, forbrukKlaer: 1000, forbrukFritid: 2200, forbrukAnnet: 1000,
+        boutgifterLeie: 9000, boutgifterStrom: 900,
+        bilKollektiv: 400, bilUtgifter: 2500,
+        studielanGjeld: 0, studielanMnd: 0,
+        forbrukslanGjeld: 0, forbrukslanMnd: 0,
+        sparingBsu: 2290, sparingAnnen: 3000, spartFraFor: 80000,
+      },
+      hoyutdanning: {
+        inntektBrutto: 48000, skattProsent: 28,
+        forbrukMat: 4200, forbrukKlaer: 1100, forbrukFritid: 2500, forbrukAnnet: 1100,
+        boutgifterLeie: 10500, boutgifterStrom: 900,
+        bilKollektiv: 850, bilUtgifter: 0,
+        studielanGjeld: 480000, studielanMnd: 2700,
+        forbrukslanGjeld: 0, forbrukslanMnd: 0,
+        sparingBsu: 2290, sparingAnnen: 3500, spartFraFor: 110000,
+      },
+    };
+
+    let state = { ...DEFAULT_STATE };
+
+    function computeMetrics() {
+      const annualGross = state.inntektBrutto * 12;
+      const bsuAnnual = Math.min(state.sparingBsu * 12, 27500);
+      const bsuTaxDeductionYear = annualGross > 100000 ? bsuAnnual * 0.10 : 0;
+      const rawTaxYear = annualGross <= 100000 ? 0 : annualGross * (state.skattProsent / 100);
+      const netTaxYear = Math.max(0, rawTaxYear - bsuTaxDeductionYear);
+      const skattMnd = Math.round(netTaxYear / 12);
+
+      const forbrukMnd = state.forbrukMat + state.forbrukKlaer + state.forbrukFritid + state.forbrukAnnet;
+      const boutgifterMnd = state.boutgifterLeie + state.boutgifterStrom;
+      const bilMnd = state.bilKollektiv + state.bilUtgifter;
+      const studielanMnd = state.studielanMnd;
+      const forbrukslanMnd = state.forbrukslanMnd;
+      const sparingMnd = state.sparingBsu + state.sparingAnnen;
+
+      const totalOut = skattMnd + forbrukMnd + boutgifterMnd + bilMnd + studielanMnd + forbrukslanMnd + sparingMnd;
+      const tilOvers = state.inntektBrutto - totalOut;
+
+      // Bankens utlånsforskrift (10 % EK, maks 5x inntekt minus gjeld)
+      const requiredEk = state.homePrice * 0.10;
+      const neededLoan = state.homePrice - requiredEk;
+      const maxTotalDebt = annualGross * 5;
+      const otherDebt = state.studielanGjeld + state.forbrukslanGjeld;
+      const maxMortgageAllowed = Math.max(0, maxTotalDebt - otherDebt);
+      const incomeEnoughForLoan = maxMortgageAllowed >= neededLoan && state.inntektBrutto > 0;
+
+      // Månedsrente + avdrag (30 års annuitet) ved stresstest (+3 % rente)
+      const stressRate = (state.homeRate + 3.0) / 100 / 12;
+      const nMonths = 360;
+      const stressMonthlyLoan = neededLoan * (stressRate * Math.pow(1 + stressRate, nMonths)) / (Math.pow(1 + stressRate, nMonths) - 1);
+      // Disponibelt til ny bolig = (tilOvers + boutgifterMnd + sparingMnd)
+      const availableForFutureHome = state.inntektBrutto - (skattMnd + forbrukMnd + bilMnd + studielanMnd + forbrukslanMnd);
+      const passesStressTest = availableForFutureHome >= (stressMonthlyLoan + state.homeCosts);
+
+      const monthlySavingCapacity = sparingMnd + Math.max(0, tilOvers);
+      const remainingEk = Math.max(0, requiredEk - state.spartFraFor);
+      let monthsToEk = Infinity;
+      if (remainingEk === 0) monthsToEk = 0;
+      else if (monthlySavingCapacity > 0 && tilOvers >= 0) monthsToEk = Math.ceil(remainingEk / monthlySavingCapacity);
+
+      return {
+        annualGross, bsuTaxDeductionYear, skattMnd, forbrukMnd, boutgifterMnd,
+        bilMnd, studielanMnd, forbrukslanMnd, sparingMnd, tilOvers,
+        requiredEk, neededLoan, maxMortgageAllowed, incomeEnoughForLoan,
+        stressMonthlyLoan, availableForFutureHome, passesStressTest,
+        remainingEk, monthsToEk,
+      };
+    }
+
+    function renderCategoryList(m) {
+      const vals = {
+        inntekt: state.inntektBrutto,
+        skatt: m.skattMnd,
+        forbruk: m.forbrukMnd,
+        boutgifter: m.boutgifterMnd,
+        bil: m.bilMnd,
+        studielan: m.studielanMnd,
+        forbrukslan: m.forbrukslanMnd,
+        sparing: m.sparingMnd,
+      };
+      const container = document.getElementById('category-list');
+      container.innerHTML = CATEGORIES.map((c) => {
+        const active = state.activeTab === c.id;
+        return `
+          <button type="button" data-tab="${c.id}" class="w-full flex items-center justify-between px-3 py-2 rounded-xl border text-left transition ${active ? 'border-nordic-accent bg-nordic-accentSoft/60 font-semibold' : 'border-nordic-border bg-nordic-bg/60 hover:bg-nordic-bg'}">
+            <span class="flex items-center gap-2.5 text-xs sm:text-sm text-nordic-ink">
+              <span class="w-2.5 h-6 rounded-full shrink-0" style="background:${c.color}"></span>
+              <span>${c.label}</span>
+            </span>
+            <span class="text-xs sm:text-sm font-semibold text-nordic-ink">${fmt(vals[c.id])}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          renderAll();
+        });
+      });
+
+      const lb = document.getElementById('leftover-badge');
+      lb.textContent = fmt(m.tilOvers);
+      lb.className = 'text-sm font-bold ' + (m.tilOvers >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400');
+    }
+
+    function sliderHtml(id, label, min, max, step, val, suffix = 'kr/mnd') {
+      return `
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <label for="${id}" class="font-medium text-nordic-ink">${label}</label>
+            <span class="font-bold text-nordic-ink">${suffix === '%' ? val + ' %' : fmt(val) + (suffix === 'kr/mnd' ? '/mnd' : '')}</span>
+          </div>
+          <input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}" class="w-full" />
+        </div>
+      `;
+    }
+
+    function renderEditor(m) {
+      const panel = document.getElementById('editor-panel');
+      let body = '';
+      let tip = '';
+
+      if (state.activeTab === 'inntekt') {
+        body = `
+          <div class="space-y-4">
+            <h2 class="font-serif text-2xl font-semibold text-nordic-ink">Inntekt</h2>
+            ${sliderHtml('inp-inntekt', 'Brutto inntekt per måned (før skatt)', 0, 90000, 1000, state.inntektBrutto)}
+            <div class="rounded-xl bg-nordic-bg border border-nordic-border p-4 text-xs space-y-1">
+              <p><strong>Brutto årsinntekt:</strong> ${fmt(m.annualGross)}</p>
+              <p><strong>Maks samlet gjeld etter utlånsforskriften (5 × inntekt):</strong> ${fmt(m.annualGross * 5)}</p>
+            </div>
+          </div>
+        `;
+        tip = 'I 2026 er frikortgrensen 100 000 kr i året. Tjener du under dette, betaler du 0 kr i skatt.';
+      } else if (state.activeTab === 'skatt') {
+        body = `
+          <div class="space-y-4">
+            <h2 class="font-serif text-2xl font-semibold text-nordic-ink">Skatt &amp; BSU-fradrag</h2>
+            ${sliderHtml('inp-skatt', 'Skatteprosent', 0, 45, 1, state.skattProsent, '%')}
+            <div class="rounded-xl bg-nordic-bg border border-nordic-border p-4 text-xs space-y-1.5">
+              <p><strong>Årlig skatt før fradrag:</strong> ${fmt(m.annualGross <= 100000 ? 0 : m.annualGross * (state.skattProsent / 100))}</p>
+              <p><strong>BSU-skattefradrag (10 % av årlig BSU):</strong> −${fmt(m.bsuTaxDeductionYear)} / år</p>
+              <p><strong>Beregnet skatt per måned:</strong> ${fmt(m.skattMnd)}</p>
+            </div>
+          </div>
+        `;
+        tip = m.annualGross <= 100000 ? 'Årsinntekten din er under frikortgrensen på 100 000 kr (2026) – derfor trekkes det 0 kr i skatt.' : 'Skatten finansierer fellesgoder som skole, helsevesen, veier og Lånekassen.';
+      } else if (state.activeTab === 'forbruk') {
+        body = `
+          <div class="space-y-4">
+            <h2 class="font-serif text-2xl font-semibold text-nordic-ink">Forbruk</h2>
+            ${sliderHtml('inp-mat', 'Mat, drikke &amp; dagligvarer', 1500, 10000, 250, state.forbrukMat)}
+            ${sliderHtml('inp-klaer', 'Klær, sko &amp; pleie', 0, 5000, 100, state.forbrukKlaer)}
+            ${sliderHtml('inp-fritid', 'Fritid, trening, kafé &amp; reise', 0, 8000, 200, state.forbrukFritid)}
+            ${sliderHtml('inp-annet', 'Mobil, strømming &amp; abonnementer', 0, 4000, 100, state.forbrukAnnet)}
+          </div>
+        `;
+        tip = 'Små abonnementer og impulskjøp via målrettet reklame vokser fort til mange tusen kroner i året.';
+      } else if (state.activeTab === 'boutgifter') {
+        body = `
+          <div class="space-y-4">
+            <h2 class="font-serif text-2xl font-semibold text-nordic-ink">Boutgifter nå</h2>
+            ${sliderHtml('inp-leie', 'Husleie (eller utgifter hjemme)', 0, 20000, 250, state.boutgifterLeie)}
+            ${sliderHtml('inp-strom', 'Strøm, internett &amp; forsikring', 0, 4000, 100, state.boutgifterStrom)}
+          </div>
+        `;
+        tip = 'Å bo billigere nå (f.eks. i kollektiv eller hjemme i starten) øker hvor mye du kan spare til egenkapital.';
+      } else if (state.activeTab === 'bil') {
+        body = `
+          <div class="space-y-4">
+            <h2 class="font-serif text-2xl font-semibold text-nordic-ink">Bil &amp; transport</h2>
+            ${sliderHtml('inp-kollektiv', 'Kollektivtransport (buss/tog)', 0, 3000, 50, state.bilKollektiv)}
+            ${sliderHtml('inp-bil', 'Bilhold (lån, forsikring, drivstoff/lading, bom)', 0, 10000, 250, state.bilUtgifter)}
+          </div>
+        `;
+        tip = 'Bil er ofte en av de største «boligtyvene» for unge: 4 000 kr/mnd i bilutgifter tilsvarer nesten 50 000 kr mindre i årlig sparing.';
+      } else if (state.activeTab === 'studielan') {
+        body = `
+          <div class="space-y-4">
+            <h2 class="font-serif text-2xl font-semibold text-nordic-ink">Studielån (Lånekassen)</h2>
+            ${sliderHtml('inp-stud-gjeld', 'Samlet studielån', 0, 800000, 25000, state.studielanGjeld, 'kr')}
+            ${sliderHtml('inp-stud-mnd', 'Månedlig nedbetaling', 0, 6000, 100, state.studielanMnd)}
+          </div>
+        `;
+        tip = 'Studielån teller med i bankens grense på maks 5 × inntekt, og reduserer derfor hvor mye boliglån du kan få.';
+      } else if (state.activeTab === 'forbrukslan') {
+        body = `
+          <div class="space-y-4">
+            <h2 class="font-serif text-2xl font-semibold text-nordic-ink">Forbrukslån &amp; kredittkort</h2>
+            ${sliderHtml('inp-forb-gjeld', 'Samlet forbrukslån / kredittkortgjeld', 0, 250000, 5000, state.forbrukslanGjeld, 'kr')}
+            ${sliderHtml('inp-forb-mnd', 'Månedlig betaling (renter + avdrag)', 0, 8000, 200, state.forbrukslanMnd)}
+            <div class="rounded-xl bg-rose-500/10 border border-rose-500/30 p-3 text-xs text-rose-700 dark:text-rose-300">
+              <strong>Husk:</strong> Selv ubrukt kredittkortramme trekkes fra hvor mye du kan låne til bolig!
+            </div>
+          </div>
+        `;
+        tip = '10 000 kr på kredittkort med 25 % rente vokser til ca. 13 165 kr på ett år hvis du ikke betaler ned.';
+      } else if (state.activeTab === 'sparing') {
+        body = `
+          <div class="space-y-4">
+            <h2 class="font-serif text-2xl font-semibold text-nordic-ink">Sparing &amp; BSU</h2>
+            ${sliderHtml('inp-bsu', 'BSU-sparing (maks 2 290 kr/mnd = 27 500 kr/år)', 0, 2290, 100, state.sparingBsu)}
+            ${sliderHtml('inp-spar-annen', 'Annen sparing (sparekonto / fond)', 0, 15000, 250, state.sparingAnnen)}
+            ${sliderHtml('inp-spart-for', 'Allerede oppspart egenkapital', 0, 800000, 10000, state.spartFraFor, 'kr')}
+          </div>
+        `;
+        tip = 'BSU gir deg 10 % skattefradrag når du betaler skatt, og hjelper deg raskere mot 10 % egenkapital.';
+      }
+
+      panel.innerHTML = `
+        <div>${body}</div>
+        <div class="mt-6 pt-4 border-t border-nordic-border text-xs text-nordic-muted">
+          <strong class="text-nordic-accentDark">Fagtips:</strong> ${tip}
+        </div>
+      `;
+
+      // Bind inputs
+      const bind = (id, key) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', (e) => { state[key] = Number(e.target.value); renderAll(); });
+      };
+      bind('inp-inntekt', 'inntektBrutto');
+      bind('inp-skatt', 'skattProsent');
+      bind('inp-mat', 'forbrukMat');
+      bind('inp-klaer', 'forbrukKlaer');
+      bind('inp-fritid', 'forbrukFritid');
+      bind('inp-annet', 'forbrukAnnet');
+      bind('inp-leie', 'boutgifterLeie');
+      bind('inp-strom', 'boutgifterStrom');
+      bind('inp-kollektiv', 'bilKollektiv');
+      bind('inp-bil', 'bilUtgifter');
+      bind('inp-stud-gjeld', 'studielanGjeld');
+      bind('inp-stud-mnd', 'studielanMnd');
+      bind('inp-forb-gjeld', 'forbrukslanGjeld');
+      bind('inp-forb-mnd', 'forbrukslanMnd');
+      bind('inp-bsu', 'sparingBsu');
+      bind('inp-spar-annen', 'sparingAnnen');
+      bind('inp-spart-for', 'spartFraFor');
+    }
+
+    function renderRightColumn(m) {
+      const items = [
+        { label: 'Skatt', val: m.skattMnd, color: '#16A34A' },
+        { label: 'Forbruk', val: m.forbrukMnd, color: '#0284C7' },
+        { label: 'Boutgifter nå', val: m.boutgifterMnd, color: '#0F766E' },
+        { label: 'Bil & transport', val: m.bilMnd, color: '#4F46E5' },
+        { label: 'Studielån', val: m.studielanMnd, color: '#9333EA' },
+        { label: 'Forbrukslån', val: m.forbrukslanMnd, color: '#E11D48' },
+        { label: 'Sparing & BSU', val: m.sparingMnd, color: '#F59E0B' },
+        { label: 'Til overs', val: Math.max(0, m.tilOvers), color: '#10B981' },
+      ];
+
+      const gross = state.inntektBrutto;
+      const pct = (v) => (gross > 0 ? ((v / gross) * 100).toFixed(1) + ' %' : '0,0 %');
+
+      document.getElementById('stacked-bar').innerHTML = gross > 0
+        ? items.map((it) => `<div style="width:${Math.max(0, (it.val / gross) * 100)}%; background:${it.color};" title="${it.label}: ${pct(it.val)}"></div>`).join('')
+        : '';
+
+      document.getElementById('percent-list').innerHTML = items.map((it) => `
+        <div class="flex items-center justify-between">
+          <span class="flex items-center gap-2 text-nordic-ink">
+            <span class="w-2.5 h-2.5 rounded-full" style="background:${it.color}"></span>
+            <span>${it.label}</span>
+          </span>
+          <span class="font-semibold text-nordic-muted">${pct(it.val)}</span>
+        </div>
+      `).join('');
+
+      const statusBox = document.getElementById('budget-status-box');
+      if (state.inntektBrutto === 0) {
+        statusBox.textContent = 'Velg inntekt for å starte';
+        statusBox.className = 'mt-4 rounded-xl p-3 text-center text-xs font-bold bg-nordic-bg text-nordic-muted border border-nordic-border';
+      } else if (m.tilOvers < 0) {
+        statusBox.textContent = `Budsjettet er i minus (${fmt(m.tilOvers)})!`;
+        statusBox.className = 'mt-4 rounded-xl p-3 text-center text-xs font-bold bg-rose-600 text-white';
+      } else {
+        statusBox.textContent = `Budsjett i balanse (+${fmt(m.tilOvers)} til overs)`;
+        statusBox.className = 'mt-4 rounded-xl p-3 text-center text-xs font-bold bg-emerald-600 text-white';
+      }
+
+      document.getElementById('loan-checks').innerHTML = `
+        <p>${m.remainingEk === 0 ? '✅' : '⏳'} <strong>10 % egenkapital:</strong> ${fmt(state.spartFraFor)} / ${fmt(m.requiredEk)}</p>
+        <p>${m.incomeEnoughForLoan ? '✅' : '❌'} <strong>Maks 5 × inntekt:</strong> Kan låne inntil ${fmt(m.maxMortgageAllowed)} (trenger ${fmt(m.neededLoan)})</p>
+        <p>${m.passesStressTest ? '✅' : '❌'} <strong>Tåler +3 % rente:</strong> ${fmt(m.availableForFutureHome)} disp. mot ${fmt(m.stressMonthlyLoan + state.homeCosts)}/mnd</p>
+      `;
+    }
+
+    function renderTimeline(m) {
+      const pill = document.getElementById('timeline-pill');
+      const exp = document.getElementById('housing-explanation');
+      const line = document.getElementById('svg-progress-line');
+      const walker = document.getElementById('svg-walker');
+      const walkerTxt = document.getElementById('svg-walker-text');
+
+      const ekRatio = m.requiredEk > 0 ? Math.min(1, state.spartFraFor / m.requiredEk) : 1;
+      const xPos = 60 + ekRatio * 710;
+      line.setAttribute('x2', xPos);
+      walker.setAttribute('transform', `translate(${xPos}, 76)`);
+      walkerTxt.textContent = `${Math.round(ekRatio * 100)} %`;
+
+      if (m.tilOvers < 0) {
+        pill.textContent = 'Budsjettet er i minus';
+        pill.className = 'rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold bg-rose-600 text-white';
+        exp.textContent = 'Du bruker mer enn du tjener hver måned. Kutt i forbruk, bil eller gjeld, eller øk inntekten før du kan spare til bolig.';
+      } else if (!m.incomeEnoughForLoan || !m.passesStressTest) {
+        pill.textContent = 'Inntekt / gjeld stopper lånet';
+        pill.className = 'rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold bg-amber-500 text-slate-950';
+        exp.textContent = !m.incomeEnoughForLoan
+          ? `Med en årsinntekt på ${fmt(m.annualGross)} og annen gjeld på ${fmt(state.studielanGjeld + state.forbrukslanGjeld)} får du låne maks ${fmt(m.maxMortgageAllowed)}, men trenger ${fmt(m.neededLoan)} for denne boligen. Prøv en rimeligere bolig eller nedbetal gjeld.`
+          : `Du har nok låneramme, men etter løpende utgifter har du ${fmt(m.availableForFutureHome)}/mnd til bolig, mens bankens +3 %-stresstest krever ${fmt(m.stressMonthlyLoan + state.homeCosts)}/mnd.`;
+      } else if (m.monthsToEk === 0) {
+        pill.textContent = '🎉 Du kan kjøpe nå!';
+        pill.className = 'rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold bg-emerald-600 text-white';
+        exp.textContent = `Gratulerer! Du har allerede nådd egenkapitalkravet på ${fmt(m.requiredEk)}, og både inntekt og budsjett tåler et boliglån på ${fmt(m.neededLoan)}.`;
+      } else if (!isFinite(m.monthsToEk)) {
+        pill.textContent = 'Sparing = 0 kr/mnd';
+        pill.className = 'rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold bg-nordic-bg border border-nordic-border text-nordic-muted';
+        exp.textContent = 'Du sparer 0 kr i måneden akkurat nå. Øk sparingen i BSU eller senk utgiftene for å nå boligmålet.';
+      } else {
+        const yrs = Math.floor(m.monthsToEk / 12);
+        const mos = m.monthsToEk % 12;
+        const timeStr = (yrs > 0 ? `${yrs} år` : '') + (yrs > 0 && mos > 0 ? ' og ' : '') + (mos > 0 ? `${mos} mnd` : '');
+        pill.textContent = `⏳ Klar om ${timeStr}`;
+        pill.className = 'rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold bg-nordic-accent text-white dark:text-slate-950';
+        exp.textContent = `Du trenger ${fmt(m.remainingEk)} mer i egenkapital. Med samlet sparing + overskudd på ${fmt(m.sparingMnd + Math.max(0, m.tilOvers))}/mnd når du 10 %-kravet (${fmt(m.requiredEk)}) om ${timeStr}.`;
+      }
+    }
+
+    function renderAll() {
+      document.getElementById('home-price-label').textContent = fmt(state.homePrice);
+      document.getElementById('home-costs-label').textContent = fmt(state.homeCosts) + '/mnd';
+      document.getElementById('home-rate-label').textContent = state.homeRate.toFixed(2).replace('.', ',') + ' %';
+      document.getElementById('home-price').value = state.homePrice;
+      document.getElementById('home-costs').value = state.homeCosts;
+      document.getElementById('home-rate').value = state.homeRate;
+
+      const m = computeMetrics();
+      renderCategoryList(m);
+      renderEditor(m);
+      renderRightColumn(m);
+      renderTimeline(m);
+    }
+
+    // Event bindings
+    document.getElementById('home-price').addEventListener('input', (e) => { state.homePrice = Number(e.target.value); renderAll(); });
+    document.getElementById('home-costs').addEventListener('input', (e) => { state.homeCosts = Number(e.target.value); renderAll(); });
+    document.getElementById('home-rate').addEventListener('input', (e) => { state.homeRate = Number(e.target.value); renderAll(); });
+
+    document.querySelectorAll('.home-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.homePrice = Number(btn.dataset.home);
+        state.homeCosts = Number(btn.dataset.drifts);
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        Object.assign(state, PRESETS[btn.dataset.preset]);
+        renderAll();
+      });
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      state = { ...DEFAULT_STATE };
+      renderAll();
+    });
+
+    document.getElementById('btn-guide').addEventListener('click', () => {
+      document.getElementById('guide-banner').classList.toggle('hidden');
+    });
+    document.getElementById('btn-close-guide').addEventListener('click', () => {
+      document.getElementById('guide-banner').classList.add('hidden');
+    });
+
+    // Theme toggle
+    const syncIcons = () => {
+      const dark = document.documentElement.classList.contains('dark');
+      document.querySelector('.theme-icon-sun').classList.toggle('hidden', !dark);
+      document.querySelector('.theme-icon-moon').classList.toggle('hidden', dark);
+    };
+    syncIcons();
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('delta-theme', dark ? 'dark' : 'light');
+      syncIcons();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
