@@ -249,15 +249,35 @@
       .rounded-2xl {
         break-inside: avoid;
       }
+      body[data-print-all="true"] main > section[id] {
+        display: block !important;
+      }
+      body[data-print-all="true"] #kap0-intro,
+      body[data-print-all="true"] #kap3-intro,
+      body[data-print-all="true"] #intro,
+      body[data-print-all="true"] #kap2-intro,
+      body[data-print-all="true"] #kap4-intro,
+      body[data-print-all="true"] #kap5-intro,
+      body[data-print-all="true"] #kap6-intro,
+      body[data-print-all="true"] #kap7-intro {
+        break-before: page;
+        border-top: none !important;
+        padding-top: 0 !important;
+      }
+      body[data-print-only="kap0"] section:not([id^="kap0-"]) {
+        display: none !important;
+      }
       body[data-print-only="kap1"] section:not([id^="kap3-"]) {
         display: none !important;
       }
       body[data-print-only="kap2"] #velkommen,
+      body[data-print-only="kap2"] section[id^="kap0-"],
       body[data-print-only="kap2"] section[id^="kap2-"],
       body[data-print-only="kap2"] section[id^="kap3-"],
       body[data-print-only="kap2"] section[id^="kap4-"],
       body[data-print-only="kap2"] section[id^="kap5-"],
-      body[data-print-only="kap2"] section[id^="kap6-"] {
+      body[data-print-only="kap2"] section[id^="kap6-"],
+      body[data-print-only="kap2"] section[id^="kap7-"] {
         display: none !important;
       }
       body[data-print-only="kap3"] section:not([id^="kap2-"]) {
@@ -272,12 +292,17 @@
       body[data-print-only="kap6"] section:not([id^="kap6-"]) {
         display: none !important;
       }
+      body[data-print-only="kap7"] section:not([id^="kap7-"]) {
+        display: none !important;
+      }
+      body[data-print-only="kap0"] #kap0-intro,
       body[data-print-only="kap1"] #kap3-intro,
       body[data-print-only="kap2"] #intro,
       body[data-print-only="kap3"] #kap2-intro,
       body[data-print-only="kap4"] #kap4-intro,
       body[data-print-only="kap5"] #kap5-intro,
-      body[data-print-only="kap6"] #kap6-intro {
+      body[data-print-only="kap6"] #kap6-intro,
+      body[data-print-only="kap7"] #kap7-intro {
         border-top: none !important;
         padding-top: 0 !important;
       }
@@ -1029,6 +1054,9 @@
                 <a href="kunnskapstre.html" class="inline-flex items-center gap-2 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-700/70 text-white px-5 py-2.5 text-xs sm:text-sm font-semibold shadow-xs hover:bg-slate-800 transition">
                   <span>🌳 Åpne Kunnskapstreet</span>
                 </a>
+                <button type="button" onclick="downloadFullBookPdf()" class="no-print inline-flex items-center gap-2 rounded-xl border border-nordic-border bg-white text-nordic-ink px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-2xs hover:border-nordic-accent transition" title="Lagre hele læreboken (Kapittel 0–7) som PDF">
+                  <span>📄 Last ned hele boken (PDF)</span>
+                </button>
               </div>
             </div>
           </div>
@@ -6833,6 +6861,18 @@
         chevron?.classList.toggle('rotate-90', Boolean(shouldOpen));
       });
 
+      const sidebarPdfBtn = document.getElementById('sidebar-pdf-btn');
+      if (sidebarPdfBtn) {
+        const labelEl = sidebarPdfBtn.querySelector('span');
+        if (currentViewKey === 'velkommen') {
+          if (labelEl) labelEl.textContent = '📄 Hele boka (PDF)';
+          sidebarPdfBtn.title = 'Last ned hele læreboken som PDF';
+        } else {
+          if (labelEl) labelEl.textContent = '📄 Kapittel (PDF)';
+          sidebarPdfBtn.title = 'Last ned dette kapittelet som PDF';
+        }
+      }
+
       if (pushHash && window.location.hash !== `#${targetId}`) {
         history.pushState(null, '', `#${targetId}`);
       }
@@ -6866,10 +6906,11 @@
       window.addEventListener('hashchange', () => activateView(window.location.hash, false));
 
       document.getElementById('sidebar-pdf-btn')?.addEventListener('click', () => {
-        if (currentViewKey !== 'velkommen') {
-          document.body.setAttribute('data-print-only', currentViewKey);
+        if (currentViewKey === 'velkommen') {
+          downloadFullBookPdf();
+        } else {
+          downloadCurrentChapterPdf();
         }
-        window.print();
       });
 
       activateView(window.location.hash || '#velkommen', false);
@@ -7017,12 +7058,30 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
 
-      // Last ned kapittel som PDF (via nettleserens Lagre som PDF)
+      // Last ned kapittel eller hele boken som PDF (via nettleserens Lagre som PDF)
       const originalTitle = document.title;
+      window.downloadFullBookPdf = () => {
+        document.body.removeAttribute('data-print-only');
+        document.body.setAttribute('data-print-all', 'true');
+        document.title = 'Samfunnskunnskap Vg2 – Hele boken (Kapittel 0–7)';
+        window.print();
+      };
+      window.downloadCurrentChapterPdf = () => {
+        if (currentViewKey === 'velkommen') {
+          window.downloadFullBookPdf();
+          return;
+        }
+        const chapter = CHAPTER_VIEWS.find((c) => c.key === currentViewKey);
+        document.body.removeAttribute('data-print-all');
+        document.body.setAttribute('data-print-only', currentViewKey);
+        document.title = chapter ? `${chapter.title} – Samfunnskunnskap Vg2` : originalTitle;
+        window.print();
+      };
       document.querySelectorAll('[data-pdf-chapter]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const chapter = btn.getAttribute('data-pdf-chapter');
           const pdfTitle = btn.getAttribute('data-pdf-title') || originalTitle;
+          document.body.removeAttribute('data-print-all');
           document.body.setAttribute('data-print-only', chapter);
           document.title = pdfTitle;
           window.print();
@@ -7030,6 +7089,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       window.addEventListener('afterprint', () => {
         document.body.removeAttribute('data-print-only');
+        document.body.removeAttribute('data-print-all');
         document.title = originalTitle;
       });
     });
